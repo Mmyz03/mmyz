@@ -1,5 +1,5 @@
 import { defineConfig, loadEnv } from "vite";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import handler from "./api/whisper.js";
 const { headers } = JSON.parse(
   readFileSync(new URL("./vercel.json", import.meta.url), "utf8"),
@@ -15,10 +15,18 @@ export default defineConfig(({ mode }) => {
       base +
       "/</loc></url></urlset>",
   };
+  // A new-tab PDF navigation also advertises text/html. Let Vite serve
+  // the actual public documents before applying our custom 404.
+  const documents = new Set(
+    readdirSync("public")
+      .filter((name) => name.endsWith(".pdf"))
+      .map((name) => "/" + encodeURIComponent(name)),
+  );
   function setup(server) {
     server.middlewares.use((req, res, next) => {
       const path = req.url.split("?")[0];
       if (path === "/api/whisper") return handler(req, res);
+      if (documents.has(path)) return next();
       if (files[path]) return res.end(files[path]);
       if (
         req.headers.accept?.includes("text/html") &&

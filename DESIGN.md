@@ -21,3 +21,11 @@ Use the native system cursor throughout. No cursor follower or ring. Preserve th
 ## Task 05 — public Whisper Tree
 
 Moderated public notes replace private delivery. Preserve the warm radial background, SVG canopy, hanging notes and typography. On confirmed save, a folded gold envelope drifts down with rotation and settles by the roots. Show up to six approved envelopes per page beneath the tree. Use charcoal dialogs with champagne controls, visible focus and native Escape. Keep reduced motion static. Hide the moderation shortcut from ordinary navigation.
+
+## Task 06 — fixed navigation, research and footer
+
+Keep the greeting and navigation on the original hero grid. At scroll, use a 56px fixed bar with translucent charcoal and 14px blur. Native dialogs sit above the bar. Preserve the mobile menu and omit scroll progress indicators. Maintain clearance for section anchors.
+
+The first-page preview rests at −4°. Mouse movement adds a 1.06 scale and gentle perspective with a 320ms return. Keep touch and reduced motion static. Preserve the original PDF and both document actions.
+
+The bottom-left farewell is exactly “bbye-until next time” in the original logo style. Instagram opens __mmyz in a new tab. Discord copies mmyzzz with a short confirmation or selectable text when unavailable. Keep all other branding intact.

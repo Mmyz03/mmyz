@@ -4,6 +4,8 @@ export const person = {
   email: "mohammadmayiz9060@gmail.com",
   github: "https://github.com/Mmyz03",
   linkedin: "https://www.linkedin.com/in/mohammed-mayiz-mohtesham-800a6237a/",
+  instagram: "https://www.instagram.com/__mmyz/",
+  discord: "mmyzzz",
   resume: "/Mayiz-Mohtesham-Resume.pdf",
 };
 export type Project = {

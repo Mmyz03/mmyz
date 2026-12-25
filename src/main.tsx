@@ -153,6 +153,18 @@ function Hero() {
       curtain.close();
     };
   }, [show, field]);
+  const navigationBar = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const bar = navigationBar.current!;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        bar.classList.toggle("compact", entry.intersectionRatio < 0.98);
+      },
+      { threshold: 0.98 },
+    );
+    observer.observe(document.getElementById("top")!);
+    return () => observer.disconnect();
+  }, []);
   const menu = useRef<HTMLDialogElement>(null);
   function close(hash?: string) {
     const d = menu.current!;
@@ -189,6 +201,19 @@ function Hero() {
           <button onClick={() => skip.current()}>Skip intro ↗</button>
         </dialog>
       )}
+      <nav ref={navigationBar} aria-label="Main">
+        <a className="logo" href="#top">
+          Hey there! <span className={show ? "" : "wave"}>👋</span>
+        </a>
+        {[links[0], links[1], links[2], links[7]].map(([l, h]) => (
+          <a key={h} href={"#" + h}>
+            {l}
+          </a>
+        ))}
+        <button className="menuBtn" onClick={() => menu.current?.showModal()}>
+          Menu <i />
+        </button>
+      </nav>
       <header id="top" tabIndex={-1}>
         <Field ready={field.ready} />
         <div className="portrait">
@@ -201,19 +226,7 @@ function Hero() {
             fetchPriority="high"
           />
         </div>
-        <nav className="wrap">
-          <a className="logo" href="#top">
-            Hey there! <span className={show ? "" : "wave"}>👋</span>
-          </a>
-          {[links[0], links[1], links[2], links[7]].map(([l, h]) => (
-            <a key={h} href={"#" + h}>
-              {l}
-            </a>
-          ))}
-          <button className="menuBtn" onClick={() => menu.current?.showModal()}>
-            Menu <i />
-          </button>
-        </nav>
+
         <div className="wrap title">
           <div>
             <p>I am Mohammed Mayiz Mohtesham</p>
@@ -463,6 +476,29 @@ function Portfolio() {
           decoding="async"
           fetchPriority="low"
           src="/paper.webp"
+          onPointerMove={(e) => {
+            if (
+              e.pointerType !== "mouse" ||
+              matchMedia("(prefers-reduced-motion: reduce)").matches
+            )
+              return;
+            const image = e.currentTarget;
+            const bounds = image.getBoundingClientRect();
+            const x = (e.clientX - bounds.left) / bounds.width - 0.5;
+            const y = (e.clientY - bounds.top) / bounds.height - 0.5;
+            image.style.transform =
+              "perspective(1100px) rotateX(" +
+              -y * 8 +
+              "deg) rotateY(" +
+              x * 9 +
+              "deg) rotate(-4deg) scale(1.06)";
+          }}
+          onPointerLeave={(e) =>
+            e.currentTarget.style.removeProperty("transform")
+          }
+          onPointerCancel={(e) =>
+            e.currentTarget.style.removeProperty("transform")
+          }
           alt="First page of the I-HEART paper"
         />
         <div>
@@ -589,16 +625,60 @@ function AdminEntry() {
     </Suspense>
   ) : null;
 }
+function Discord() {
+  const [state, set] = useState<"idle" | "copied" | "manual">("idle");
+  useEffect(() => {
+    if (state !== "copied") return;
+    const timeout = setTimeout(() => set("idle"), 3000);
+    return () => clearTimeout(timeout);
+  }, [state]);
+  return (
+    <div
+      className="discord"
+      onBlur={(e) => {
+        if (state === "manual" && !e.currentTarget.contains(e.relatedTarget))
+          set("idle");
+      }}
+      onKeyDown={(e) => {
+        if (e.key === "Escape") {
+          e.currentTarget.querySelector("button")?.focus();
+          set("idle");
+        }
+      }}
+    >
+      <button
+        aria-label={"Copy Discord username " + person.discord}
+        onClick={async () => {
+          try {
+            await navigator.clipboard.writeText(person.discord);
+            set("copied");
+          } catch {
+            set("manual");
+          }
+        }}
+      >
+        Discord
+      </button>
+      <div role="status">
+        {state === "copied" && "Discord username copied"}
+        {state === "manual" && (
+          <label>
+            Copy username{" "}
+            <input
+              aria-label="Discord username"
+              value={person.discord}
+              readOnly
+              onFocus={(e) => e.currentTarget.select()}
+              onClick={(e) => e.currentTarget.select()}
+            />
+          </label>
+        )}
+      </div>
+    </div>
+  );
+}
 function App() {
   useEffect(() => {
-    const progress = document.querySelector<HTMLElement>(".progress")!;
-    function scroll() {
-      progress.style.transform =
-        "scaleX(" +
-        scrollY /
-          Math.max(1, document.documentElement.scrollHeight - innerHeight) +
-        ")";
-    }
     const io = new IntersectionObserver((entries) =>
       entries.forEach((e) => {
         if (e.isIntersecting) {
@@ -613,15 +693,12 @@ function App() {
     document
       .querySelectorAll<HTMLElement>("section[id],#experience")
       .forEach((el) => (el.tabIndex = -1));
-    window.addEventListener("scroll", scroll);
-    scroll();
     if (location.hash)
       document
         .getElementById(location.hash.slice(1))
         ?.scrollIntoView({ behavior: "instant" });
     return () => {
       io.disconnect();
-      window.removeEventListener("scroll", scroll);
     };
   }, []);
   return (
@@ -633,15 +710,18 @@ function App() {
       <Portfolio />
       <AdminEntry />
       <footer className="wrap">
-        <b className="logo">mmyz</b>
+        <b className="logo">bbye-until next time</b>
         <span>
           © {new Date().getFullYear()} {person.name}
         </span>
         <Out url={person.github}>GitHub</Out>
         <Out url={person.linkedin}>LinkedIn</Out>
+        <Out url={person.instagram} label="Instagram @__mmyz">
+          Instagram
+        </Out>
+        <Discord />
         <a href="#top">Back to top ↑</a>
       </footer>
-      <div className="progress" />
     </>
   );
 }

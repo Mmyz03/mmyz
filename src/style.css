@@ -131,7 +131,16 @@ footer,
   gap: clamp(18px, 3vw, 60px);
 }
 nav {
-  padding-top: clamp(24px, 6vh, 80px);
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 6;
+  color: #fffaf1;
+  height: 56px;
+  padding-inline: max(6.5%, calc((100% - 1440px) / 2));
+  transform: translateY(calc(clamp(24px, 6vh, 80px) - 16px));
+  transition:
+    transform 0.3s ease,
+    background-color 0.25s;
   font-weight: 550;
   font-size: 0.94rem;
 }
@@ -272,14 +281,14 @@ html:has(.intro[open]) body {
   float: right;
   padding: 10px;
 }
-.progress {
-  position: fixed;
-  z-index: 6;
-  inset: 0 0 auto;
-  height: 3px;
-  background: #cd8d44;
-  transform-origin: left;
-  pointer-events: none;
+/* Sections already have at least 65px of top padding. */
+#research,
+#experience {
+  scroll-margin-top: 20px;
+}
+main :is(a, button, input, textarea, summary),
+footer :is(a, button, input) {
+  scroll-margin-top: 68px;
 }
 section {
   padding-block: clamp(65px, 8vw, 140px);
@@ -417,7 +426,9 @@ figcaption {
 }
 #research img {
   width: 74%;
-  transform: rotate(-4deg);
+  transform: perspective(1100px) rotateX(0deg) rotateY(0deg) rotate(-4deg)
+    scale(1);
+  transition: transform 0.32s cubic-bezier(0.22, 0.65, 0.32, 1);
   margin: auto;
   box-shadow: 12px 20px 32px #0006;
 }
@@ -666,6 +677,11 @@ article.reveal figure {
     clip-path: inset(0);
   }
 }
+nav.compact {
+  transform: none;
+  background: rgb(16 17 18 / 89%);
+  backdrop-filter: blur(14px);
+}
 nav .logo {
   font-size: clamp(18px, 1.55vw, 26px);
   font-weight: 680;
@@ -788,7 +804,7 @@ nav .logo {
   .grove p {
     font-size: 0.9rem;
   }
-  footer span {
+  footer > span {
     width: 100%;
     order: 5;
   }
@@ -841,7 +857,7 @@ nav .logo {
 }
 @media (max-height: 550px) and (orientation: landscape) {
   nav {
-    padding-top: 18px;
+    transform: translateY(2px);
   }
   .portrait img {
     top: 18%;
@@ -894,4 +910,56 @@ nav .logo {
 }
 .grove svg {
   max-height: 440px;
+}
+footer .logo {
+  white-space: nowrap;
+  font-size: min(1.67rem, 7.7vw);
+}
+.discord {
+  position: relative;
+}
+.discord [role="status"]:not(:empty) {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 10px);
+  white-space: nowrap;
+  border-radius: 8px;
+  padding: 8px 12px;
+  background: #f3f2ed;
+  color: #101112;
+}
+.discord input {
+  width: 78px;
+  text-align: center;
+  background: white;
+  border: 1px solid #777;
+  border-radius: 4px;
+  font-size: 16px;
+}
+@media (max-width: 1150px) {
+  footer {
+    column-gap: clamp(12px, 2vw, 22px);
+  }
+  footer > span {
+    order: 5;
+    width: 100%;
+  }
+}
+@media (max-width: 760px) {
+  footer {
+    column-gap: clamp(10px, 3vw, 18px);
+  }
+  footer a:last-child {
+    flex-basis: 100%;
+  }
+}
+@media (max-width: 370px) {
+  footer {
+    font-size: 0.76rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #research img {
+    transform: rotate(-4deg) !important;
+  }
 }

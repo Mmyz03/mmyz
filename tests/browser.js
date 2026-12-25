@@ -181,10 +181,7 @@ try {
     await p.locator("#about .magnet").evaluate((e) => e.style.translate),
     "",
   );
-  assert.notEqual(
-    await p.locator(".progress").evaluate((e) => e.style.transform),
-    "scaleX(0)",
-  );
+  assert.equal(await p.locator(".progress").count(), 0);
   assert.equal(await p.locator(".intro").count(), 0);
   assert.equal(
     await p
@@ -432,7 +429,7 @@ try {
   await audit(p);
   await p.keyboard.press("Escape");
   await p.locator("#tree").screenshot({
-    style: ".progress,.skip{visibility:hidden}",
+    style: ".skip{visibility:hidden}",
     path: "checks/task05-desktop.png",
   });
   assert.equal(await p.locator("textarea").inputValue(), "");
@@ -520,7 +517,7 @@ try {
   await dismiss(mobile);
   await mobile.locator(".letter").nth(1).waitFor();
   await mobile.locator("#tree").screenshot({
-    style: ".progress,.skip{visibility:hidden}",
+    style: ".skip{visibility:hidden}",
     path: "checks/task05-mobile.png",
   });
   await mobile.reload();

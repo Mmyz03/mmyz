@@ -25,11 +25,14 @@ npm test
 npm run integration
 npm run build
 npm run browser
+node tests/refinements.js
 npm audit
 npm run preview
 ~~~
 
 The test command includes the HTTP suite. The integration command runs it separately. Both the HTTP and Chrome tests execute the real handler and production Lua via Wasmoon with simulated Redis commands and a controlled clock. Browser checks use built dist, local Chrome on port 4178 and ignored checks/ screenshots. These tests cannot establish hosted durability or Vercel behavior.
+
+The Task 06 suite uses local Chrome and Vite ports 4190 and 4191. It verifies actual PDF tab navigation and byte-identical downloads in both modes, the custom 404, fixed navigation without a progress bar, mouse tilt, touch behavior, footer layout and the exact farewell “bbye-until next time”. Instagram opens __mmyz in a new tab. Discord copies mmyzzz with a selectable fallback. Tests intercept Instagram and the clipboard write to avoid external traffic and changing your clipboard.
 
 ## Check on a phone
 
@@ -49,6 +52,8 @@ Check portrait and landscape, refresh, touch particles, menu, downloads, skills,
 ## Whisper Tree setup
 
 Task 05 final decision — moderated public messages replace private email delivery. No mail service is used. Visitors can sign a note with up to 48 characters or leave the name blank for Anonymous. Messages require 1–500 characters. Both fields become public only after approval. The envelope that falls after a confirmed save is local decoration.
+
+The owner has already verified real Upstash submission, administrator login, approval, persistence and deletion. Preserve the configured .env.local. The setup below is for a fresh installation only.
 
 ### Private configuration in PowerShell
 

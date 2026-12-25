@@ -1,4 +1,4 @@
-# Current checkpoint — Task 05 verified locally, hosted Redis pending
+# Current checkpoint — Task 06 refinements on ddb7bcd
 
 Read AGENTS.md, MASTER_PLAN.md, DESIGN.md and this file, then check git status/history and rerun relevant tests. Retain the verified work. The next task is user review and any requested refinement. No remote or deployment authorized.
 
@@ -6,7 +6,7 @@ Read AGENTS.md, MASTER_PLAN.md, DESIGN.md and this file, then check git status/h
 |---|---|---|
 | 1 Setup | Verified | Vite, TS, Git, PDF visual check, paper hash matched, local captures and public GitHub source review |
 | 2 Entrance and field | Verified in Chrome | src/main.tsx, Field.tsx, public/intro*.webp. Skip, refresh replay, WebGL, touch uniform and fallback |
-| 3 Motion and nav | Verified in Chrome | style.css and main.tsx. Dialog, Escape, anchors, progress, magnet and reduced motion |
+| 3 Motion and nav | Verified in Chrome | style.css and main.tsx. Dialog, Escape, anchors, fixed navigation, magnet and reduced motion |
 | 4 Projects | Verified locally | data.ts, public/heart.webp and aura.webp. All eight repositories reachable, supplied demos responded 200 including Render after retry |
 | 5 Research and skills | Verified locally | paper preview, download and category selection |
 | 6 Records | Verified locally | Resume and master prompt compared with data.ts, full page screenshots reviewed |
@@ -64,3 +64,13 @@ New notes default to pending. Limit to 500 pending and 5,000 total. Admin restor
 **Database boundary** — HTTP and Chrome tests used production Lua with a Wasmoon Redis command double. Covered validation, privacy, CSRF, cookies, login limits, logout, expiry, duplicate blocking, client and global throttles, capacity, pagination and service failure. Tested setup with disposable input and overwrite refusal. No private settings committed. Loopback homepage returned 200 and the unconfigured API returned 503 as intended.
 
 **Local mobile Lighthouse** — 96 performance, 100 accessibility, 100 best practices, 100 SEO. FCP 1.2 s, LCP 2.5 s, TBT 110 ms, CLS 0. No physical device or hosted results. Configure private settings and verify persistence across browsers with Upstash. Await explicit authorization before any push or deployment.
+
+## Task 06 — four portfolio refinements
+
+The project owner reported successful real Upstash submission, administrator login, approval, persistence and deletion after Task 05. This supersedes the pending hosted database status above. Automated verification stays isolated from the hosted database and private settings.
+
+Removed the progress bar, styles and scroll listener. Fixed the top navigation with an observer, preserved menu behavior and added anchor clearance. Browser navigation to the original PDF advertised text/html, triggering Vite custom 404 handling before static serving. Public PDFs now pass through. Verified new tabs and byte-identical downloads in dev and preview. Added a mouse-only tilt and zoom with reduced-motion support. The footer now says “bbye-until next time”, opens Instagram __mmyz and copies Discord mmyzzz with manual fallback.
+
+**Verified locally** — TypeScript, ESLint, npm test, HTTP integration, build, node tests/refinements.js and npm run browser passed. All 16 viewports passed navigation visibility, heading clearance, paper placement and overflow checks. No selected axe violations or unexpected runtime errors. Verified clipboard success and rejection using a simulated writer and Instagram new-tab routing with the destination intercepted. Reviewed checks/task06-research.png, task06-footer.png, task06-mobile-research.png and task06-mobile-footer.png. No physical device or deployment testing.
+
+**Mobile Lighthouse** — Local preview scored 97 performance and 100 each for accessibility, best practices and SEO. FCP 1.2 s, LCP 2.5 s, TBT 100 ms and CLS 0. The development site at http://127.0.0.1:5174/ returned 200, the original research paper returned 200 application/pdf and a missing page returned 404. No push or deployment.

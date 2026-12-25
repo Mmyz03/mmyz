@@ -764,7 +764,7 @@ Research Paper
 Paper title:
 I-HEART: A Unified Machine Learning Application for Diabetes and Cardiovascular Disease Risk Assessment
 
-Use the original research paper PDF that I attach.
+Use the original research paper PDF that I attach. Task 06 requires new-tab viewing and downloading of the same unmodified public/Research_Paper.pdf in both Vite modes. Exclude public PDF files from HTML 404 interception. Use subtle mouse-driven perspective and 1.06 enlargement on the existing preview with a smooth return. Keep the resting orientation, touch layout and reduced motion.
 
 Display a clean, attractive PDF preview or document component with:
 
@@ -1163,14 +1163,14 @@ Ensure all contact links are functional.
 
 Create an original minimalist footer featuring:
 
-- mmyz branding.
+- Exact bottom-left farewell “bbye-until next time”.
 - My name.
 - Relevant social links.
 - Dynamic copyright year.
 - Back-to-top action.
 - Subtle visual or motion detail.
 
-Keep the footer elegant and compact.
+Keep the footer elegant and compact. Preserve GitHub and LinkedIn. Open https://www.instagram.com/__mmyz/ in a new tab. Copy the Discord username mmyzzz on activation with confirmation and a selectable fallback.
 
 Ensure back-to-top behavior integrates correctly with the smooth-scrolling system.
 
@@ -1202,12 +1202,9 @@ The effect must feel refined and responsive.
 
 Do not exaggerate movement or reduce usability.
 
-### D. Scroll Progress Indicator
+### D. Persistent navigation — Task 06
 
-Add a minimal page progress indicator that updates accurately as the visitor scrolls.
-
-Ensure it remains synchronized with smooth scrolling.
-
+Remove the scroll progress indicator entirely. Keep navigation fixed, transparent at the hero and legible over every section with a compact translucent charcoal backdrop. Retain mobile menu behavior, smooth anchors with heading clearance and dialog priority.
 ### E. Animated Navigation Menu
 
 Create a premium navigation menu with smooth opening and closing transitions.
@@ -1770,7 +1767,7 @@ Verify:
 - Smooth scrolling.
 - Navigation links.
 - Menu opening and closing.
-- Scroll progress indicator.
+- Persistent navigation and absence of scroll progress indicators.
 - Magnetic buttons.
 - Native cursor with no follower.
 - Featured project links.
