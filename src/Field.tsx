@@ -126,10 +126,13 @@ export default function Field() {
       g.bufferData(g.ARRAY_BUFFER, a, g.STATIC_DRAW);
       start();
     });
-    const io = new IntersectionObserver(([e]) => {
-      shown = e.isIntersecting;
-      start();
-    });
+    const io = new IntersectionObserver(
+      ([e]) => {
+        shown = e.intersectionRatio > 0;
+        start();
+      },
+      { threshold: 0.001 },
+    );
     resize.observe(c);
     io.observe(c);
     function move(e: PointerEvent) {

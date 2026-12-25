@@ -36,11 +36,61 @@ try {
       l.getEntries().forEach((e) => (window.stats.lcp = e.startTime)),
     ).observe({ type: "largest-contentful-paint", buffered: true });
   });
+
+  async function checkPortrait(page) {
+    assert.deepEqual(
+      await page.evaluate(() => {
+        const portrait = document.querySelector(".portrait");
+        const img = portrait.querySelector("img");
+        return [
+          scrollY,
+          portrait.getBoundingClientRect().height - innerHeight,
+          document.querySelector("#particles").getBoundingClientRect().top -
+            innerHeight,
+          img.complete && img.naturalWidth > 0,
+          document.documentElement.scrollWidth - innerWidth,
+        ];
+      }),
+      [0, 0, 0, true, 0],
+    );
+  }
+  async function scrollToParticles(page) {
+    await page.locator(".scrollCue").click();
+    await page.waitForFunction(
+      () =>
+        Math.abs(
+          document.querySelector("#particles").getBoundingClientRect().top,
+        ) < 1,
+    );
+    await page.locator("#particles canvas").waitFor();
+    await page.waitForTimeout(350);
+  }
   await p.goto(url);
   await p.locator(".intro").waitFor();
-  await p.waitForTimeout(2240);
+  await p.waitForFunction(() =>
+    document
+      .querySelector(".intro")
+      ?.getAnimations()
+      .some((a) => a.currentTime > 370),
+  );
+
   await p.screenshot({ path: "checks/entrance.png" });
   await p.locator(".intro").waitFor({ state: "detached" });
+  await checkPortrait(p);
+  await p.waitForTimeout(5200);
+  await checkPortrait(p);
+  assert.equal(await p.locator("#particles canvas").count(), 0);
+  await p.screenshot({ path: "checks/portrait-desktop.png" });
+  await scrollToParticles(p);
+  assert.equal(await p.locator("nav .logo").textContent(), "Hey there! 👋");
+  assert.equal(
+    await p.locator(".title p").first().textContent(),
+    "I am Mohammed Mayiz Mohtesham",
+  );
+  assert.equal(
+    await p.locator("h1").textContent(),
+    "Data Scientist & Engineer.",
+  );
   await p.mouse.move(350, 450);
   await p.waitForTimeout(300);
   await p.screenshot({ path: "checks/desktop.png" });
@@ -56,7 +106,6 @@ try {
     viewport: { width: 390, height: 844 },
   });
   await touch.addInitScript(() => {
-    sessionStorage.mmyz = "1";
     const proto = WebGLRenderingContext.prototype,
       original = proto.uniform3f;
     proto.uniform3f = function (location, x, y, power) {
@@ -64,10 +113,33 @@ try {
       return original.call(this, location, x, y, power);
     };
   });
-  await touch.goto(url);
+  touch.on("pageerror", (e) => errors.push(e.message));
+  await touch.route(/intro(-small)?\.webp$/, async (r) => {
+    await new Promise((resolve) => setTimeout(resolve, 2500));
+    await r.continue();
+  });
+  await touch.goto(url, { waitUntil: "domcontentloaded" });
+  await touch.waitForTimeout(2120);
+  assert.equal(
+    await touch
+      .locator(".intro")
+      .evaluate((el) => el.getBoundingClientRect().top),
+    0,
+  );
+  await touch.locator(".intro").waitFor({ state: "detached" });
+  await checkPortrait(touch);
+  await touch.screenshot({ path: "checks/portrait-mobile.png" });
+  await scrollToParticles(touch);
+  await touch.screenshot({ path: "checks/particles-mobile.png" });
   await touch.touchscreen.tap(130, 530);
   await touch.waitForFunction(() => window.power > 0);
+  await touch.locator("nav .logo").tap();
+  await touch.waitForFunction(() => scrollY === 0);
+  await checkPortrait(touch);
   await touch.close();
+  await p.mouse.wheel(0, -1100);
+  await p.waitForFunction(() => scrollY === 0);
+  await checkPortrait(p);
   await p.locator("#about .magnet").hover();
   assert.notEqual(
     await p.locator("#about .magnet").evaluate((e) => e.style.translate),
@@ -77,12 +149,24 @@ try {
     await p.locator(".progress").evaluate((e) => e.style.transform),
     "scaleX(0)",
   );
-  await p.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+  await p.evaluate(() => {
+    history.replaceState(null, "", "/");
+    scrollTo({ top: 0, behavior: "instant" });
+  });
   await p.reload();
   assert.equal(await p.locator(".intro").count(), 0);
   await p.evaluate(() => sessionStorage.clear());
   await p.reload();
   await p.getByText("Skip intro").click();
+  await p.locator(".intro").waitFor({ state: "detached" });
+  await checkPortrait(p);
+  await p.evaluate(() => sessionStorage.clear());
+  await p.reload();
+  await p.locator(".intro").waitFor();
+  await p.keyboard.press("Escape");
+  await p.locator(".intro").waitFor({ state: "detached" });
+  await checkPortrait(p);
+  await scrollToParticles(p);
   await p.locator(".menuBtn").click();
   await p.keyboard.press("Escape");
   await p.locator(".menu").waitFor({ state: "hidden" });
@@ -222,6 +306,9 @@ try {
     };
   });
   await mobile.goto(url);
+  assert.equal(await mobile.locator(".intro").count(), 0);
+  await checkPortrait(mobile);
+  await scrollToParticles(mobile);
   await mobile.locator(".menuBtn").tap();
   await mobile.locator('.menu a[href="#play"]').tap();
   await mobile.locator(".games canvas").tap();

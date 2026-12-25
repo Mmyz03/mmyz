@@ -1,4 +1,4 @@
-# Current checkpoint — initial implementation ready for local review
+# Current checkpoint — Task 01 verified locally
 
 Read AGENTS.md, MASTER_PLAN.md, DESIGN.md and this file, then check git status/history and rerun relevant tests. Retain the verified work. The next task is user review and any requested refinement. No remote or deployment authorized.
 
@@ -16,4 +16,12 @@ Read AGENTS.md, MASTER_PLAN.md, DESIGN.md and this file, then check git status/h
 | 10 QA | Verified locally | tests/, checks/. 16 viewports. Fixed hidden input, crop and headline contrast. No axe findings in selected scan |
 | 11 Release preparation | Verified locally | README and .env.example. No deployment |
 
-Last completed — npm run lint, npm test (2 tests), npm run build including tsc, npm run browser passed. npm audit reported zero project vulnerabilities. Mobile Lighthouse 12 local preview 95/100/100/100 after font preload and responsive portrait, LCP 2.6s, CLS 0, TBT 90ms. Not a production guarantee. No hardware FPS, INP, physical devices or live services verified. Last local review address http://127.0.0.1:5174/. See README to restart.
+Initial implementation baseline — npm run lint, npm test (2 tests), npm run build including tsc, npm run browser passed. npm audit reported zero project vulnerabilities. Mobile Lighthouse 12 local preview 95/100/100/100 after font preload and responsive portrait, LCP 2.6s, CLS 0, TBT 90ms. Not a production guarantee. No hardware FPS, INP, physical devices or live services verified. Last local review address http://127.0.0.1:5174/. See README to restart.
+
+## Task 01 — verified
+
+The multilingual dialog now lifts from a permanent portrait at #top. Responsive preload and decode precede the reveal. Skip and Escape return to the same portrait. Manual scroll or the cue reaches #particles with the approved greeting and title. No changes to later sections, API or hosting configuration.
+
+Changed index.html, src/main.tsx, src/style.css, src/Field.tsx, tests/browser.js and the four project guidance files. Local Chrome passed delayed image, normal reveal, 5.2s stationary wait after curtain removal, no initial canvas, return scroll, session replay, Skip, Escape, reduced motion, touch shader input, 16 viewport overflow checks and downstream regressions. CLS 0 in the local entrance sample. No runtime errors or selected axe violations. npm run lint, npm test (2), npm run build including tsc and npm run browser passed.
+
+Review checks/portrait-desktop.png, checks/desktop.png, checks/portrait-mobile.png, checks/particles-mobile.png and checks/entrance.png. Local Vite verified at http://127.0.0.1:5174/. Next step is visual review. Physical device FPS remains unmeasured.

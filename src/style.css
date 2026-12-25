@@ -156,13 +156,10 @@ h3,
   text-wrap: balance;
 }
 h1 {
-  font-size: clamp(32px, 3.67vw, 61px);
+  font-size: clamp(32px, 3.8vw, 62px);
   font-weight: 710;
   margin: 0.19em 0 0.41em;
-  text-wrap: initial;
-}
-.small {
-  display: none;
+  text-wrap: balance;
 }
 .lead {
   font-size: 0.95rem;
@@ -206,30 +203,74 @@ dialog {
 html:has(dialog[open]) {
   overflow: hidden;
 }
+html:has(.intro[open]) {
+  overflow-y: scroll;
+}
+html:has(.intro[open]) body {
+  height: 100dvh;
+  overflow: hidden;
+}
+section.portrait {
+  position: relative;
+  height: 100vh;
+  height: 100dvh;
+  padding: 0;
+  border: 0;
+  background: #161514;
+  overflow: hidden;
+}
+.portrait img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: 50% 9%;
+}
+.portrait::after {
+  content: "";
+  position: absolute;
+  inset: 65% 0 0;
+  background: linear-gradient(transparent, rgba(10, 10, 11, 0.57));
+  pointer-events: none;
+}
+.scrollCue {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  translate: -50% 0;
+  bottom: max(4vh, env(safe-area-inset-bottom));
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-shadow: 0 1px 5px #111;
+}
+.scrollCue span {
+  font-size: 1.3rem;
+  animation: bob 2.6s ease-in-out infinite;
+}
 .intro {
   overflow: hidden;
-  animation: lift 0.7s 2.55s both;
+  will-change: transform;
 }
-.intro img,
+.intro::backdrop {
+  background: transparent;
+}
 .intro > div {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 16%;
-}
-.intro > div {
-  background: #101112;
   display: grid;
   place-items: center;
-  animation: lift 0.66s 1.53s both;
 }
 .intro span {
   position: absolute;
-  font-size: clamp(42px, 6vw, 98px);
+  opacity: 0;
+  font-size: clamp(38px, 6vw, 98px);
   letter-spacing: -0.04em;
-  animation: greet 0.37s both;
 }
 .intro button {
   position: absolute;
@@ -679,14 +720,28 @@ article.reveal figure {
     clip-path: inset(0);
   }
 }
-@keyframes greet {
+nav .logo {
+  font-size: clamp(18px, 1.55vw, 26px);
+  font-weight: 680;
+  letter-spacing: -0.045em;
+}
+.wave {
+  display: inline-block;
+  transform-origin: 70% 80%;
+  animation: wave 1.45s 0.3s ease-in-out both;
+}
+@keyframes wave {
   0%,
   100% {
-    opacity: 0;
+    rotate: 0deg;
   }
-  22%,
+  20%,
+  60% {
+    rotate: 16deg;
+  }
+  40%,
   80% {
-    opacity: 1;
+    rotate: -7deg;
   }
 }
 @keyframes bob {
@@ -834,17 +889,11 @@ article.reveal figure {
   }
 }
 @media (max-width: 520px) {
-  .small {
-    display: block;
-  }
   h1 {
     font-size: 8.7vw;
   }
   .title {
     top: 40%;
-  }
-  .intro img {
-    object-position: center 22%;
   }
   .bar span {
     left: 44%;
@@ -875,9 +924,6 @@ article.reveal figure {
   .cursor {
     display: none;
   }
-}
-.intro img {
-  object-position: 50% 9%;
 }
 header:after {
   background:

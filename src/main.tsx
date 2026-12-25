@@ -2,6 +2,7 @@ import {
   Component,
   useRef,
   useEffect,
+  useLayoutEffect,
   useState,
   lazy,
   Suspense,
@@ -48,6 +49,8 @@ function Resume() {
 }
 function Intro() {
   const dialog = useRef<HTMLDialogElement>(null);
+  const portrait = useRef<HTMLImageElement>(null);
+  const skip = useRef<() => void>(() => {});
   const [show, set] = useState(() => {
     if (
       location.hash ||
@@ -61,43 +64,149 @@ function Intro() {
       return true;
     }
   });
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!show) return;
-    dialog.current!.showModal();
+    const curtain = dialog.current!;
+    const photo = portrait.current!;
+    const motion = matchMedia("(prefers-reduced-motion:reduce)");
+    curtain.showModal();
     try {
       sessionStorage.mmyz = "1";
     } catch {
       /* privacy mode */
     }
-    const id = setTimeout(() => set(false), 3250);
-    return () => clearTimeout(id);
+    let active = true;
+    let requested = false;
+    let skipping = false;
+    let lift: Animation | undefined;
+    const greetings = Array.from(curtain.querySelectorAll("span"));
+    const sequence = greetings.map((word, i) =>
+      word.animate(
+        [
+          { opacity: 0, transform: "translateY(8px)" },
+          { opacity: 1, transform: "translateY(0)", offset: 0.24 },
+          { opacity: 1, transform: "translateY(0)", offset: 0.78 },
+          i === greetings.length - 1
+            ? { opacity: 1 }
+            : { opacity: 0, transform: "translateY(-7px)" },
+        ],
+        { duration: 440, delay: i * 367, fill: "both", easing: "ease-in-out" },
+      ),
+    );
+    // Keep the final word in place until the actual responsive image is ready.
+    const decoded = photo.decode().catch(async () => {
+      if (!photo.complete)
+        await new Promise<void>((resolve) => {
+          photo.addEventListener("load", () => resolve(), { once: true });
+          photo.addEventListener("error", () => resolve(), { once: true });
+        });
+    });
+    const finish = () => {
+      if (!active) return;
+      active = false;
+      curtain.close();
+      set(false);
+    };
+    async function reveal() {
+      if (requested || !active) return;
+      requested = true;
+      await decoded;
+      if (!active) return;
+      if (motion.matches || !photo.naturalWidth) {
+        finish();
+        return;
+      }
+      lift = curtain.animate(
+        [
+          { transform: "translate3d(0,0,0)", borderRadius: "0" },
+          {
+            transform: "translate3d(0,-100%,0)",
+            borderRadius: "0 0 50% 50% / 0 0 12% 12%",
+          },
+        ],
+        {
+          duration: skipping ? 420 : 1050,
+          easing: "cubic-bezier(.76,0,.16,1)",
+          fill: "forwards",
+        },
+      );
+      lift.onfinish = finish;
+    }
+    sequence[sequence.length - 1].onfinish = reveal;
+    skip.current = () => {
+      if (lift) {
+        lift.updatePlaybackRate(3);
+        return;
+      }
+      skipping = true;
+      sequence.forEach((a) => a.finish());
+      void reveal();
+    };
+    motion.addEventListener("change", finish);
+    return () => {
+      active = false;
+      motion.removeEventListener("change", finish);
+      sequence.forEach((a) => a.cancel());
+      lift?.cancel();
+      curtain.close();
+    };
   }, [show]);
-  return show ? (
-    <dialog
-      className="intro"
-      ref={dialog}
-      onCancel={() => set(false)}
-      aria-label="Welcome"
-    >
-      <img
-        src="/intro.webp"
-        srcSet="/intro-small.webp 800w, /intro.webp 1680w"
-        sizes="100vw"
-        alt="Mohammed Mayiz Mohtesham in a light suit"
-        fetchPriority="high"
-      />
-      <div>
-        {["Hello", "ನಮಸ್ಕಾರ", "السلام عليكم", "नमस्ते", "Welcome"].map((g, i) => (
-          <span key={g} style={{ animationDelay: i * 0.33 + "s" }}>
-            {g}
-          </span>
-        ))}
-      </div>
-      <button onClick={() => set(false)}>Skip intro ↗</button>
-    </dialog>
-  ) : null;
+  return (
+    <>
+      <section id="top" className="portrait" aria-label="Portrait">
+        <img
+          ref={portrait}
+          src="/intro.webp"
+          srcSet="/intro-small.webp 800w, /intro.webp 1680w"
+          sizes="100vw"
+          alt="Mohammed Mayiz Mohtesham in a light suit"
+          fetchPriority="high"
+        />
+        <a
+          className="scrollCue"
+          href="#particles"
+          aria-label="Scroll down to the introduction"
+        >
+          Scroll down <span aria-hidden="true">↓</span>
+        </a>
+      </section>
+      {show && (
+        <dialog
+          className="intro"
+          ref={dialog}
+          onCancel={(e) => {
+            e.preventDefault();
+            skip.current();
+          }}
+          aria-label="Welcome"
+        >
+          <div aria-hidden="true">
+            {["Hello", "ನಮಸ್ಕಾರ", "السلام عليكم", "नमस्ते", "Welcome"].map((g) => (
+              <span key={g}>{g}</span>
+            ))}
+          </div>
+          <button onClick={() => skip.current()}>Skip intro ↗</button>
+        </dialog>
+      )}
+    </>
+  );
 }
 function Hero() {
+  const header = useRef<HTMLElement>(null);
+  const [entered, setEntered] = useState(false);
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.intersectionRatio > 0) {
+          setEntered(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.001 },
+    );
+    observer.observe(header.current!);
+    return () => observer.disconnect();
+  }, []);
   const menu = useRef<HTMLDialogElement>(null);
   function close(hash?: string) {
     const d = menu.current!;
@@ -116,11 +225,11 @@ function Hero() {
   }
   return (
     <>
-      <header id="top">
-        <Field />
+      <header ref={header} id="particles" tabIndex={-1}>
+        {entered && <Field />}
         <nav className="wrap">
           <a className="logo" href="#top">
-            mmyz
+            Hey there! <span className={entered ? "wave" : ""}>👋</span>
           </a>
           {[links[0], links[1], links[2], links[7]].map(([l, h]) => (
             <a key={h} href={"#" + h}>
@@ -133,13 +242,8 @@ function Hero() {
         </nav>
         <div className="wrap title">
           <div>
-            <p>Mohammed Mayiz Mohtesham</p>
-            <h1>
-              Data Science, AI/ML
-              <br />
-              &amp; Full-Stack
-              <br className="small" /> Development.
-            </h1>
+            <p>I am Mohammed Mayiz Mohtesham</p>
+            <h1>Data Scientist &amp; Engineer.</h1>
             <p className="lead">
               I build web applications and study how machine learning can help
               people make sense of data.

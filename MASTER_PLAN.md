@@ -166,11 +166,11 @@ Create an original entrance experience inspired by that interaction.
 3. Transition smoothly between greetings.
 4. Use a cinematic curtain, mask or equivalent refined reveal animation.
 5. Reveal my supplied personal photograph behind the entrance transition.
-6. Transition naturally into the interactive particle homepage.
+6. Wait for manual scrolling or a visitor activation of the scroll cue before showing the interactive particle homepage.
 
 The entrance must feel polished and intentional, not like an ordinary loading spinner.
 
-The photograph should appear only during the entrance reveal.
+Task 01 supersedes the temporary reveal. Preload and decode the actual responsive portrait. Keep it in a permanent full-screen first section at #top. Only the multilingual overlay disappears. Skipping and reduced motion retain the portrait. It remains visible indefinitely and visitors can always scroll back up.
 
 Do not repeat my photograph in the About Me section, homepage background or other sections.
 
@@ -253,8 +253,9 @@ Do not sacrifice website usability merely to maintain a high particle count.
 
 Display:
 
-- Mohammed Mayiz Mohtesham or an appropriately shortened visual name.
-- Data Science, AI/ML and Full-Stack Development.
+- Top-left greeting “Hey there! 👋” with a brief wave.
+- Name “I am Mohammed Mayiz Mohtesham”.
+- Heading “Data Scientist & Engineer.”
 - A concise personal introduction.
 - Navigation access.
 - Scroll indicator.
@@ -310,8 +311,8 @@ Synchronize the smooth-scrolling system correctly with scroll-triggered animatio
 
 Implement the website in the following order:
 
-1. Entrance Animation
-2. Interactive Homepage
+1. Multilingual entrance overlay and permanent full-screen portrait
+2. Interactive particle homepage immediately below the portrait, with rendering deferred until visible
 3. About Me
 4. Featured Projects
 5. Other Projects
