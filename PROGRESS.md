@@ -1,11 +1,19 @@
-# Checkpoint
-1 In progress — source review, Vite React TypeScript, native WebGL and CSS, Vercel API. Master saved.
-2–3 Not started — hero, intro, navigation
-4–6 Not started — content and skills
-7–9 Not started — play, messaging, metadata
-10–11 Not started — QA, handoff
-Blocked — live email requires sender and Redis configuration.
-1 Verified — source comparison, PDF render and hash, authentic local captures, dependencies installed and audit clean.
-2–3 In progress — intro, granular field and navigation. Next implement content.
-2–6 Implemented in TSX, awaiting styles and browser verification. 7–9 In progress.
-7–9 Implemented. Build passed after fixing font import. Intro and WebGL screenshots inspected, adjusted crop and contrast. 10–11 In progress — browser matrix, mock tests, metadata and docs.
+# Current checkpoint — initial implementation ready for local review
+
+Read AGENTS.md, MASTER_PLAN.md, DESIGN.md and this file, then check git status/history and rerun relevant tests. Retain the verified work. The next task is user review and any requested refinement. No remote or deployment authorized.
+
+| Milestone | Status | Evidence |
+|---|---|---|
+| 1 Setup | Verified | Vite, TS, Git, PDF visual check, paper hash matched, local captures and public GitHub source review |
+| 2 Entrance and field | Verified in Chrome | src/main.tsx, Field.tsx, public/intro*.webp. Skip, replay prevention, WebGL, touch uniform and fallback |
+| 3 Motion and nav | Verified in Chrome | style.css and main.tsx. Dialog, Escape, anchors, progress, magnet and reduced motion |
+| 4 Projects | Verified locally | data.ts, public/heart.webp and aura.webp. All eight repositories reachable, supplied demos responded 200 including Render after retry |
+| 5 Research and skills | Verified locally | paper preview, download and category selection |
+| 6 Records | Verified locally | Resume and master prompt compared with data.ts, full page screenshots reviewed |
+| 7 Playground | Verified locally | Play.tsx, game.js, ai.js. All modes, reset, gravity controls, touch |
+| 8 Tree | Implemented, mocks verified | Tree.tsx and api/whisper.js. Live email, sender verification and durable limiter blocked by missing configuration |
+| 9 Contact and metadata | Implemented | main.tsx, index.html, public, vite.config.js and vercel.json. Local 404 and metadata checked. Hosted routing unverified |
+| 10 QA | Verified locally | tests/, checks/. 16 viewports. Fixed hidden input, crop and headline contrast. No axe findings in selected scan |
+| 11 Release preparation | Verified locally | README and .env.example. No deployment |
+
+Last completed — npm run lint, npm test (2 tests), npm run build including tsc, npm run browser passed. npm audit reported zero project vulnerabilities. Mobile Lighthouse 12 local preview 95/100/100/100 after font preload and responsive portrait, LCP 2.6s, CLS 0, TBT 90ms. Not a production guarantee. No hardware FPS, INP, physical devices or live services verified. Last local review address http://127.0.0.1:5174/. See README to restart.

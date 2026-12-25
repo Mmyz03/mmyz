@@ -1,88 +1,565 @@
-import {useRef,useEffect,useState,lazy,Suspense,type ReactNode} from 'react'
-import {createRoot} from 'react-dom/client'
-import '@fontsource-variable/inter/index.css'
-import './style.css'
-import Field from './Field'
-import {featured,other,person,skills,history,type Project} from './data'
-const Play=lazy(()=>import('./Play'))
-const Tree=lazy(()=>import('./Tree'))
-const links=[['About','about'],['Projects','projects'],['Research','research'],['Skills','skills'],['Experience','experience'],['Playground','play'],['Whisper Tree','tree'],['Contact','contact']]
-function Out({url,children,label}:{url:string,children:ReactNode,label?:string}){return <a href={url} aria-label={label} target="_blank" rel="noopener noreferrer">{children} ↗</a>}
-function Resume(){return <a className="pill magnet" href={person.resume} download>Download Résumé ↓</a>}
-function Intro(){
-const dialog=useRef<HTMLDialogElement>(null)
-const [show,set]=useState(()=>{if(location.hash||matchMedia('(prefers-reduced-motion:reduce)').matches||location.pathname!=='/')return false;try{return !sessionStorage.mmyz}catch{return true}})
-useEffect(()=>{if(!show)return
-dialog.current!.showModal()
-try{sessionStorage.mmyz='1'}catch{/* privacy mode */}
-const id=setTimeout(()=>set(false),3250)
-return()=>clearTimeout(id)},[show])
-return show?<dialog className="intro" ref={dialog} onCancel={()=>set(false)} aria-label="Welcome"><img src="/intro.webp" alt="Mohammed Mayiz Mohtesham in a light suit" fetchPriority="high"/><div>{['Hello','ನಮಸ್ಕಾರ','السلام عليكم','नमस्ते','Welcome'].map((g,i)=><span key={g} style={{animationDelay:i*.33+'s'}}>{g}</span>)}</div><button onClick={()=>set(false)}>Skip intro ↗</button></dialog>:null
+import {
+  Component,
+  useRef,
+  useEffect,
+  useState,
+  lazy,
+  Suspense,
+  type ReactNode,
+} from "react";
+import { createRoot } from "react-dom/client";
+import "@fontsource-variable/inter/index.css";
+import "./style.css";
+import Field from "./Field";
+import { featured, other, person, skills, history, type Project } from "./data";
+const Play = lazy(() => import("./Play"));
+const Tree = lazy(() => import("./Tree"));
+const links = [
+  ["About", "about"],
+  ["Projects", "projects"],
+  ["Research", "research"],
+  ["Skills", "skills"],
+  ["Experience", "experience"],
+  ["Playground", "play"],
+  ["Whisper Tree", "tree"],
+  ["Contact", "contact"],
+];
+function Out({
+  url,
+  children,
+  label,
+}: {
+  url: string;
+  children: ReactNode;
+  label?: string;
+}) {
+  return (
+    <a href={url} aria-label={label} target="_blank" rel="noopener noreferrer">
+      {children} ↗
+    </a>
+  );
 }
-function Hero(){
-const menu=useRef<HTMLDialogElement>(null)
-function close(hash?:string){
-const d=menu.current!
-d.classList.add('closing')
-setTimeout(()=>{d.close();d.classList.remove('closing');if(hash){location.hash=hash;document.getElementById(hash)?.focus({preventScroll:true})}},matchMedia('(prefers-reduced-motion: reduce)').matches?0:240)
+function Resume() {
+  return (
+    <a className="pill magnet" href={person.resume} download>
+      Download Résumé ↓
+    </a>
+  );
 }
-return <><header id="top"><Field/><nav className="wrap"><a className="logo" href="#top">mmyz</a>{[links[0],links[1],links[2],links[7]].map(([l,h])=><a key={h} href={'#'+h}>{l}</a>)}<button className="menuBtn" onClick={()=>menu.current?.showModal()}>Menu <i/></button></nav>
-<div className="wrap title"><div><p>Mohammed Mayiz Mohtesham</p><h1>Data Science, AI/ML<br/>&amp; Full-Stack<br className="small"/> Development.</h1><p className="lead">I build web applications and study how machine learning can help people make sense of data.</p></div></div>
-</header><div className="bar"><a className="wrap" href="#about">About Me <span>↓</span><small>Bhatkal, India</small></a></div>
-<dialog ref={menu} className="menu" aria-label="Navigation" onCancel={e=>{e.preventDefault();close()}}><div className="wrap"><button onClick={()=>close()}>Close ×</button>{links.map(([l,h])=><a key={h} href={'#'+h} onClick={e=>{e.preventDefault();close(h)}}>{l} ↘</a>)}</div></dialog></>
+function Intro() {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [show, set] = useState(() => {
+    if (
+      location.hash ||
+      matchMedia("(prefers-reduced-motion:reduce)").matches ||
+      location.pathname !== "/"
+    )
+      return false;
+    try {
+      return !sessionStorage.mmyz;
+    } catch {
+      return true;
+    }
+  });
+  useEffect(() => {
+    if (!show) return;
+    dialog.current!.showModal();
+    try {
+      sessionStorage.mmyz = "1";
+    } catch {
+      /* privacy mode */
+    }
+    const id = setTimeout(() => set(false), 3250);
+    return () => clearTimeout(id);
+  }, [show]);
+  return show ? (
+    <dialog
+      className="intro"
+      ref={dialog}
+      onCancel={() => set(false)}
+      aria-label="Welcome"
+    >
+      <img
+        src="/intro.webp"
+        srcSet="/intro-small.webp 800w, /intro.webp 1680w"
+        sizes="100vw"
+        alt="Mohammed Mayiz Mohtesham in a light suit"
+        fetchPriority="high"
+      />
+      <div>
+        {["Hello", "ನಮಸ್ಕಾರ", "السلام عليكم", "नमस्ते", "Welcome"].map((g, i) => (
+          <span key={g} style={{ animationDelay: i * 0.33 + "s" }}>
+            {g}
+          </span>
+        ))}
+      </div>
+      <button onClick={() => set(false)}>Skip intro ↗</button>
+    </dialog>
+  ) : null;
 }
-function Actions({p}:{p:Project}){return <div className="actions"><Out url={'https://github.com/'+p.repo} label={p.name+' GitHub'}>GitHub</Out>{p.live&&<Out url={p.live} label={p.name+' Live Demo'}>Live Demo</Out>}</div>}
-function Artwork({p}:{p:Project}){
-if(p.image)return <figure><img loading="lazy" src={'/'+p.image+'.webp'} alt={p.name+' homepage'}/></figure>
-const voice=p.name==='HisabKitab'
-return <figure className={voice?'voice':'facility'}><svg viewBox="0 0 700 450" aria-hidden="true">{voice?Array.from({length:117},(_,i)=>{const a=12+Math.abs(Math.sin(i*.19)*Math.cos(i*.047))*155*Math.sin(i/117*Math.PI);return <path key={i} d={'M'+(60+i*5)+' '+(225-a)+'v'+a*2} stroke="currentColor" strokeWidth="3" strokeLinecap="round"/>}):Array.from({length:26},(_,i)=><path key={i} d="M150 15H550L675 140V310L550 435H150L25 310V140Z" fill="none" stroke="#f45338" strokeWidth={i%5?1:6} transform={'translate(350 225) scale('+Math.pow(.89,i)+') translate(-350 -225)'}/>)}</svg><figcaption>{voice?'Voice waveform':'Asterion corridor'} · Illustration</figcaption></figure>
+function Hero() {
+  const menu = useRef<HTMLDialogElement>(null);
+  function close(hash?: string) {
+    const d = menu.current!;
+    d.classList.add("closing");
+    setTimeout(
+      () => {
+        d.close();
+        d.classList.remove("closing");
+        if (hash) {
+          location.hash = hash;
+          document.getElementById(hash)?.focus({ preventScroll: true });
+        }
+      },
+      matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 240,
+    );
+  }
+  return (
+    <>
+      <header id="top">
+        <Field />
+        <nav className="wrap">
+          <a className="logo" href="#top">
+            mmyz
+          </a>
+          {[links[0], links[1], links[2], links[7]].map(([l, h]) => (
+            <a key={h} href={"#" + h}>
+              {l}
+            </a>
+          ))}
+          <button className="menuBtn" onClick={() => menu.current?.showModal()}>
+            Menu <i />
+          </button>
+        </nav>
+        <div className="wrap title">
+          <div>
+            <p>Mohammed Mayiz Mohtesham</p>
+            <h1>
+              Data Science, AI/ML
+              <br />
+              &amp; Full-Stack
+              <br className="small" /> Development.
+            </h1>
+            <p className="lead">
+              I build web applications and study how machine learning can help
+              people make sense of data.
+            </p>
+          </div>
+        </div>
+      </header>
+      <div className="bar">
+        <a className="wrap" href="#about">
+          Explore <span>↓</span>
+          <small>Bhatkal, India</small>
+        </a>
+      </div>
+      <dialog
+        ref={menu}
+        className="menu"
+        aria-label="Navigation"
+        onCancel={(e) => {
+          e.preventDefault();
+          close();
+        }}
+      >
+        <div className="wrap">
+          <button onClick={() => close()}>Close ×</button>
+          {links.map(([l, h]) => (
+            <a
+              key={h}
+              href={"#" + h}
+              onClick={(e) => {
+                e.preventDefault();
+                close(h);
+              }}
+            >
+              {l} ↘
+            </a>
+          ))}
+        </div>
+      </dialog>
+    </>
+  );
 }
-function Skills(){
-const [idx,select]=useState(0)
-const [category,project,...nodes]=skills[idx]
-return <section className="wrap" id="skills"><h2>Skills &amp; Technologies</h2><div className="network"><div>{skills.map(([label],i)=><button key={label} aria-pressed={i===idx} onClick={()=>select(i)}>{label}</button>)}</div>
-<div className="orbit" key={category} aria-live="polite"><svg aria-hidden="true" viewBox="0 0 100 100">{nodes.map((n,i)=><line key={n} x1="50" y1="50" x2={50+36*Math.cos(i*2*Math.PI/nodes.length)} y2={50+36*Math.sin(i*2*Math.PI/nodes.length)}/>)}</svg>
-<a href={'#'+project.replace(' ','-')}>Related project<br/>{project} ↗</a>
-{nodes.map((n,i)=><span key={n} style={{left:50+36*Math.cos(i*2*Math.PI/nodes.length)+'%',top:50+36*Math.sin(i*2*Math.PI/nodes.length)+'%',animationDelay:-i+'s'}}>{n}</span>)}</div></div>
-<details><summary>View all skills</summary>{skills.map(([label,,...items])=><p key={label}><b>{label}</b> — {items.join(', ')}</p>)}</details></section>
+function Actions({ p }: { p: Project }) {
+  return (
+    <div className="actions">
+      <Out url={"https://github.com/" + p.repo} label={p.name + " GitHub"}>
+        GitHub
+      </Out>
+      {p.live && (
+        <Out url={p.live} label={p.name + " Live Demo"}>
+          Live Demo
+        </Out>
+      )}
+    </div>
+  );
 }
-function Portfolio(){
-return <main><section className="wrap split" id="about"><h2>About Me</h2><div><p className="bio">I’m Mayiz, a computer science undergraduate specializing in data science in Bhatkal, India.</p><p>I like working on both sides of an application, from the model behind a prediction to the screen that explains it. My research interests include machine learning and natural language processing.</p><Resume/></div></section>
-<div className="paper"><section id="projects" className="wrap"><h2>Featured Projects</h2>{featured.map((p,i)=><article key={p.name} id={p.name.replace(' ','-')}><Artwork p={p}/><div><small>0{i+1} / {p.category}</small><h3>{p.name}</h3><p>{p.description}</p><p className="stack">{p.stack}</p><Actions p={p}/></div></article>)}
-<h2>Other Projects</h2>{other.map(p=><div key={p.name} className="row"><h3>{p.name}</h3><div>{p.description}<div className="stack">{p.stack}</div></div><Actions p={p}/></div>)}</section></div>
-<section className="wrap split" id="research"><img loading="lazy" src="/paper.webp" alt="First page of the I-HEART paper"/><div><h2>Research Paper</h2><p className="bio">I-HEART: A Unified Machine Learning Application for Diabetes and Cardiovascular Disease Risk Assessment</p><div className="actions"><Out url="/Research_Paper.pdf">View Paper</Out><a href="/Research_Paper.pdf" download>Download Paper ↓</a></div></div></section>
-<Skills/><div className="paper"><div className="wrap records" id="experience">{history.map(([title,...items])=><section className="split" key={title}><h2>{title}</h2><div>{items.map(item=><div key={item[1]}><small>{item[0]}</small><h3>{item[1]}</h3>{item.length>2&&<p>{item[2]}</p>}</div>)}</div></section>)}</div></div>
-<section className="wrap" id="play"><h2>Interactive Playground</h2><Deferred><Play/></Deferred></section>
-<section id="tree"><Deferred><Tree/></Deferred></section>
-<section className="wrap" id="contact"><h2>Contact</h2><p>Have a project, collaboration or job opportunity in mind?</p><a className="email" href={'mailto:'+person.email}>{person.email} ↗</a><div className="actions"><Out url={person.github}>GitHub</Out><Out url={person.linkedin}>LinkedIn</Out><Resume/></div></section></main>
+function Artwork({ p }: { p: Project }) {
+  if (p.image)
+    return (
+      <figure>
+        <img
+          loading="lazy"
+          src={"/" + p.image + ".webp"}
+          alt={p.name + " homepage"}
+        />
+      </figure>
+    );
+  const voice = p.name === "HisabKitab";
+  return (
+    <figure className={voice ? "voice" : "facility"}>
+      <svg viewBox="0 0 700 450" aria-hidden="true">
+        {voice
+          ? Array.from({ length: 117 }, (_, i) => {
+              const a =
+                12 +
+                Math.abs(Math.sin(i * 0.19) * Math.cos(i * 0.047)) *
+                  155 *
+                  Math.sin((i / 117) * Math.PI);
+              return (
+                <path
+                  key={i}
+                  d={"M" + (60 + i * 5) + " " + (225 - a) + "v" + a * 2}
+                  stroke="currentColor"
+                  strokeWidth="3"
+                  strokeLinecap="round"
+                />
+              );
+            })
+          : Array.from({ length: 26 }, (_, i) => (
+              <path
+                key={i}
+                d="M150 15H550L675 140V310L550 435H150L25 310V140Z"
+                fill="none"
+                stroke="#f45338"
+                strokeWidth={i % 5 ? 1 : 6}
+                transform={
+                  "translate(350 225) scale(" +
+                  Math.pow(0.89, i) +
+                  ") translate(-350 -225)"
+                }
+              />
+            ))}
+      </svg>
+      <figcaption>
+        {voice ? "Voice waveform" : "Asterion corridor"} · Illustration
+      </figcaption>
+    </figure>
+  );
 }
-function Deferred({children}:{children:ReactNode}){
-const [ready,set]=useState(false),ref=useRef<HTMLDivElement>(null)
-useEffect(()=>{const io=new IntersectionObserver(([e])=>{if(e.isIntersecting){set(true);io.disconnect()}},{rootMargin:'700px'});io.observe(ref.current!);return()=>io.disconnect()},[])
-return <div ref={ref} className="defer">{ready&&<Suspense fallback="Loading…">{children}</Suspense>}</div>
+function Skills() {
+  const [idx, select] = useState(0);
+  const [category, project, ...nodes] = skills[idx];
+  return (
+    <section className="wrap" id="skills">
+      <h2>Skills &amp; Technologies</h2>
+      <div className="network">
+        <div>
+          {skills.map(([label], i) => (
+            <button
+              key={label}
+              aria-pressed={i === idx}
+              onClick={() => select(i)}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+        <div
+          className="orbit"
+          onPointerMove={(e) => {
+            if (
+              e.pointerType !== "mouse" ||
+              matchMedia("(prefers-reduced-motion: reduce)").matches
+            )
+              return;
+            const b = e.currentTarget.getBoundingClientRect();
+            e.currentTarget.style.transform =
+              "perspective(800px) rotateY(" +
+              ((e.clientX - b.left) / b.width - 0.5) * 12 +
+              "deg) rotateX(" +
+              (0.5 - (e.clientY - b.top) / b.height) * 12 +
+              "deg)";
+          }}
+          onPointerLeave={(e) => (e.currentTarget.style.transform = "")}
+          key={category}
+          aria-live="polite"
+        >
+          <svg aria-hidden="true" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="36" fill="none" opacity=".6" />
+            <circle cx="50" cy="50" r="23" fill="none" opacity=".35" />
+            {nodes.map((n, i) => (
+              <line
+                key={n}
+                x1="50"
+                y1="50"
+                x2={50 + 36 * Math.cos((i * 2 * Math.PI) / nodes.length)}
+                y2={50 + 36 * Math.sin((i * 2 * Math.PI) / nodes.length)}
+              />
+            ))}
+          </svg>
+          <a href={"#" + project.replace(" ", "-")}>
+            Related project
+            <br />
+            {project} ↗
+          </a>
+          {nodes.map((n, i) => (
+            <span
+              key={n}
+              style={{
+                left:
+                  50 + 36 * Math.cos((i * 2 * Math.PI) / nodes.length) + "%",
+                top: 50 + 36 * Math.sin((i * 2 * Math.PI) / nodes.length) + "%",
+                animationDelay: -i + "s",
+              }}
+            >
+              {n}
+            </span>
+          ))}
+        </div>
+      </div>
+      <details>
+        <summary>View all skills</summary>
+        {skills.map(([label, , ...items]) => (
+          <p key={label}>
+            <b>{label}</b> — {items.join(", ")}
+          </p>
+        ))}
+      </details>
+    </section>
+  );
 }
-function App(){
-useEffect(()=>{
-const reduce=matchMedia('(prefers-reduced-motion:reduce)'),fine=matchMedia('(pointer:fine)')
-const ring=document.querySelector<HTMLElement>('.cursor')!,progress=document.querySelector<HTMLElement>('.progress')!
-function scroll(){progress.style.transform='scaleX('+scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+')'}
-let prev:HTMLElement|null=null
-function move(e:PointerEvent){
-if(!fine.matches||reduce.matches)return
-ring.style.transform='translate('+e.clientX+'px,'+e.clientY+'px)'
-const a=(e.target as Element).closest<HTMLElement>('button,a,summary')
-ring.classList.toggle('over',!!a)
-if(prev&&prev!==a)prev.style.translate=''
-if(a?.matches('.magnet')){const b=a.getBoundingClientRect();a.style.translate=(e.clientX-b.left-b.width/2)*.09+'px '+(e.clientY-b.top-b.height/2)*.18+'px';prev=a}
+function Portfolio() {
+  return (
+    <main>
+      <section className="wrap split" id="about">
+        <h2>About Me</h2>
+        <div>
+          <p className="bio">
+            I’m Mayiz, a computer science undergraduate specializing in data
+            science in Bhatkal, India.
+          </p>
+          <p>
+            I like working on both sides of an application, from the model
+            behind a prediction to the screen that explains it. My research
+            interests include machine learning and natural language processing.
+          </p>
+          <Resume />
+        </div>
+      </section>
+      <div className="paper">
+        <section id="projects" className="wrap">
+          <h2>Featured Projects</h2>
+          {featured.map((p, i) => (
+            <article key={p.name} id={p.name.replace(" ", "-")}>
+              <Artwork p={p} />
+              <div>
+                <small>
+                  0{i + 1} / {p.category}
+                </small>
+                <h3>{p.name}</h3>
+                <p>{p.description}</p>
+                <p className="stack">{p.stack}</p>
+                <Actions p={p} />
+              </div>
+            </article>
+          ))}
+          <h2>Other Projects</h2>
+          {other.map((p) => (
+            <div key={p.name} className="row">
+              <h3>{p.name}</h3>
+              <div>
+                {p.description}
+                <div className="stack">{p.stack}</div>
+              </div>
+              <Actions p={p} />
+            </div>
+          ))}
+        </section>
+      </div>
+      <section className="wrap split" id="research">
+        <img
+          loading="lazy"
+          src="/paper.webp"
+          alt="First page of the I-HEART paper"
+        />
+        <div>
+          <h2>Research Paper</h2>
+          <p className="bio">
+            I-HEART: A Unified Machine Learning Application for Diabetes and
+            Cardiovascular Disease Risk Assessment
+          </p>
+          <div className="actions">
+            <Out url="/Research_Paper.pdf">View Paper</Out>
+            <a href="/Research_Paper.pdf" download>
+              Download Paper ↓
+            </a>
+          </div>
+        </div>
+      </section>
+      <Skills />
+      <div className="paper">
+        <div className="wrap records" id="experience">
+          {history.map(([title, ...items]) => (
+            <section className="split" key={title}>
+              <h2>{title}</h2>
+              <div>
+                {items.map((item) => (
+                  <div key={item[1]}>
+                    <small>{item[0]}</small>
+                    <h3>{item[1]}</h3>
+                    {item.length > 2 && <p>{item[2]}</p>}
+                  </div>
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
+      </div>
+      <section className="wrap" id="play">
+        <h2>Interactive Playground</h2>
+        <Deferred>
+          <Play />
+        </Deferred>
+      </section>
+      <section id="tree">
+        <Deferred>
+          <Tree />
+        </Deferred>
+      </section>
+      <section className="wrap" id="contact">
+        <h2>Contact</h2>
+        <p>Have a project, collaboration or job opportunity in mind?</p>
+        <a className="email" href={"mailto:" + person.email}>
+          {person.email} ↗
+        </a>
+        <div className="actions">
+          <Out url={person.github}>GitHub</Out>
+          <Out url={person.linkedin}>LinkedIn</Out>
+          <Resume />
+        </div>
+      </section>
+    </main>
+  );
 }
-const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('reveal');io.unobserve(e.target)}}))
-document.querySelectorAll('article,section h2,.row,.records section').forEach(el=>io.observe(el))
-document.querySelectorAll<HTMLElement>('section[id],#experience').forEach(el=>el.tabIndex=-1)
-window.addEventListener('pointermove',move);window.addEventListener('scroll',scroll);scroll()
-if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:'instant'})
-return()=>{io.disconnect();window.removeEventListener('pointermove',move);window.removeEventListener('scroll',scroll)}
-},[])
-return <><a href="#about" className="skip">Skip to content</a><Intro/><Hero/><Portfolio/><footer className="wrap"><b className="logo">mmyz</b><span>© {new Date().getFullYear()} {person.name}</span><Out url={person.github}>GitHub</Out><Out url={person.linkedin}>LinkedIn</Out><a href="#top">Back to top ↑</a></footer><div className="progress"/><div className="cursor"/></>
+class Optional extends Component<{ children: ReactNode }> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  render() {
+    return this.state.failed ? (
+      <p>This experience could not load. Refresh to try again.</p>
+    ) : (
+      this.props.children
+    );
+  }
 }
-createRoot(document.getElementById('root')!).render(<App/>)
-
+function Deferred({ children }: { children: ReactNode }) {
+  const [ready, set] = useState(false),
+    ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          set(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "700px" },
+    );
+    io.observe(ref.current!);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <div ref={ref} className="defer">
+      {ready && (
+        <Optional>
+          <Suspense fallback="Loading…">{children}</Suspense>
+        </Optional>
+      )}
+    </div>
+  );
+}
+function App() {
+  useEffect(() => {
+    const reduce = matchMedia("(prefers-reduced-motion:reduce)"),
+      fine = matchMedia("(pointer:fine)");
+    const ring = document.querySelector<HTMLElement>(".cursor")!,
+      progress = document.querySelector<HTMLElement>(".progress")!;
+    function scroll() {
+      progress.style.transform =
+        "scaleX(" +
+        scrollY /
+          Math.max(1, document.documentElement.scrollHeight - innerHeight) +
+        ")";
+    }
+    let prev: HTMLElement | null = null;
+    function move(e: PointerEvent) {
+      if (!fine.matches || reduce.matches) return;
+      ring.style.transform =
+        "translate(" + e.clientX + "px," + e.clientY + "px)";
+      const a = (e.target as Element).closest<HTMLElement>("button,a,summary");
+      ring.classList.toggle("over", !!a);
+      if (prev && prev !== a) prev.style.translate = "";
+      if (a?.matches(".magnet")) {
+        const b = a.getBoundingClientRect();
+        a.style.translate =
+          (e.clientX - b.left - b.width / 2) * 0.09 +
+          "px " +
+          (e.clientY - b.top - b.height / 2) * 0.18 +
+          "px";
+        prev = a;
+      }
+    }
+    const io = new IntersectionObserver((entries) =>
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add("reveal");
+          io.unobserve(e.target);
+        }
+      }),
+    );
+    document
+      .querySelectorAll("article,section h2,.row,.records section")
+      .forEach((el) => io.observe(el));
+    document
+      .querySelectorAll<HTMLElement>("section[id],#experience")
+      .forEach((el) => (el.tabIndex = -1));
+    window.addEventListener("pointermove", move);
+    window.addEventListener("scroll", scroll);
+    scroll();
+    if (location.hash)
+      document
+        .getElementById(location.hash.slice(1))
+        ?.scrollIntoView({ behavior: "instant" });
+    return () => {
+      io.disconnect();
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("scroll", scroll);
+    };
+  }, []);
+  return (
+    <>
+      <a href="#about" className="skip">
+        Skip to content
+      </a>
+      <Intro />
+      <Hero />
+      <Portfolio />
+      <footer className="wrap">
+        <b className="logo">mmyz</b>
+        <span>
+          © {new Date().getFullYear()} {person.name}
+        </span>
+        <Out url={person.github}>GitHub</Out>
+        <Out url={person.linkedin}>LinkedIn</Out>
+        <a href="#top">Back to top ↑</a>
+      </footer>
+      <div className="progress" />
+      <div className="cursor" />
+    </>
+  );
+}
+createRoot(document.getElementById("root")!).render(<App />);
