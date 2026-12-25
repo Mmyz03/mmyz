@@ -1,11 +1,11 @@
-# Current checkpoint — Task 02 verified locally
+# Current checkpoint — Task 03 verified locally
 
 Read AGENTS.md, MASTER_PLAN.md, DESIGN.md and this file, then check git status/history and rerun relevant tests. Retain the verified work. The next task is user review and any requested refinement. No remote or deployment authorized.
 
 | Milestone | Status | Evidence |
 |---|---|---|
 | 1 Setup | Verified | Vite, TS, Git, PDF visual check, paper hash matched, local captures and public GitHub source review |
-| 2 Entrance and field | Verified in Chrome | src/main.tsx, Field.tsx, public/intro*.webp. Skip, replay prevention, WebGL, touch uniform and fallback |
+| 2 Entrance and field | Verified in Chrome | src/main.tsx, Field.tsx, public/intro*.webp. Skip, refresh replay, WebGL, touch uniform and fallback |
 | 3 Motion and nav | Verified in Chrome | style.css and main.tsx. Dialog, Escape, anchors, progress, magnet and reduced motion |
 | 4 Projects | Verified locally | data.ts, public/heart.webp and aura.webp. All eight repositories reachable, supplied demos responded 200 including Render after retry |
 | 5 Research and skills | Verified locally | paper preview, download and category selection |
@@ -32,3 +32,10 @@ The two-screen opening is superseded. One permanent #top combines the original p
 Chrome verified preloading with a delayed photograph, normal and skipped greeting, Escape, return scroll, persistence after 5.2s, one canvas, desktop and touch shader response, offscreen pause, no WebGL, reduced motion and downstream regressions. Reviewed checks/hero-desktop.png, hero-laptop.png, hero-tablet.png, hero-mobile.png and hero-about.png. Refined arm mask after the first review. Sixteen sizes passed layout checks. No browser errors or selected axe violations. TypeScript, production build, lint, both unit tests and Playwright passed.
 
 Local mobile Lighthouse 96 performance, 100 accessibility, 100 best practices, 100 SEO. FCP 1.4s, LCP 2.6s, CLS 0, TBT 100ms. LCP slightly exceeds the 2.5s goal. Physical-device FPS and INP remain unverified. Local review at http://127.0.0.1:5174/. Next step is user review. No publication authorized.
+## Task 03 — verified against 85feab8
+
+Session-based entrance replay prevention is superseded. The curtain now plays on every normal document opening and refresh, including consecutive reloads in one tab. A refresh clears stale section fragments and returns to the top. Scrolling and internal links stay in the same document. Reduced motion bypasses the curtain. The original subject remains proportional, with the lower jacket masked to transparent at waist height. The About Me opening now names Bhatkal, Karnataka, India.
+
+Changed public/silhouette.svg, src/style.css, src/main.tsx, tests/browser.js and the project guidance files. Corrected README replay instructions. Type checking, lint, two unit tests, build and Chrome regression suite passed. Verified delayed portrait, three full desktop reloads including a lower section and a scrolled page without a fragment, touch reload, Skip, Escape, reduced motion, navigation, mouse and touch, offscreen pause and 16 viewport sizes. No runtime errors or selected axe violations. Inspected checks/hero-desktop.png, hero-mobile.png, hero-tablet.png, hero-compact.png, hero-landscape.png and task03-about.png.
+
+Local Lighthouse mobile sample 94 performance, 100 accessibility, 100 best practices, 100 SEO. LCP 2.7s, FCP 1.5s, TBT 150ms and CLS 0. LCP exceeds the 2.5s target. Hardware FPS and field INP unmeasured. Local URL http://127.0.0.1:5174/ verified. Next step is user review. No remote actions authorized.

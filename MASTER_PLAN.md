@@ -178,13 +178,13 @@ Use the actual photograph I attach to this prompt.
 
 Do not generate a replacement portrait or modify my facial features.
 
-Optimize its cropping, positioning, resolution and loading behavior for desktop and mobile.
+Keep natural proportions and frame the original portrait from head to waist. Fade the jacket into the gold particle field above the trousers, keeping the subject on the right on desktop and centered above the introduction on portrait screens. Preserve responsive image loading.
 
 The entrance must not introduce unnecessarily long delays.
 
 Provide an accessible way to skip the entrance.
 
-Avoid replaying the full entrance unnecessarily during internal navigation or repeated interactions within the same session.
+Task 03 supersedes session-based replay prevention. Play the entrance on each new document load and every refresh, including repeated refreshes in the same tab. A reload starts at the top even after section navigation. Do not store replay flags or retrigger the curtain during in-page navigation or scrolling. Keep Skip, Escape and the reduced-motion bypass.
 
 Support reduced-motion preferences.
 
@@ -358,7 +358,11 @@ Professional interests:
 - Software Engineering
 - Research and Innovation
 
-Suggested introduction:
+Required first sentence (Task 03)
+
+I’m Mayiz, a computer science undergraduate specializing in data science, based in Bhatkal, Karnataka, India.
+
+Keep the remainder of About Me unchanged. Original background material follows.
 
 I am a Computer Science and Engineering undergraduate specializing in Data Science, passionate about artificial intelligence, machine learning and full-stack development. I enjoy transforming ideas into practical, data-driven solutions by combining analytical thinking with modern software development. My interests extend into research, innovation, collaborative problem-solving and leadership.
 

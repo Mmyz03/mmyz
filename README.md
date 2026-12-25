@@ -4,7 +4,7 @@ A single-page portfolio for Mohammed Mayiz Mohtesham. React and TypeScript rende
 
 ## Local use
 
-Tested with Node 22.16, npm 10 and installed Chrome. In E:/projects/mmyz run npm ci (or npm install), npm run dev and open the printed URL. To reproduce the review address run npm run dev -- --host 127.0.0.1 --port 5174. Vite dev and preview both serve the real /api/whisper handler via vite.config.js. No credentials are needed to browse. The intro runs once per tab session. Clear sessionStorage.mmyz or open a fresh tab to replay. Direct section links and reduced motion skip it.
+Tested with Node 22.16, npm 10 and installed Chrome. In E:/projects/mmyz run npm ci (or npm install), npm run dev and open the printed URL. To reproduce the review address run npm run dev -- --host 127.0.0.1 --port 5174. Vite dev and preview both serve the real /api/whisper handler via vite.config.js. No credentials are needed to browse. Reload to replay the entrance from the top, including after a section link. Normal in-page navigation does not replay it. Skip and Escape shorten the entrance. Reduced motion bypasses it.
 
 Run npm run typecheck, npm run lint, npm test, npm run build, npm run browser, npm audit and npm run preview. Browser checks use installed Chrome, built dist and loopback port 4178, writing images to ignored checks/. They mock all browser submissions. Unit tests mock both services. For the platform runtime use npx vercel dev after authorizing and linking the new project. Use a separate test database and verified test sender for real delivery checks. Never submit real private notes during testing.
 

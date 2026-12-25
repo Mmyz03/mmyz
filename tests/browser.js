@@ -135,6 +135,7 @@ try {
   await touch.locator("nav .logo").tap();
   await touch.waitForFunction(() => scrollY === 0);
   await checkHero(touch);
+  await replayFromCurrentPosition(touch);
   await touch.close();
   await p.mouse.wheel(0, 470);
   await p.waitForFunction(() => scrollY > 400);
@@ -162,18 +163,45 @@ try {
     await p.locator(".progress").evaluate((e) => e.style.transform),
     "scaleX(0)",
   );
-  await p.evaluate(() => {
-    history.replaceState(null, "", "/");
-    scrollTo({ top: 0, behavior: "instant" });
-  });
-  await p.reload();
   assert.equal(await p.locator(".intro").count(), 0);
-  await p.evaluate(() => sessionStorage.clear());
+  assert.equal(
+    await p
+      .locator("#about .bio")
+      .innerText()
+      .then((t) => t.replace(/\s+/g, " ")),
+    "I’m Mayiz, a computer science undergraduate specializing in data science, based in Bhatkal, Karnataka, India.",
+  );
+  await p.locator("#about").scrollIntoViewIfNeeded();
+  await p.screenshot({ path: "checks/task03-about.png" });
+
+  async function replayFromCurrentPosition(page) {
+    await page.reload();
+    await page.locator(".intro[open]").waitFor();
+    assert.equal(await page.evaluate(() => scrollY), 0);
+    assert.equal(new URL(page.url()).hash, "");
+    await page.waitForFunction(() =>
+      document
+        .querySelector(".intro")
+        ?.getAnimations()
+        .some((a) => a.currentTime > 0),
+    );
+    await page.locator(".intro").waitFor({ state: "detached" });
+    await checkHero(page);
+  }
+  // Retain the hash from the scroll cue and the same tab across reloads.
+  assert.equal(new URL(p.url()).hash, "#about");
+  assert.ok(await p.evaluate(() => scrollY > 0));
+  await replayFromCurrentPosition(p);
+  await replayFromCurrentPosition(p);
+  await p.evaluate(() =>
+    scrollTo({ top: document.body.scrollHeight, behavior: "instant" }),
+  );
+  assert.ok(await p.evaluate(() => scrollY > innerHeight));
+  await replayFromCurrentPosition(p);
   await p.reload();
   await p.getByText("Skip intro").click();
   await p.locator(".intro").waitFor({ state: "detached" });
   await checkHero(p);
-  await p.evaluate(() => sessionStorage.clear());
   await p.reload();
   await p.locator(".intro").waitFor();
   await p.keyboard.press("Escape");
@@ -333,6 +361,9 @@ try {
   assert.equal(await mobile.locator(".intro").count(), 0);
   await checkHero(mobile);
 
+  await mobile.reload();
+  assert.equal(await mobile.locator(".intro").count(), 0);
+  await checkHero(mobile);
   await mobile.locator(".menuBtn").tap();
   await mobile.locator('.menu a[href="#play"]').tap();
   await mobile.locator(".games canvas").tap();

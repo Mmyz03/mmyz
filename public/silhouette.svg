@@ -1,11 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2252 4000" preserveAspectRatio="none">
   <!-- Alpha stencil in the coordinate system of the supplied full-length portrait. -->
   <defs>
+    <!-- Fade through the jacket at the waist, above the trouser line. -->
+    <linearGradient id="waist" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="1350" y2="1840">
+      <stop offset="0" stop-color="white"/>
+      <stop offset=".24" stop-color="white" stop-opacity=".92"/>
+      <stop offset=".55" stop-color="white" stop-opacity=".54"/>
+      <stop offset=".84" stop-color="white" stop-opacity=".09"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
     <filter id="edge" color-interpolation-filters="sRGB">
       <feGaussianBlur stdDeviation="2.7"/>
     </filter>
   </defs>
-  <path fill="white" filter="url(#edge)" fill-rule="evenodd" d="
+  <path fill="url(#waist)" filter="url(#edge)" fill-rule="evenodd" d="
   M 952 915 L 943 858 Q 914 829 910 797
   C 883 805 881 766 876 731 Q 870 684 892 700
   L 890 666 880 650 876 593 879 563 888 529 901 505
@@ -21,12 +29,7 @@
   Q 1660 1312 1668 1359 L 1654 1381 1687 1470
   Q 1705 1490 1700 1518 L 1724 1559 1729 1598
   Q 1745 1626 1735 1669 L 1717 1728 1690 1797 1665 1842
-  1630 1940 1591 2020 1565 2087 1516 2122 1482 2160
-  1453 2179 1443 2280 1456 2370 1491 2516 1489 2600
-  1523 2746 1524 2800 1473 2950 655 2950 635 2790 702 2460
-  645 2150 594 2310 581 2410 558 2498 536 2510 505 2488
-  449 2430 413 2365 432 2210 420 2188 445 2012
-  455 1983 455 1934 469 1855 480 1828 485 1779 499 1742
+  1660 1850 470 1850 480 1828 485 1779 499 1742
   492 1721 501 1675 506 1656 519 1589 540 1511 541 1466
   558 1422 558 1390 585 1329 586 1286 610 1200 613 1173
   632 1123 639 1073 Q 644 1025 674 1018

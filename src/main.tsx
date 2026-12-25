@@ -58,30 +58,15 @@ function Hero() {
   const dialog = useRef<HTMLDialogElement>(null);
   const portrait = useRef<HTMLImageElement>(null);
   const skip = useRef<() => void>(() => {});
-  const [show, set] = useState(() => {
-    if (
-      location.hash ||
-      matchMedia("(prefers-reduced-motion:reduce)").matches ||
-      location.pathname !== "/"
-    )
-      return false;
-    try {
-      return !sessionStorage.mmyz;
-    } catch {
-      return true;
-    }
-  });
+  const [show, set] = useState(
+    () => !matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
   useLayoutEffect(() => {
     if (!show) return;
     const curtain = dialog.current!;
     const photo = portrait.current!;
     const motion = matchMedia("(prefers-reduced-motion:reduce)");
     curtain.showModal();
-    try {
-      sessionStorage.mmyz = "1";
-    } catch {
-      /* privacy mode */
-    }
     let active = true;
     let requested = false;
     let skipping = false;
@@ -429,7 +414,7 @@ function Portfolio() {
         <div>
           <p className="bio">
             I’m Mayiz, a computer science undergraduate specializing in data
-            science in Bhatkal, India.
+            science, based in Bhatkal, Karnataka, India.
           </p>
           <p>
             I like working on both sides of an application, from the model
@@ -650,6 +635,28 @@ function App() {
       <div className="progress" />
       <div className="cursor" />
     </>
+  );
+}
+// A refresh starts a new entrance, even when an in-page link left a hash.
+// Run before mounting so browser restoration cannot move the opening frame.
+const navigation = performance.getEntriesByType("navigation")[0] as
+  PerformanceNavigationTiming | undefined;
+if (navigation?.type === "reload") {
+  window.history.scrollRestoration = "manual";
+  if (location.hash) {
+    window.history.replaceState(
+      window.history.state,
+      "",
+      location.pathname + location.search,
+    );
+  }
+  window.scrollTo({ top: 0, behavior: "instant" });
+  window.addEventListener(
+    "pageshow",
+    () => {
+      window.history.scrollRestoration = "auto";
+    },
+    { once: true },
   );
 }
 createRoot(document.getElementById("root")!).render(<App />);
