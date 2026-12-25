@@ -77,36 +77,51 @@ button:enabled:hover {
   margin-inline: auto;
 }
 header {
-  height: 87svh;
-  min-height: 590px;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 360px;
   position: relative;
+  overflow: hidden;
   isolation: isolate;
-  color: #0c0e11;
+  color: #fffaf1;
   background: radial-gradient(
-    ellipse at 57% 52%,
-    #e5e7e9 1%,
-    #bfc5cc 48%,
-    #828992 88%,
-    #676f78
+    ellipse 54% 80% at 73% 43%,
+    #76543e 0%,
+    #3f2f27 40%,
+    #201b19 74%,
+    #141313
   );
 }
 header canvas,
-header:after {
+.portrait,
+header::after {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+  pointer-events: none;
+}
+header canvas {
+  z-index: -3;
+}
+.portrait {
   z-index: -2;
 }
-header:after {
+.portrait img {
+  position: absolute;
+  top: 15%;
+  left: calc(50% + min(23vw, 390px));
+  width: min(127dvh, 82vw);
+  height: auto;
+  transform: translate(-48%, -10%);
+  mask: url(/silhouette.svg) center / 100% 100% no-repeat;
+}
+header::after {
   content: "";
   z-index: -1;
-  background:
-    radial-gradient(ellipse 35% 27% at 67% 46%, #dce0e5b0, transparent),
-    linear-gradient(transparent 80%, #ced1d74a);
+  background: linear-gradient(transparent 77%, #10111240 89%, #101112 100%);
 }
 nav,
-.bar a,
 footer,
 .actions,
 .tools,
@@ -137,14 +152,13 @@ nav {
 }
 .title {
   position: absolute;
-  inset: 45% 0 auto;
+  inset: 48% 0 auto;
   transform: translateY(-50%);
-  pointer-events: none;
 }
-.title > div {
-  margin-left: 44%;
-  font-weight: 510;
-  pointer-events: auto;
+.title p {
+  font-size: clamp(16px, 1.42vw, 24px);
+  font-weight: 440;
+  letter-spacing: -0.035em;
 }
 h1,
 h2,
@@ -156,32 +170,15 @@ h3,
   text-wrap: balance;
 }
 h1 {
-  font-size: clamp(32px, 3.8vw, 62px);
-  font-weight: 710;
-  margin: 0.19em 0 0.41em;
-  text-wrap: balance;
+  font-size: min(6.4vw, 108px);
+  font-weight: 590;
+  margin-top: 0.28em;
+  line-height: 1.01;
+  letter-spacing: -0.065em;
 }
-.lead {
-  font-size: 0.95rem;
-  max-width: 27em;
-  font-weight: 450;
-  line-height: 1.45;
-}
-.bar a {
-  height: max(13svh, 84px);
-  font-weight: 600;
-  font-size: 1.18rem;
-  position: relative;
-}
-.bar span {
-  position: absolute;
-  left: 50%;
-  font-size: 1.5rem;
-  font-weight: 350;
-  animation: bob 3s ease-in-out infinite;
-}
-.bar small {
-  margin-left: auto;
+h1 span {
+  display: block;
+  color: #eed4b4;
 }
 small,
 figcaption {
@@ -210,40 +207,14 @@ html:has(.intro[open]) body {
   height: 100dvh;
   overflow: hidden;
 }
-section.portrait {
-  position: relative;
-  height: 100vh;
-  height: 100dvh;
-  padding: 0;
-  border: 0;
-  background: #161514;
-  overflow: hidden;
-}
-.portrait img {
-  width: 100%;
-  height: 100%;
-  display: block;
-  object-fit: cover;
-  object-position: 50% 9%;
-}
-.portrait::after {
-  content: "";
-  position: absolute;
-  inset: 65% 0 0;
-  background: linear-gradient(transparent, rgba(10, 10, 11, 0.57));
-  pointer-events: none;
-}
 .scrollCue {
   position: absolute;
-  z-index: 1;
-  left: 50%;
-  translate: -50% 0;
+  left: max(6.5%, 50% - 720px);
   bottom: max(4vh, env(safe-area-inset-bottom));
-  color: white;
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 12px;
+  gap: 12px;
+  padding: 10px 0;
   font-size: 0.8rem;
   font-weight: 500;
   letter-spacing: 0.02em;
@@ -769,9 +740,6 @@ nav .logo {
   }
 }
 @media (max-width: 1000px) {
-  .title > div {
-    margin-left: 34%;
-  }
   .row {
     grid-template-columns: 30% 45% 19%;
   }
@@ -783,34 +751,8 @@ nav .logo {
   }
 }
 @media (max-width: 760px) {
-  header {
-    min-height: 510px;
-    height: 88svh;
-  }
   nav a:not(.logo) {
     display: none;
-  }
-  .title {
-    inset-block-start: 38%;
-  }
-  .title > div {
-    margin: 0;
-  }
-  .title p {
-    font-size: 0.88rem;
-  }
-  .title .lead {
-    max-width: 23em;
-  }
-  h1 {
-    font-size: clamp(26px, 7vw, 46px);
-    margin: 0.35em 0 0.52em;
-  }
-  .bar a {
-    height: max(12svh, 72px);
-  }
-  .bar small {
-    font-size: 0.65rem;
   }
   .split,
   .games,
@@ -888,29 +830,61 @@ nav .logo {
     width: 100%;
   }
 }
-@media (max-width: 520px) {
-  h1 {
-    font-size: 8.7vw;
+@media (orientation: portrait) {
+  header {
+    background: radial-gradient(
+      ellipse 78% 55% at 50% 34%,
+      #795940,
+      #332822 68%,
+      #151414
+    );
+  }
+  .portrait img {
+    width: 96dvh;
+    top: 12%;
+    left: 50%;
+  }
+  header::after {
+    background: linear-gradient(
+      transparent 43%,
+      #14131345 54%,
+      #141313ee 70%,
+      #101112 99%
+    );
   }
   .title {
-    top: 40%;
+    inset: auto 0 12%;
+    transform: none;
+    text-align: center;
   }
-  .bar span {
-    left: 44%;
+  .title p {
+    font-size: clamp(14px, 2.6vw, 21px);
+  }
+  h1 {
+    font-size: min(11.7vw, 7.8dvh);
+    margin-top: 0.28em;
+  }
+  .scrollCue {
+    left: 50%;
+    translate: -50% 0;
+    bottom: max(1.5dvh, env(safe-area-inset-bottom));
   }
 }
 @media (max-height: 550px) and (orientation: landscape) {
-  header {
-    min-height: 410px;
+  nav {
+    padding-top: 18px;
   }
-  .title {
-    top: 51%;
+  .portrait img {
+    top: 18%;
+  }
+  .title p {
+    font-size: 14px;
   }
   h1 {
-    font-size: 29px;
+    font-size: min(6.3vw, 12dvh);
   }
-  .title > div {
-    margin-left: 22%;
+  .scrollCue {
+    bottom: 1vh;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -923,26 +897,6 @@ nav .logo {
   }
   .cursor {
     display: none;
-  }
-}
-header:after {
-  background:
-    radial-gradient(
-      ellipse 36% 32% at 66% 46%,
-      #dce0e5ed 10%,
-      #dce0e5b0 51%,
-      transparent
-    ),
-    linear-gradient(transparent 80%, #ced1d74a);
-}
-@media (max-width: 760px) {
-  header:after {
-    background: radial-gradient(
-      ellipse 82% 33% at 42% 40%,
-      #dce0e5e0 15%,
-      #dce0e588 55%,
-      transparent
-    );
   }
 }
 @media (pointer: coarse) {

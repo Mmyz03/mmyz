@@ -10,8 +10,8 @@ varying vec3 tone;
 void main(){
  float x=seed.x,z=seed.z,r=seed.w;
  float wave=sin(6.4*x+1.3*sin(t*.22)+z*2.7+t*.26);
- float ridge=.75+.07*wave-.29*exp(-pow(abs((x-.065)*3.9),2.))-.115*sin(x*4.+z*3.+t*.29);
- if(size.x<640.) ridge=.79+.06*wave-.12*cos(5.*x+z*2.+t*.31);
+ float ridge=.81+.058*wave+.085*sin(5.6*x-1.1+z*2.+t*.22)-.32*smoothstep(.62,1.1,x);
+ if(size.x<size.y) ridge=.49+.065*wave+.11*sin(x*4.+z*2.+t*.26);
  float y=ridge+seed.y*(.028+.08*z)+.04*sin(12.*x+t*.32+z*5.)+.016*cos(26.*x+z*4.-t*.48);
  x+=.017*sin(t*.63+z*5.+r*3.)+.007*sin(t*.37+seed.y*4.);
  vec2 p=vec2(x,y)*size;
@@ -20,10 +20,11 @@ void main(){
  float force=cursor.z*exp(-dist*dist/13800.);
  p+=(delta+vec2(-delta.y,delta.x)*.4)*force*(.7+z);
  float blur=smoothstep(.21,.54,abs(z-.46));
- float radius=(.65+2.5*r*r+blur*10.)*(.65+z);
+ float radius=(.7+2.05*r*r+blur*7.)*(.53+z);
  gl_PointSize=radius*dpr;
  gl_Position=vec4(p/size*vec2(2.,-2.)+vec2(-1.,1.),0.,1.);
- tone=vec3(r>.73?.96:.025+.25*r,(.32+.58*r)*(1.-.92*blur),blur);
+ float quiet=size.x<size.y ? 1.-smoothstep(.54,.78,y) : max(smoothstep(.55,.78,y),smoothstep(.4,.64,x));
+ tone=vec3(r,(.13+.6*r)*(.08+.92*quiet)*(1.-.93*blur),blur);
 }`;
 const fragment = `
 precision mediump float;
@@ -31,14 +32,14 @@ varying vec3 tone;
 void main(){
  float d=length(gl_PointCoord-.5);
  float a=1.-smoothstep(.28*(1.-tone.z),.5,d);
- gl_FragColor=vec4(tone.x,tone.x+.007,tone.x+.013,a*tone.y);
+ gl_FragColor=vec4(mix(vec3(.55,.31,.15),vec3(1.,.88,.68),tone.x),a*tone.y);
 }`;
-export default function Field() {
+export default function Field({ ready }: { ready: () => void }) {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const c = ref.current!,
       g = c.getContext("webgl", { alpha: true, antialias: false });
-    if (!g) return;
+    if (!g) return ready();
     const program = g.createProgram()!;
     for (const [type, source] of [
       [g.VERTEX_SHADER, vertex],
@@ -53,7 +54,7 @@ export default function Field() {
     g.linkProgram(program);
     if (!g.getProgramParameter(program, g.LINK_STATUS)) {
       g.deleteProgram(program);
-      return;
+      return ready();
     }
     g.useProgram(program);
     const buffer = g.createBuffer();
@@ -72,6 +73,9 @@ export default function Field() {
     const time = u("t"),
       pointer = u("cursor"),
       motion = matchMedia("(prefers-reduced-motion: reduce)");
+    const curtain = document.querySelector(".intro[open]");
+    let covered = !!curtain;
+    let first = true;
     let count = 0,
       frame = 0,
       shown = false,
@@ -94,12 +98,16 @@ export default function Field() {
       gl.uniform1f(time, elapsed);
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.drawArrays(gl.POINTS, 0, count);
-      if (shown && !document.hidden && !motion.matches)
+      if (first && count > 0) {
+        first = false;
+        ready();
+      }
+      if (shown && !covered && !document.hidden && !motion.matches)
         frame = requestAnimationFrame(render);
     }
     function start() {
       cancelAnimationFrame(frame);
-      if (shown && !document.hidden) render(performance.now());
+      if ((shown || first) && !document.hidden) render(performance.now());
     }
     const resize = new ResizeObserver(() => {
       const w = c.clientWidth,
@@ -111,8 +119,8 @@ export default function Field() {
       g.uniform2f(u("size"), w, h);
       g.uniform1f(u("dpr"), d);
       count = Math.min(
-        navigator.hardwareConcurrency <= 4 ? 47000 : 155000,
-        Math.floor(w * h * (w < 700 ? 0.09 : 0.15)),
+        navigator.hardwareConcurrency <= 4 ? 28000 : 85000,
+        Math.floor(w * h * (w < 700 ? 0.065 : 0.082)),
       );
       const a = new Float32Array(count * 4);
       for (let i = 0; i < a.length; i += 4) {
@@ -133,6 +141,14 @@ export default function Field() {
       },
       { threshold: 0.001 },
     );
+    // Prepare one frame under the greetings. Animate as the curtain lifts.
+    function uncover() {
+      if (!covered) return;
+      covered = false;
+      start();
+    }
+    curtain?.addEventListener("revealing", uncover);
+    curtain?.addEventListener("close", uncover);
     resize.observe(c);
     io.observe(c);
     function move(e: PointerEvent) {
@@ -152,6 +168,8 @@ export default function Field() {
     motion.addEventListener("change", start);
     return () => {
       cancelAnimationFrame(frame);
+      curtain?.removeEventListener("revealing", uncover);
+      curtain?.removeEventListener("close", uncover);
       resize.disconnect();
       io.disconnect();
       document.removeEventListener("visibilitychange", start);
@@ -161,6 +179,6 @@ export default function Field() {
       g.deleteBuffer(buffer);
       g.deleteProgram(program);
     };
-  }, []);
+  }, [ready]);
   return <canvas ref={ref} aria-hidden="true" />;
 }

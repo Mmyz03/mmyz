@@ -47,7 +47,14 @@ function Resume() {
     </a>
   );
 }
-function Intro() {
+function Hero() {
+  const [field] = useState(() => {
+    let ready!: () => void;
+    const firstFrame = new Promise<void>((resolve) => {
+      ready = resolve;
+    });
+    return { firstFrame, ready };
+  });
   const dialog = useRef<HTMLDialogElement>(null);
   const portrait = useRef<HTMLImageElement>(null);
   const skip = useRef<() => void>(() => {});
@@ -101,6 +108,14 @@ function Intro() {
           photo.addEventListener("error", () => resolve(), { once: true });
         });
     });
+    const mask = new Image();
+    mask.src = "/silhouette.svg";
+    const prepared = Promise.all([
+      decoded,
+      mask.decode().catch(() => {}),
+      document.fonts.ready,
+      field.firstFrame,
+    ]);
     const finish = () => {
       if (!active) return;
       active = false;
@@ -110,12 +125,13 @@ function Intro() {
     async function reveal() {
       if (requested || !active) return;
       requested = true;
-      await decoded;
+      await prepared;
       if (!active) return;
       if (motion.matches || !photo.naturalWidth) {
         finish();
         return;
       }
+      curtain.dispatchEvent(new Event("revealing"));
       lift = curtain.animate(
         [
           { transform: "translate3d(0,0,0)", borderRadius: "0" },
@@ -150,63 +166,7 @@ function Intro() {
       lift?.cancel();
       curtain.close();
     };
-  }, [show]);
-  return (
-    <>
-      <section id="top" className="portrait" aria-label="Portrait">
-        <img
-          ref={portrait}
-          src="/intro.webp"
-          srcSet="/intro-small.webp 800w, /intro.webp 1680w"
-          sizes="100vw"
-          alt="Mohammed Mayiz Mohtesham in a light suit"
-          fetchPriority="high"
-        />
-        <a
-          className="scrollCue"
-          href="#particles"
-          aria-label="Scroll down to the introduction"
-        >
-          Scroll down <span aria-hidden="true">↓</span>
-        </a>
-      </section>
-      {show && (
-        <dialog
-          className="intro"
-          ref={dialog}
-          onCancel={(e) => {
-            e.preventDefault();
-            skip.current();
-          }}
-          aria-label="Welcome"
-        >
-          <div aria-hidden="true">
-            {["Hello", "ನಮಸ್ಕಾರ", "السلام عليكم", "नमस्ते", "Welcome"].map((g) => (
-              <span key={g}>{g}</span>
-            ))}
-          </div>
-          <button onClick={() => skip.current()}>Skip intro ↗</button>
-        </dialog>
-      )}
-    </>
-  );
-}
-function Hero() {
-  const header = useRef<HTMLElement>(null);
-  const [entered, setEntered] = useState(false);
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.intersectionRatio > 0) {
-          setEntered(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.001 },
-    );
-    observer.observe(header.current!);
-    return () => observer.disconnect();
-  }, []);
+  }, [show, field]);
   const menu = useRef<HTMLDialogElement>(null);
   function close(hash?: string) {
     const d = menu.current!;
@@ -225,11 +185,39 @@ function Hero() {
   }
   return (
     <>
-      <header ref={header} id="particles" tabIndex={-1}>
-        {entered && <Field />}
+      {show && (
+        <dialog
+          className="intro"
+          ref={dialog}
+          onCancel={(e) => {
+            e.preventDefault();
+            skip.current();
+          }}
+          aria-label="Welcome"
+        >
+          <div aria-hidden="true">
+            {["Hello", "ನಮಸ್ಕಾರ", "السلام عليكم", "नमस्ते", "Welcome"].map((g) => (
+              <span key={g}>{g}</span>
+            ))}
+          </div>
+          <button onClick={() => skip.current()}>Skip intro ↗</button>
+        </dialog>
+      )}
+      <header id="top" tabIndex={-1}>
+        <Field ready={field.ready} />
+        <div className="portrait">
+          <img
+            ref={portrait}
+            src="/intro.webp"
+            srcSet="/intro-small.webp 800w, /intro.webp 1680w"
+            sizes="100vw"
+            alt="Mohammed Mayiz Mohtesham in a light suit"
+            fetchPriority="high"
+          />
+        </div>
         <nav className="wrap">
           <a className="logo" href="#top">
-            Hey there! <span className={entered ? "wave" : ""}>👋</span>
+            Hey there! <span className={show ? "" : "wave"}>👋</span>
           </a>
           {[links[0], links[1], links[2], links[7]].map(([l, h]) => (
             <a key={h} href={"#" + h}>
@@ -243,20 +231,19 @@ function Hero() {
         <div className="wrap title">
           <div>
             <p>I am Mohammed Mayiz Mohtesham</p>
-            <h1>Data Scientist &amp; Engineer.</h1>
-            <p className="lead">
-              I build web applications and study how machine learning can help
-              people make sense of data.
-            </p>
+            <h1>
+              Data Scientist <span>&amp; Engineer.</span>
+            </h1>
           </div>
         </div>
-      </header>
-      <div className="bar">
-        <a className="wrap" href="#about">
-          Explore <span>↓</span>
-          <small>Bhatkal, India</small>
+        <a
+          className="scrollCue"
+          href="#about"
+          aria-label="Scroll down to About Me"
+        >
+          <span aria-hidden="true">↓</span> Scroll down
         </a>
-      </div>
+      </header>
       <dialog
         ref={menu}
         className="menu"
@@ -649,7 +636,6 @@ function App() {
       <a href="#about" className="skip">
         Skip to content
       </a>
-      <Intro />
       <Hero />
       <Portfolio />
       <footer className="wrap">

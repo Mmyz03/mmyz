@@ -165,14 +165,14 @@ Create an original entrance experience inspired by that interaction.
 2. Display greetings in multiple languages.
 3. Transition smoothly between greetings.
 4. Use a cinematic curtain, mask or equivalent refined reveal animation.
-5. Reveal my supplied personal photograph behind the entrance transition.
-6. Wait for manual scrolling or a visitor activation of the scroll cue before showing the interactive particle homepage.
+5. Reveal one complete hero containing the original portrait, live transparent particles, navigation, name and designation.
+6. Keep the hero in place until manual scroll or navigation. The scroll cue leads directly to About Me.
 
 The entrance must feel polished and intentional, not like an ordinary loading spinner.
 
-Task 01 supersedes the temporary reveal. Preload and decode the actual responsive portrait. Keep it in a permanent full-screen first section at #top. Only the multilingual overlay disappears. Skipping and reduced motion retain the portrait. It remains visible indefinitely and visitors can always scroll back up.
+Task 02 supersedes the Task 01 separate portrait and particle sections. Keep a single full-screen #top. Preload the responsive photograph and mask and wait for image decoding, typography and first particle frame or fallback before raising the curtain. Skip, Escape and reduced motion reveal the same complete hero.
 
-Do not repeat my photograph in the About Me section, homepage background or other sections.
+Do not repeat my photograph in the About Me section or elsewhere after the hero.
 
 Use the actual photograph I attach to this prompt.
 
@@ -256,12 +256,12 @@ Display:
 - Top-left greeting “Hey there! 👋” with a brief wave.
 - Name “I am Mohammed Mayiz Mohtesham”.
 - Heading “Data Scientist & Engineer.”
-- A concise personal introduction.
+- Keep the descriptive paragraph in About Me.
 - Navigation access.
 - Scroll indicator.
 - Relevant professional actions where appropriate.
 
-Do not repeat the entrance portrait here.
+Integrate the original photograph once within this hero. Keep a warm continuous environment with no rectangular image boundaries or separate silver field. Keep text and face unobscured. Use side-by-side composition on wide screens and center the portrait above the typography on narrow screens.
 
 The homepage should look visually distinctive even when the user is not moving the cursor.
 
@@ -311,8 +311,8 @@ Synchronize the smooth-scrolling system correctly with scroll-triggered animatio
 
 Implement the website in the following order:
 
-1. Multilingual entrance overlay and permanent full-screen portrait
-2. Interactive particle homepage immediately below the portrait, with rendering deferred until visible
+1. Multilingual entrance overlay
+2. Unified full-screen portrait, typography and interactive particle hero
 3. About Me
 4. Featured Projects
 5. Other Projects

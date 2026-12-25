@@ -37,34 +37,43 @@ try {
     ).observe({ type: "largest-contentful-paint", buffered: true });
   });
 
-  async function checkPortrait(page) {
+  async function checkHero(page) {
     assert.deepEqual(
       await page.evaluate(() => {
-        const portrait = document.querySelector(".portrait");
-        const img = portrait.querySelector("img");
+        const hero = document.querySelector("header#top");
+        const img = hero.querySelector(".portrait img");
+        const about = document.querySelector("#about");
         return [
           scrollY,
-          portrait.getBoundingClientRect().height - innerHeight,
-          document.querySelector("#particles").getBoundingClientRect().top -
-            innerHeight,
-          img.complete && img.naturalWidth > 0,
+          document.querySelectorAll("header").length,
+          document.querySelectorAll("#particles").length,
+          hero.querySelectorAll("canvas").length,
+          Math.round(hero.getBoundingClientRect().height - innerHeight),
+          Math.round(about.getBoundingClientRect().top - innerHeight),
+          img.complete &&
+            img.naturalWidth > 0 &&
+            getComputedStyle(img).maskImage !== "none",
           document.documentElement.scrollWidth - innerWidth,
         ];
       }),
-      [0, 0, 0, true, 0],
+      [0, 1, 0, 1, 0, 0, true, 0],
     );
   }
-  async function scrollToParticles(page) {
-    await page.locator(".scrollCue").click();
-    await page.waitForFunction(
-      () =>
-        Math.abs(
-          document.querySelector("#particles").getBoundingClientRect().top,
-        ) < 1,
-    );
-    await page.locator("#particles canvas").waitFor();
-    await page.waitForTimeout(350);
+  function trackField() {
+    const proto = WebGLRenderingContext.prototype;
+    const original = proto.uniform3f;
+    const draw = proto.drawArrays;
+    window.framesDrawn = 0;
+    proto.drawArrays = function (...args) {
+      window.framesDrawn++;
+      return draw.apply(this, args);
+    };
+    proto.uniform3f = function (location, x, y, power) {
+      window.power = power;
+      return original.call(this, location, x, y, power);
+    };
   }
+  await p.addInitScript(trackField);
   await p.goto(url);
   await p.locator(".intro").waitFor();
   await p.waitForFunction(() =>
@@ -76,12 +85,10 @@ try {
 
   await p.screenshot({ path: "checks/entrance.png" });
   await p.locator(".intro").waitFor({ state: "detached" });
-  await checkPortrait(p);
+  await checkHero(p);
   await p.waitForTimeout(5200);
-  await checkPortrait(p);
-  assert.equal(await p.locator("#particles canvas").count(), 0);
-  await p.screenshot({ path: "checks/portrait-desktop.png" });
-  await scrollToParticles(p);
+  await checkHero(p);
+  assert.ok(await p.evaluate(() => window.framesDrawn > 1));
   assert.equal(await p.locator("nav .logo").textContent(), "Hey there! 👋");
   assert.equal(
     await p.locator(".title p").first().textContent(),
@@ -91,7 +98,8 @@ try {
     await p.locator("h1").textContent(),
     "Data Scientist & Engineer.",
   );
-  await p.mouse.move(350, 450);
+  await p.mouse.move(510, 705);
+  await p.waitForFunction(() => window.power > 0);
   await p.waitForTimeout(300);
   await p.screenshot({ path: "checks/desktop.png" });
   console.log("performance", await p.evaluate(() => window.stats));
@@ -105,14 +113,7 @@ try {
     isMobile: true,
     viewport: { width: 390, height: 844 },
   });
-  await touch.addInitScript(() => {
-    const proto = WebGLRenderingContext.prototype,
-      original = proto.uniform3f;
-    proto.uniform3f = function (location, x, y, power) {
-      window.power = power;
-      return original.call(this, location, x, y, power);
-    };
-  });
+  await touch.addInitScript(trackField);
   touch.on("pageerror", (e) => errors.push(e.message));
   await touch.route(/intro(-small)?\.webp$/, async (r) => {
     await new Promise((resolve) => setTimeout(resolve, 2500));
@@ -127,19 +128,31 @@ try {
     0,
   );
   await touch.locator(".intro").waitFor({ state: "detached" });
-  await checkPortrait(touch);
-  await touch.screenshot({ path: "checks/portrait-mobile.png" });
-  await scrollToParticles(touch);
-  await touch.screenshot({ path: "checks/particles-mobile.png" });
-  await touch.touchscreen.tap(130, 530);
+  await checkHero(touch);
+  await touch.screenshot({ path: "checks/hero-mobile.png" });
+  await touch.touchscreen.tap(24, 224);
   await touch.waitForFunction(() => window.power > 0);
   await touch.locator("nav .logo").tap();
   await touch.waitForFunction(() => scrollY === 0);
-  await checkPortrait(touch);
+  await checkHero(touch);
   await touch.close();
+  await p.mouse.wheel(0, 470);
+  await p.waitForFunction(() => scrollY > 400);
+  await p.waitForTimeout(850);
+  await p.screenshot({ path: "checks/hero-about.png" });
+  await p.locator(".scrollCue").click();
+  await p.waitForFunction(
+    () =>
+      Math.abs(document.querySelector("#about").getBoundingClientRect().top) <
+      1,
+  );
+  await p.waitForTimeout(250);
+  const paused = await p.evaluate(() => window.framesDrawn);
+  await p.waitForTimeout(200);
+  assert.equal(await p.evaluate(() => window.framesDrawn), paused);
   await p.mouse.wheel(0, -1100);
   await p.waitForFunction(() => scrollY === 0);
-  await checkPortrait(p);
+  await checkHero(p);
   await p.locator("#about .magnet").hover();
   assert.notEqual(
     await p.locator("#about .magnet").evaluate((e) => e.style.translate),
@@ -159,14 +172,14 @@ try {
   await p.reload();
   await p.getByText("Skip intro").click();
   await p.locator(".intro").waitFor({ state: "detached" });
-  await checkPortrait(p);
+  await checkHero(p);
   await p.evaluate(() => sessionStorage.clear());
   await p.reload();
   await p.locator(".intro").waitFor();
   await p.keyboard.press("Escape");
   await p.locator(".intro").waitFor({ state: "detached" });
-  await checkPortrait(p);
-  await scrollToParticles(p);
+  await checkHero(p);
+
   await p.locator(".menuBtn").click();
   await p.keyboard.press("Escape");
   await p.locator(".menu").waitFor({ state: "hidden" });
@@ -204,7 +217,18 @@ try {
     [2560, 1440],
   ]) {
     await p.setViewportSize({ width: w, height: h });
-    await p.waitForTimeout(100);
+    await p.evaluate(() => window.scrollTo(0, 0));
+    await p.waitForTimeout(180);
+    await checkHero(p);
+    const screen = {
+      320: "compact",
+      820: "tablet",
+      844: "landscape",
+      1366: "laptop",
+      1440: "desktop",
+      2560: "wide",
+    }[w];
+    if (screen) await p.screenshot({ path: "checks/hero-" + screen + ".png" });
     const overflow = await p.evaluate(
       () => document.documentElement.scrollWidth - innerWidth,
     );
@@ -307,8 +331,8 @@ try {
   });
   await mobile.goto(url);
   assert.equal(await mobile.locator(".intro").count(), 0);
-  await checkPortrait(mobile);
-  await scrollToParticles(mobile);
+  await checkHero(mobile);
+
   await mobile.locator(".menuBtn").tap();
   await mobile.locator('.menu a[href="#play"]').tap();
   await mobile.locator(".games canvas").tap();
