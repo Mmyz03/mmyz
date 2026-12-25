@@ -23,9 +23,10 @@ export default async function handler(req, res) {
     const local =
       !env.VERCEL &&
       /^localhost:\d+$|^127\.0\.0\.1:\d+$/.test(req.headers.host);
+    if (!local && !env.SITE_URL?.startsWith("https://")) return reply(503);
     const origin = local
       ? "http://" + req.headers.host
-      : new URL(env.SITE_URL || "https://mmyz.vercel.app").origin;
+      : new URL(env.SITE_URL).origin;
     if (req.headers.origin !== origin) return reply(403);
     if (!/^application\/json(?:;|$)/i.test(req.headers["content-type"]))
       return reply(415);
@@ -51,12 +52,15 @@ export default async function handler(req, res) {
     if (
       typeof data?.message !== "string" ||
       data.message.length > 500 ||
-      data.website ||
+      (data.website !== undefined && data.website !== "") ||
       Object.keys(data).some((k) => !["message", "website"].includes(k))
     )
       return reply(400);
     const message = data.message.trim();
-    if (!message || /[\p{Cc}]/u.test(message.replace(/[\r\n\t]/g, "")))
+    if (
+      !message.replace(/[\s\p{Cf}]/gu, "") ||
+      /[\p{Cc}]/u.test(message.replace(/[\r\n\t]/g, ""))
+    )
       return reply(400);
     const {
       RESEND_API_KEY: key,
@@ -73,7 +77,8 @@ export default async function handler(req, res) {
       !from ||
       !/^[\w.+-]+@[\w.-]+\.[a-z]+$/i.test(from) ||
       env.WHISPER_RECIPIENT_EMAIL !== recipient ||
-      !url?.startsWith("https://") ||
+      !url ||
+      !/^https:\/\/[a-z0-9.-]+\.upstash\.io\/?$/i.test(url) ||
       !token ||
       !secret ||
       secret.length < 32 ||
@@ -84,6 +89,7 @@ export default async function handler(req, res) {
     const post = (endpoint, bearer, body) =>
       fetch(endpoint, {
         method: "POST",
+        redirect: "error",
         headers: {
           Authorization: "Bearer " + bearer,
           "Content-Type": "application/json",
@@ -96,20 +102,34 @@ export default async function handler(req, res) {
       script,
       3,
       "mmyz:ip:" + hash(ip),
-      "mmyz:note:" + hash(message.toLowerCase().replace(/\s+/g, " ")),
+      "mmyz:note:" +
+        hash(
+          message
+            .normalize("NFKC")
+            .toLowerCase()
+            .replace(/\p{Cf}/gu, "")
+            .replace(/\s+/g, " ")
+            .trim(),
+        ),
       "mmyz:total",
     ]);
     if (!limit.ok) return reply(502);
-    const { result } = await limit.json();
+    const { result, error } = await limit.json();
+    if (error) return reply(502);
     if (result !== 1) return reply(result === 0 ? 429 : 502);
     const mail = await post("https://api.resend.com/emails", key, {
       from,
       to: [recipient],
       subject: "mmyz — A New Whisper Tree Note",
-      text:
-        "mmyz · " + origin + "\n" + new Date().toISOString() + "\n\n" + message,
+      text: "mmyz\n" + new Date().toISOString() + "\n\n" + message,
     });
-    return reply(mail.ok && (await mail.json()).id ? 200 : 502);
+    if (!mail.ok) return reply(502);
+    const accepted = await mail.json();
+    return reply(
+      !accepted.error && typeof accepted.id === "string" && accepted.id.trim()
+        ? 200
+        : 502,
+    );
   } catch {
     return reply(502);
   }

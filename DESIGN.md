@@ -13,3 +13,7 @@ Five greetings run for about 1.9 seconds. Welcome holds until the photo and mask
 The opening About Me sentence is “I’m Mayiz, a computer science undergraduate specializing in data science, based in Bhatkal, Karnataka, India.”
 
 Carbon ink (#101112), warm paper (#f3f2ed) and amber notes. 8px rhythm, 6.5vw gutters and 1440px maximum content. Native smooth anchors, one-shot upward reveals and static reduced motion. Alternating wide captures with editorial descriptions and a ruled archive. Pine and vermilion project illustrations carry literal captions. The research preview is the actual first page. Connected orbital skills become compact on narrow screens. Stack split layouts below tablet widths. Keep focus visible and text outside canvases. Preserve the procedural SVG tree, native menu focus, Escape support, skip link, keyboard-accessible games and textual skills index.
+
+## Task 04 — pointer behavior
+
+Use the native system cursor throughout. No cursor follower or ring. Preserve the browser pointer on links and buttons and the canvas crosshair. Scope magnetic movement to the hovered button on mouse input with motion enabled. Gold WebGL displacement uses independent local pointer and touch listeners.

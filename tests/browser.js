@@ -22,8 +22,13 @@ try {
   const errors = [];
   p.on("pageerror", (e) => errors.push(e.message));
   p.on("console", (m) => {
-    if (m.type() === "error" && !m.text().includes("503"))
-      errors.push(m.text());
+    if (m.type() !== "error") return;
+    if (
+      m.location().url === url + "api/whisper" &&
+      /status of (429|503)\b/.test(m.text())
+    )
+      return;
+    errors.push(m.text());
   });
   await p.addInitScript(() => {
     window.stats = { cls: 0, lcp: 0 };
@@ -74,7 +79,12 @@ try {
     };
   }
   await p.addInitScript(trackField);
-  await p.goto(url);
+  const loaded = await p.goto(url);
+  assert.match(
+    loaded.headers()["content-security-policy"],
+    /frame-ancestors .none./,
+  );
+  assert.equal(loaded.headers()["x-content-type-options"], "nosniff");
   await p.locator(".intro").waitFor();
   await p.waitForFunction(() =>
     document
@@ -97,6 +107,15 @@ try {
   assert.equal(
     await p.locator("h1").textContent(),
     "Data Scientist & Engineer.",
+  );
+  assert.equal(await p.locator(".cursor").count(), 0);
+  assert.equal(
+    await p.locator("header").evaluate((el) => getComputedStyle(el).cursor),
+    "auto",
+  );
+  assert.equal(
+    await p.locator(".menuBtn").evaluate((el) => getComputedStyle(el).cursor),
+    "pointer",
   );
   await p.mouse.move(510, 705);
   await p.waitForFunction(() => window.power > 0);
@@ -332,11 +351,45 @@ try {
   );
   await send.click();
   await p.getByText(/Delivery is unavailable/).waitFor();
+  assert.equal(await p.locator(".fly").count(), 0);
   await p.route("**/api/whisper", (r) =>
-    r.fulfill({ json: { accepted: true } }),
+    r.fulfill({ status: 429, json: { accepted: false } }),
   );
   await send.click();
+  await p.getByText(/Please wait before sending/).waitFor();
+  assert.equal(await p.locator(".fly").count(), 0);
+  await p.route("**/api/whisper", (r) =>
+    r.fulfill({ json: { accepted: false } }),
+  );
+  await send.click();
+  await p.getByText(/Couldn’t send/).waitFor();
+  assert.equal(await p.locator(".fly").count(), 0);
+  assert.equal(await p.locator("textarea").inputValue(), "test");
+  let accept;
+  const pending = new Promise((resolve) => {
+    accept = resolve;
+  });
+  await p.route("**/api/whisper", async (r) => {
+    await pending;
+    await r.fulfill({ json: { accepted: true } });
+  });
+  await send.click();
+  await p.getByText("Sending…", { exact: true }).first().waitFor();
+  assert.equal(await p.locator(".fly").count(), 0);
+  assert.ok(await p.locator("#tree button").isDisabled());
+  accept();
   await p.locator(".fly").waitFor();
+  assert.equal(await p.locator("textarea").inputValue(), "");
+  assert.equal(
+    await p.locator(".email").getAttribute("href"),
+    "mailto:mohammadmayiz9060@gmail.com",
+  );
+  const paper = await p.getByText("View Paper").getAttribute("href");
+  const pdf = await p.request.get(new URL(paper, url).href);
+  assert.equal(pdf.headers()["content-type"], "application/pdf");
+  assert.ok((await pdf.body()).toString("ascii", 0, 5) === "%PDF-");
+  for (const a of await p.locator('a[target="_blank"]').all())
+    assert.match(await a.getAttribute("rel"), /noopener/);
   await p.getByText("Back to top").click();
   await p.waitForFunction(() => scrollY === 0);
   assert.equal(
@@ -345,6 +398,11 @@ try {
     ).status(),
     404,
   );
+  const missing = await browser.newPage({ reducedMotion: "reduce" });
+  assert.equal((await missing.goto(url + "missing")).status(), 404);
+  await missing.locator('a[href="/"]').click();
+  await missing.locator("#top").waitFor();
+  await missing.close();
   const mobile = await browser.newPage({
     hasTouch: true,
     isMobile: true,

@@ -1306,15 +1306,9 @@ Ensure the downloaded filename is professional and readable.
 
 Do not expose additional private documents unnecessarily.
 
-### B. Custom Cursor
+### B. Native system cursor (Task 04)
 
-Create a subtle custom cursor interaction for desktop pointer devices.
-
-It may change appearance when hovering over interactive elements.
-
-Do not compromise click accuracy, text selection or normal navigation.
-
-Disable or simplify custom cursor effects on touch devices and for reduced-motion preferences.
+The earlier custom cursor requirement is superseded. No cursor circle, follower or global pointer tracking. Preserve native pointers, local magnetic interactions, touch and the responsive particle field.
 
 ### C. Magnetic Buttons
 
@@ -1837,7 +1831,7 @@ Milestone 2:
 Entrance animation, photograph integration and interactive particle homepage.
 
 Milestone 3:
-Global smooth scrolling, navigation, custom cursor and motion system.
+Global smooth scrolling, navigation, native pointer and motion system.
 
 Milestone 4:
 About Me, Featured Projects and Other Projects.
@@ -1894,7 +1888,7 @@ Verify:
 - Menu opening and closing.
 - Scroll progress indicator.
 - Magnetic buttons.
-- Custom cursor.
+- Native cursor with no follower.
 - Featured project links.
 - Other project links.
 - PDF preview.

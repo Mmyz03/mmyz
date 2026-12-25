@@ -44,7 +44,7 @@ test("fixed recipient, validation, limits and provider failures (mock fetch)", a
     RESEND_API_KEY: "",
     WHISPER_FROM_EMAIL: "sender@example.org",
     WHISPER_RECIPIENT_EMAIL: to,
-    UPSTASH_REDIS_REST_URL: "https://example.org",
+    UPSTASH_REDIS_REST_URL: "https://mock.upstash.io",
     UPSTASH_REDIS_REST_TOKEN: "fake",
     RATE_SECRET: "a".repeat(32),
   });
@@ -54,7 +54,7 @@ test("fixed recipient, validation, limits and provider failures (mock fetch)", a
   let emails = 0;
   t.mock.method(globalThis, "fetch", async (url, opts) => {
     const input = JSON.parse(opts.body);
-    if (url === "https://example.org") {
+    if (url === "https://mock.upstash.io") {
       assert.equal(input[0], "EVAL");
       assert.ok(!opts.body.includes("192.0.2.1"));
       assert.ok(!opts.body.includes(note.message));
@@ -79,7 +79,7 @@ test("fixed recipient, validation, limits and provider failures (mock fetch)", a
   assert.equal(await submit(note, { method: "GET" }), 405);
   assert.equal(
     await submit(note, {
-      headers: { ...headers, origin: "https://example.org" },
+      headers: { ...headers, origin: "https://mock.upstash.io" },
     }),
     403,
   );

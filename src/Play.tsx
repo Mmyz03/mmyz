@@ -99,9 +99,11 @@ function Gravity() {
     [gravity, setG] = useState(1),
     [speed, setSpeed] = useState(1),
     [reset, setReset] = useState(0);
+  const syncAnimation = useRef(() => {});
   const config = useRef({ paused, gravity, speed });
   useEffect(() => {
     config.current = { paused, gravity, speed };
+    syncAnimation.current();
   }, [paused, gravity, speed]);
   useEffect(() => {
     const c = canvas.current!,
@@ -166,23 +168,33 @@ function Gravity() {
         g.fillRect(300 + b.x, 200 + b.y, 2.6, 2.6);
       }
     }
+    let visible = false;
     let frame = 0,
       last = 0;
     function tick(t: number) {
-      if (!config.current.paused)
-        draw(Math.min(0.04, (t - last) / 1000) * config.current.speed);
+      draw(Math.min(0.04, (t - last) / 1000) * config.current.speed);
       last = t;
       frame = requestAnimationFrame(tick);
     }
-    const io = new IntersectionObserver(([e]) => {
+    function sync() {
       cancelAnimationFrame(frame);
-      if (e.isIntersecting) frame = requestAnimationFrame(tick);
+      if (visible && !config.current.paused && !document.hidden) {
+        last = performance.now();
+        frame = requestAnimationFrame(tick);
+      }
+    }
+    syncAnimation.current = sync;
+    document.addEventListener("visibilitychange", sync);
+    const io = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
     });
     draw(0);
     io.observe(c);
     c.addEventListener("pointerdown", pointer);
     c.addEventListener("keydown", key);
     return () => {
+      document.removeEventListener("visibilitychange", sync);
       io.disconnect();
       cancelAnimationFrame(frame);
       c.removeEventListener("pointerdown", pointer);

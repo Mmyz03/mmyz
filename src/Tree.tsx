@@ -1,4 +1,5 @@
 import { useState, useMemo, type ReactNode } from "react";
+import { magnetic } from "./magnetic";
 function canopy() {
   let seed = 77;
   function random() {
@@ -82,7 +83,7 @@ export default function Tree() {
   const [message, set] = useState(""),
     [status, report] = useState(""),
     [busy, wait] = useState(false),
-    [sent, send] = useState(0);
+    [sent, send] = useState(false);
   return (
     <div className="grove wrap">
       <h2>The Whisper Tree</h2>
@@ -101,9 +102,8 @@ export default function Tree() {
           opacity=".16"
         />
         <g className="branches">{branches}</g>
-        {sent > 0 && (
+        {sent && (
           <rect
-            key={sent}
             className="fly"
             x="415"
             y="327"
@@ -123,6 +123,7 @@ export default function Tree() {
             return;
           }
           const website = new FormData(e.currentTarget).get("website");
+          send(false);
           wait(true);
           report("Sending…");
           try {
@@ -134,7 +135,7 @@ export default function Tree() {
             });
             if (r.ok && (await r.json()).accepted === true) {
               set("");
-              send((s) => s + 1);
+              send(true);
               report("Your note was accepted for delivery.");
             } else
               report(
@@ -165,7 +166,7 @@ export default function Tree() {
         />
         <div className="tools">
           <span>{message.length} / 500</span>
-          <button disabled={busy} className="pill magnet">
+          <button disabled={busy} className="pill magnet" {...magnetic}>
             {busy ? "Sending…" : "Send whisper ↑"}
           </button>
         </div>

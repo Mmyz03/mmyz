@@ -281,28 +281,6 @@ html:has(.intro[open]) body {
   transform-origin: left;
   pointer-events: none;
 }
-.cursor {
-  position: fixed;
-  top: -15px;
-  left: -15px;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  border: 1px solid white;
-  mix-blend-mode: difference;
-  pointer-events: none;
-  transition: scale 0.25s;
-  z-index: 7;
-  translate: -50px -50px;
-}
-.cursor.over {
-  scale: 1.5;
-}
-@media (pointer: fine) {
-  body:hover .cursor {
-    translate: none;
-  }
-}
 section {
   padding-block: clamp(65px, 8vw, 140px);
   border-top: 1px solid #8885;
@@ -894,14 +872,6 @@ nav .logo {
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
-  }
-  .cursor {
-    display: none;
-  }
-}
-@media (pointer: coarse) {
-  .cursor {
-    display: none;
   }
 }
 

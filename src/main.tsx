@@ -12,6 +12,7 @@ import { createRoot } from "react-dom/client";
 import "@fontsource-variable/inter/index.css";
 import "./style.css";
 import Field from "./Field";
+import { magnetic } from "./magnetic";
 import { featured, other, person, skills, history, type Project } from "./data";
 const Play = lazy(() => import("./Play"));
 const Tree = lazy(() => import("./Tree"));
@@ -42,7 +43,7 @@ function Out({
 }
 function Resume() {
   return (
-    <a className="pill magnet" href={person.resume} download>
+    <a className="pill magnet" {...magnetic} href={person.resume} download>
       Download Résumé ↓
     </a>
   );
@@ -277,6 +278,8 @@ function Artwork({ p }: { p: Project }) {
       <figure>
         <img
           loading="lazy"
+          decoding="async"
+          fetchPriority="low"
           src={"/" + p.image + ".webp"}
           alt={p.name + " homepage"}
         />
@@ -457,6 +460,8 @@ function Portfolio() {
       <section className="wrap split" id="research">
         <img
           loading="lazy"
+          decoding="async"
+          fetchPriority="low"
           src="/paper.webp"
           alt="First page of the I-HEART paper"
         />
@@ -560,34 +565,13 @@ function Deferred({ children }: { children: ReactNode }) {
 }
 function App() {
   useEffect(() => {
-    const reduce = matchMedia("(prefers-reduced-motion:reduce)"),
-      fine = matchMedia("(pointer:fine)");
-    const ring = document.querySelector<HTMLElement>(".cursor")!,
-      progress = document.querySelector<HTMLElement>(".progress")!;
+    const progress = document.querySelector<HTMLElement>(".progress")!;
     function scroll() {
       progress.style.transform =
         "scaleX(" +
         scrollY /
           Math.max(1, document.documentElement.scrollHeight - innerHeight) +
         ")";
-    }
-    let prev: HTMLElement | null = null;
-    function move(e: PointerEvent) {
-      if (!fine.matches || reduce.matches) return;
-      ring.style.transform =
-        "translate(" + e.clientX + "px," + e.clientY + "px)";
-      const a = (e.target as Element).closest<HTMLElement>("button,a,summary");
-      ring.classList.toggle("over", !!a);
-      if (prev && prev !== a) prev.style.translate = "";
-      if (a?.matches(".magnet")) {
-        const b = a.getBoundingClientRect();
-        a.style.translate =
-          (e.clientX - b.left - b.width / 2) * 0.09 +
-          "px " +
-          (e.clientY - b.top - b.height / 2) * 0.18 +
-          "px";
-        prev = a;
-      }
     }
     const io = new IntersectionObserver((entries) =>
       entries.forEach((e) => {
@@ -603,7 +587,6 @@ function App() {
     document
       .querySelectorAll<HTMLElement>("section[id],#experience")
       .forEach((el) => (el.tabIndex = -1));
-    window.addEventListener("pointermove", move);
     window.addEventListener("scroll", scroll);
     scroll();
     if (location.hash)
@@ -612,7 +595,6 @@ function App() {
         ?.scrollIntoView({ behavior: "instant" });
     return () => {
       io.disconnect();
-      window.removeEventListener("pointermove", move);
       window.removeEventListener("scroll", scroll);
     };
   }, []);
@@ -633,7 +615,6 @@ function App() {
         <a href="#top">Back to top ↑</a>
       </footer>
       <div className="progress" />
-      <div className="cursor" />
     </>
   );
 }

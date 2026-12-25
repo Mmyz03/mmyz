@@ -1,4 +1,4 @@
-# Current checkpoint — Task 03 verified locally
+# Current checkpoint — Task 04 verified locally, service setup pending
 
 Read AGENTS.md, MASTER_PLAN.md, DESIGN.md and this file, then check git status/history and rerun relevant tests. Retain the verified work. The next task is user review and any requested refinement. No remote or deployment authorized.
 
@@ -39,3 +39,17 @@ Session-based entrance replay prevention is superseded. The curtain now plays on
 Changed public/silhouette.svg, src/style.css, src/main.tsx, tests/browser.js and the project guidance files. Corrected README replay instructions. Type checking, lint, two unit tests, build and Chrome regression suite passed. Verified delayed portrait, three full desktop reloads including a lower section and a scrolled page without a fragment, touch reload, Skip, Escape, reduced motion, navigation, mouse and touch, offscreen pause and 16 viewport sizes. No runtime errors or selected axe violations. Inspected checks/hero-desktop.png, hero-mobile.png, hero-tablet.png, hero-compact.png, hero-landscape.png and task03-about.png.
 
 Local Lighthouse mobile sample 94 performance, 100 accessibility, 100 best practices, 100 SEO. LCP 2.7s, FCP 1.5s, TBT 150ms and CLS 0. LCP exceeds the 2.5s target. Hardware FPS and field INP unmeasured. Local URL http://127.0.0.1:5174/ verified. Next step is user review. No remote actions authorized.
+
+## Task 04 — release preparation
+
+**Implemented** — Removed the cursor follower, styles and global pointer handler. Buttons handle their own mouse movement. Kept WebGL pointer and touch events. Moved shader setup after the initial paint, reused seed capacity on resize, lowered offscreen capture priority, stopped the idle gravity loop and inlined the small production stylesheet. Preview applies the common Vercel headers. Strengthened validation, sender/recipient and Redis destination checks, duplicate normalization and provider acceptance checks. No changes to the approved layout or project records.
+
+**Tested locally** — npm run typecheck, npm run lint, npm test (7 reported checks including subtests), npm run integration, npm run build, npm run browser, npm audit and production-only audit passed. No known npm vulnerabilities reported. The integration test executes the production HTTP handler and Lua with simulated Redis commands, a controlled clock and mocked Resend. Verified invalid input, wrong origin, 500-character and 4096-byte bounds, honeypot, no relay, missing configuration, duplicate/concurrent rejection, expiry, per-client and global limits, provider failure and no animation before acceptance. The simulated 429 and 503 responses are expected browser test cases.
+
+**Verified locally** — All 16 requested sizes (320×568 through 2560×1440, including 844×390) passed horizontal overflow and hero checks. Reviewed desktop and mobile full pages, tablet and hero images in checks/. No unexpected runtime errors or selected axe violations. Tested refresh, Skip, Escape, system pointer, magnet, particles, reduced motion, no WebGL, navigation, PDF assets and downloads, skills, games, form states, contact address, 404 return and footer. All nine GitHub repositories, GitHub profile and four demo URLs responded 200. LinkedIn returned 999 to automation. Its href matches the verified profile. Production metadata, canonical URL, social image, static assets and API boundary checked. Local Vite URL http://127.0.0.1:5174/ responded.
+
+**Performance** — Mobile Lighthouse on optimized production preview 97 performance and 100 each for accessibility, best practices and SEO. FCP 1.2s, LCP 2.5s displayed, TBT 90ms and CLS 0. No claim of sub-2.5s LCP, real-device FPS or field INP. Actual hosting may differ.
+
+**Pending credentials and user action** — .env.example only. Follow README for the Resend account-owner test, Upstash REST database and independent rate secret. No live mail was sent and no hosted rate limiter was exercised. Test real Gmail receipt and duplicate rejection. Test physical phones using the private Wi-Fi instructions. Review original author contacts in the paper and full source portrait assets before publication. Pattern scan of tracked files, public PDF text, dist and reachable historical blobs found no likely credentials or private env files. This cannot guarantee the absence of all sensitive material.
+
+**Pending authorization and deployment** — No remote configured, push or deployment. Review README commands before creating Mmyz03/mmyz. Import as a new Vercel project only after approval. Verify mmyz.vercel.app availability, hosted API routing, headers, production sender and duplicate rejection after release. Keep mayiz untouched.
