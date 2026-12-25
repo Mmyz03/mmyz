@@ -588,9 +588,6 @@ input[type="range"] {
   transform-origin: top;
   animation-duration: 3s;
 }
-.fly {
-  animation: fly 1.25s both;
-}
 .grove form,
 .privacy {
   max-width: 550px;
@@ -709,12 +706,6 @@ nav .logo {
   }
   to {
     transform: rotate(1deg);
-  }
-}
-@keyframes fly {
-  from {
-    opacity: 0;
-    transform: translate(-42px, 210px) rotate(-6deg);
   }
 }
 @media (max-width: 1000px) {

@@ -1,4 +1,4 @@
-# Current checkpoint — Task 04 verified locally, service setup pending
+# Current checkpoint — Task 05 verified locally, hosted Redis pending
 
 Read AGENTS.md, MASTER_PLAN.md, DESIGN.md and this file, then check git status/history and rerun relevant tests. Retain the verified work. The next task is user review and any requested refinement. No remote or deployment authorized.
 
@@ -11,7 +11,7 @@ Read AGENTS.md, MASTER_PLAN.md, DESIGN.md and this file, then check git status/h
 | 5 Research and skills | Verified locally | paper preview, download and category selection |
 | 6 Records | Verified locally | Resume and master prompt compared with data.ts, full page screenshots reviewed |
 | 7 Playground | Verified locally | Play.tsx, game.js, ai.js. All modes, reset, gravity controls, touch |
-| 8 Tree | Implemented, mocks verified | Tree.tsx and api/whisper.js. Live email, sender verification and durable limiter blocked by missing configuration |
+| 8 Tree | Implemented | Public moderation and server-side Redis sessions. Hosted verification pending |
 | 9 Contact and metadata | Implemented | main.tsx, index.html, public, vite.config.js and vercel.json. Local 404 and metadata checked. Hosted routing unverified |
 | 10 QA | Verified locally | tests/, checks/. 16 viewports. Fixed hidden input, crop and headline contrast. No axe findings in selected scan |
 | 11 Release preparation | Verified locally | README and .env.example. No deployment |
@@ -42,14 +42,25 @@ Local Lighthouse mobile sample 94 performance, 100 accessibility, 100 best pract
 
 ## Task 04 — release preparation
 
-**Implemented** — Removed the cursor follower, styles and global pointer handler. Buttons handle their own mouse movement. Kept WebGL pointer and touch events. Moved shader setup after the initial paint, reused seed capacity on resize, lowered offscreen capture priority, stopped the idle gravity loop and inlined the small production stylesheet. Preview applies the common Vercel headers. Strengthened validation, sender/recipient and Redis destination checks, duplicate normalization and provider acceptance checks. No changes to the approved layout or project records.
+**Implemented** — Removed the cursor follower, styles and global pointer handler. Buttons handle their own mouse movement. Kept WebGL pointer and touch events. Moved shader setup after the initial paint, reused seed capacity on resize, lowered offscreen capture priority, stopped the idle gravity loop and inlined the small production stylesheet. Preview applies the common Vercel headers.
 
-**Tested locally** — npm run typecheck, npm run lint, npm test (7 reported checks including subtests), npm run integration, npm run build, npm run browser, npm audit and production-only audit passed. No known npm vulnerabilities reported. The integration test executes the production HTTP handler and Lua with simulated Redis commands, a controlled clock and mocked Resend. Verified invalid input, wrong origin, 500-character and 4096-byte bounds, honeypot, no relay, missing configuration, duplicate/concurrent rejection, expiry, per-client and global limits, provider failure and no animation before acceptance. The simulated 429 and 503 responses are expected browser test cases.
+**Tested locally** — npm run typecheck, npm run lint, npm test (7 reported checks including subtests), npm run integration, npm run build, npm run browser, npm audit and production-only audit passed. No known npm vulnerabilities reported.
 
 **Verified locally** — All 16 requested sizes (320×568 through 2560×1440, including 844×390) passed horizontal overflow and hero checks. Reviewed desktop and mobile full pages, tablet and hero images in checks/. No unexpected runtime errors or selected axe violations. Tested refresh, Skip, Escape, system pointer, magnet, particles, reduced motion, no WebGL, navigation, PDF assets and downloads, skills, games, form states, contact address, 404 return and footer. All nine GitHub repositories, GitHub profile and four demo URLs responded 200. LinkedIn returned 999 to automation. Its href matches the verified profile. Production metadata, canonical URL, social image, static assets and API boundary checked. Local Vite URL http://127.0.0.1:5174/ responded.
 
 **Performance** — Mobile Lighthouse on optimized production preview 97 performance and 100 each for accessibility, best practices and SEO. FCP 1.2s, LCP 2.5s displayed, TBT 90ms and CLS 0. No claim of sub-2.5s LCP, real-device FPS or field INP. Actual hosting may differ.
 
-**Pending credentials and user action** — .env.example only. Follow README for the Resend account-owner test, Upstash REST database and independent rate secret. No live mail was sent and no hosted rate limiter was exercised. Test real Gmail receipt and duplicate rejection. Test physical phones using the private Wi-Fi instructions. Review original author contacts in the paper and full source portrait assets before publication. Pattern scan of tracked files, public PDF text, dist and reachable historical blobs found no likely credentials or private env files. This cannot guarantee the absence of all sensitive material.
+**Before publication** — Review author contacts in the paper and full source portrait assets. Test physical phones.
 
-**Pending authorization and deployment** — No remote configured, push or deployment. Review README commands before creating Mmyz03/mmyz. Import as a new Vercel project only after approval. Verify mmyz.vercel.app availability, hosted API routing, headers, production sender and duplicate rejection after release. Keep mayiz untouched.
+**Pending authorization and deployment** — No remote configured, push or deployment. Review README commands before creating Mmyz03/mmyz. Import as a new Vercel project only after approval. Verify mmyz.vercel.app availability, hosted API routing, headers, storage and duplicate rejection after release. Keep mayiz untouched.
+## Task 05 — baseline 8a1d94d
+
+Final architecture replaces email delivery with moderated public envelopes. Implemented storage, sessions, public cards, administrator UI, docs and simulated Redis HTTP tests. Hosted credentials unavailable.
+
+New notes default to pending. Limit to 500 pending and 5,000 total. Admin restore moves hidden notes back to pending. Public envelopes recheck approval on open. Other browsers fetch updates on reload or browsing, with no background polling. See README for private PowerShell setup and moderation.
+
+**Passed locally** — TypeScript, ESLint (including separate checks on server and scripts), npm test, npm run integration, production build and Chrome browser regression across 16 viewport sizes. No unexpected runtime errors or selected axe violations on the page, card and mobile dashboard. Verified both entry gestures, signed and anonymous notes, motion and reduced motion, failure without animation, filters, moderation, logout, cross-context visibility, reload and plain-text HTML-like content. Reviewed checks/task05-desktop.png, task05-mobile.png, task05-card.png and task05-dashboard.png. All use simulated records.
+
+**Database boundary** — HTTP and Chrome tests used production Lua with a Wasmoon Redis command double. Covered validation, privacy, CSRF, cookies, login limits, logout, expiry, duplicate blocking, client and global throttles, capacity, pagination and service failure. Tested setup with disposable input and overwrite refusal. No private settings committed. Loopback homepage returned 200 and the unconfigured API returned 503 as intended.
+
+**Local mobile Lighthouse** — 96 performance, 100 accessibility, 100 best practices, 100 SEO. FCP 1.2 s, LCP 2.5 s, TBT 110 ms, CLS 0. No physical device or hosted results. Configure private settings and verify persistence across browsers with Upstash. Await explicit authorization before any push or deployment.

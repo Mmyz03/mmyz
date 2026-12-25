@@ -8,6 +8,9 @@ mkdirSync("checks", { recursive: true });
 const server = await preview({
   preview: { host: "127.0.0.1", port: 4178, strictPort: true },
 });
+import { mockRedis } from "./mock-redis.js";
+delete process.env.VERCEL;
+const db = await mockRedis();
 const url = "http://127.0.0.1:4178/";
 const browser = await chromium.launch({
   channel: "chrome",
@@ -25,7 +28,7 @@ try {
     if (m.type() !== "error") return;
     if (
       m.location().url === url + "api/whisper" &&
-      /status of (429|503)\b/.test(m.text())
+      /status of (401|429|503)\b/.test(m.text())
     )
       return;
     errors.push(m.text());
@@ -345,40 +348,93 @@ try {
   const send = p.getByText("Send whisper");
   await send.click();
   await p.getByText("Write a message before sending.").waitFor();
-  await p.locator("textarea").fill("test");
+  await p
+    .locator("textarea")
+    .fill("A quiet place to pause. Thank you for sharing your work.");
   await p.route("**/api/whisper", (r) =>
-    r.fulfill({ status: 503, json: { accepted: false } }),
+    r.fulfill({ status: 503, json: { saved: false } }),
   );
   await send.click();
-  await p.getByText(/Delivery is unavailable/).waitFor();
+  await p.getByText(/Submissions are unavailable/).waitFor();
   assert.equal(await p.locator(".fly").count(), 0);
   await p.route("**/api/whisper", (r) =>
-    r.fulfill({ status: 429, json: { accepted: false } }),
+    r.fulfill({ status: 429, json: { saved: false } }),
   );
   await send.click();
   await p.getByText(/Please wait before sending/).waitFor();
   assert.equal(await p.locator(".fly").count(), 0);
-  await p.route("**/api/whisper", (r) =>
-    r.fulfill({ json: { accepted: false } }),
-  );
+  await p.route("**/api/whisper", (r) => r.fulfill({ json: { saved: false } }));
   await send.click();
   await p.getByText(/Couldn’t send/).waitFor();
   assert.equal(await p.locator(".fly").count(), 0);
-  assert.equal(await p.locator("textarea").inputValue(), "test");
+  assert.equal(
+    await p.locator("textarea").inputValue(),
+    "A quiet place to pause. Thank you for sharing your work.",
+  );
   let accept;
   const pending = new Promise((resolve) => {
     accept = resolve;
   });
   await p.route("**/api/whisper", async (r) => {
     await pending;
-    await r.fulfill({ json: { accepted: true } });
+    await r.continue();
   });
   await send.click();
   await p.getByText("Sending…", { exact: true }).first().waitFor();
   assert.equal(await p.locator(".fly").count(), 0);
-  assert.ok(await p.locator("#tree button").isDisabled());
+  assert.ok(await p.locator("#tree form button").isDisabled());
+  await p.emulateMedia({ reducedMotion: "no-preference" });
   accept();
+
   await p.locator(".fly").waitFor();
+  await p.unroute("**/api/whisper");
+  assert.equal(await p.locator(".letter").count(), 0);
+  assert.equal(
+    await p
+      .locator(".fly")
+      .evaluate((el) => getComputedStyle(el).animationName),
+    "fall",
+  );
+  await p
+    .locator(".fly")
+    .evaluate((el) => Promise.all(el.getAnimations().map((a) => a.finished)));
+  await p.emulateMedia({ reducedMotion: "reduce" });
+  async function signIn(page) {
+    await page.locator(".treeDialog input").fill(db.password);
+    await page.getByText("Sign in", { exact: true }).click();
+    await page.locator(".review").first().waitFor();
+  }
+  async function dismiss(page) {
+    await page.locator(".treeDialog").getByText("Close ×").click();
+  }
+  async function audit(page) {
+    const v = (
+      await new AxeBuilder({ page })
+        .include(".treeDialog")
+        .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
+        .analyze()
+    ).violations;
+    assert.deepEqual(
+      v.map((x) => x.id),
+      [],
+    );
+  }
+  await p.keyboard.press("Control+Shift+m");
+  await signIn(p);
+  await p.getByText("Approve", { exact: true }).click();
+  await p.locator(".review").getByText("Hide").waitFor();
+  await p.locator(".letter").waitFor();
+  await p.getByText("Log out").click();
+  await p.locator(".treeDialog input").waitFor();
+  await dismiss(p);
+  await p.locator(".letter").click();
+  await p.locator(".treeDialog h3").getByText("Anonymous").waitFor();
+  await audit(p);
+  await p.keyboard.press("Escape");
+  await p.locator("#tree").screenshot({
+    style: ".progress,.skip{visibility:hidden}",
+    path: "checks/task05-desktop.png",
+  });
   assert.equal(await p.locator("textarea").inputValue(), "");
   assert.equal(
     await p.locator(".email").getAttribute("href"),
@@ -403,12 +459,15 @@ try {
   await missing.locator('a[href="/"]').click();
   await missing.locator("#top").waitFor();
   await missing.close();
-  const mobile = await browser.newPage({
+  const mobileContext = await browser.newContext({
     hasTouch: true,
     isMobile: true,
     viewport: { width: 390, height: 844 },
     reducedMotion: "reduce",
   });
+  const mobile = await mobileContext.newPage();
+  mobile.on("pageerror", (e) => errors.push(e.message));
+  mobile.setDefaultTimeout(8000);
   await mobile.addInitScript(() => {
     const old = HTMLCanvasElement.prototype.getContext;
     HTMLCanvasElement.prototype.getContext = function (type, ...args) {
@@ -425,6 +484,90 @@ try {
   await mobile.locator(".menuBtn").tap();
   await mobile.locator('.menu a[href="#play"]').tap();
   await mobile.locator(".games canvas").tap();
+  await mobile.locator(".letter").tap();
+  await mobile.locator(".treeDialog h3").waitFor();
+  await mobile.waitForTimeout(400);
+  await mobile.screenshot({ path: "checks/task05-card.png" });
+  await dismiss(mobile);
+  await mobile.locator(".sender").fill("Noor");
+  await mobile
+    .locator("textarea")
+    .fill("The little notes in the branches are my favourite detail.");
+  await mobile.locator("#tree form button").tap();
+  await mobile.locator(".fly").waitFor();
+  assert.equal(
+    await mobile
+      .locator(".fly")
+      .evaluate((el) => getComputedStyle(el).animationName),
+    "none",
+  );
+  const heading = mobile.locator("#tree h2");
+  await heading.scrollIntoViewIfNeeded();
+  for (let i = 0; i < 5; i++) await heading.tap();
+  await signIn(mobile);
+  await mobile.getByText("Approve", { exact: true }).tap();
+  await mobile.getByText("2 total · 0 pending").waitFor();
+  await mobile.screenshot({ path: "checks/task05-dashboard.png" });
+  await audit(mobile);
+  for (const width of [320, 768, 1024, 390]) {
+    await mobile.setViewportSize({ width, height: 844 });
+    assert.ok(
+      await mobile
+        .locator(".treeDialog")
+        .evaluate((el) => el.scrollWidth <= el.clientWidth),
+    );
+  }
+  await dismiss(mobile);
+  await mobile.locator(".letter").nth(1).waitFor();
+  await mobile.locator("#tree").screenshot({
+    style: ".progress,.skip{visibility:hidden}",
+    path: "checks/task05-mobile.png",
+  });
+  await mobile.reload();
+  await mobile.locator("#tree").scrollIntoViewIfNeeded();
+  await mobile.getByLabel("Read note from Noor").tap();
+  await mobile.locator(".treeDialog h3").getByText("Noor").waitFor();
+  await dismiss(mobile);
+  await mobile.keyboard.press("Control+Shift+m");
+  const row = mobile.locator(".review").filter({ hasText: "Noor" });
+  await row.getByText("Hide").tap();
+  await mobile.getByLabel("Read note from Noor").waitFor({ state: "detached" });
+  await row.getByText("Restore to pending").tap();
+  await row.getByText("Hide").waitFor();
+  await row.getByText("Delete", { exact: true }).tap();
+  await row.getByText("Confirm delete").tap();
+  await row.waitFor({ state: "detached" });
+  await mobile.getByText("Log out").tap();
+  await mobile.locator(".treeDialog input").waitFor();
+  await dismiss(mobile);
+  await mobile.emulateMedia({ reducedMotion: "no-preference" });
+  const text = "<img src=x onerror=alert(1)>";
+  await mobile.locator("textarea").fill(text);
+  await mobile.locator("#tree form button").tap();
+  await mobile.locator(".fly").waitFor();
+  assert.equal(
+    await mobile
+      .locator(".fly")
+      .evaluate((el) => getComputedStyle(el).animationName),
+    "fall",
+  );
+  await mobile
+    .locator(".fly")
+    .evaluate((el) => Promise.all(el.getAnimations().map((a) => a.finished)));
+  await mobile.keyboard.press("Control+Shift+m");
+  await signIn(mobile);
+  await mobile.locator(".filters").getByText("pending").tap();
+  const testNote = mobile.locator(".review").filter({ hasText: text });
+  await testNote.getByText("Approve", { exact: true }).tap();
+  await mobile.getByText("No messages here.").waitFor();
+  await dismiss(mobile);
+  await mobile.locator(".letter").first().tap();
+  await mobile
+    .locator(".treeDialog p")
+    .getByText(text, { exact: true })
+    .waitFor();
+  assert.equal(await mobile.locator(".treeDialog img").count(), 0);
+  await dismiss(mobile);
   console.log("runtime errors", errors);
   assert.deepEqual(errors, []);
   await sharp("checks/desktop.png")
@@ -433,6 +576,7 @@ try {
     .toFile("checks/og.jpg");
   console.log("Passed");
 } finally {
+  db.close();
   await browser.close();
   server.httpServer.close();
 }

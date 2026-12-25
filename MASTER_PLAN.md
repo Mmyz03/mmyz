@@ -1116,131 +1116,15 @@ Do not make it look like a generic contact form with an unrelated tree image.
 
 Use an original SVG, Canvas, procedural illustration or optimized 3D implementation where appropriate.
 
-### Anonymous messaging
+### Task 05 — finalized architecture
 
-Visitors should be able to write an anonymous note beneath the tree.
+Moderated public messages replace email delivery. Preserve the original SVG, motion and colors. Offer an optional 48-character name (Anonymous if omitted), a required 500-character maximum message and a public visibility notice. Only a confirmed pending save triggers the local golden envelope fall and awaiting-approval confirmation. Six approved envelopes per page open accessible plain-text cards with sender and submission date.
 
-Suggested introductory text:
+Keep records (ID, name, text, timestamp and state) and chronological indexes in Upstash Redis without expiry. Cap pending at 500 and total at 5,000. Never expose pending or hidden content to public clients. Enforce validation, origin, size, honeypot, duplicate and persistent rate checks on the server. Do not retain raw IPs.
 
-Leave a thought, a wish, a suggestion, or simply a hello. Some words don't need a name.
+Ctrl+Shift+M or five heading taps in 2.5 seconds open the same private dashboard. Authenticate on the server with salted scrypt, limited attempts and revocable 30-minute sessions. Require secure production cookies and CSRF protection. Provide counts, filters, approval, hiding, restoration to pending, confirmed deletion and logout. Follow README for configuration and distinguish mock testing from hosted verification.
 
-The visitor must not be required to provide:
-
-- Name.
-- Email address.
-- Telephone number.
-- Account credentials.
-- Login.
-- Social media information.
-
-Include:
-
-- Message input.
-- Character counter.
-- Submit action.
-- Clear validation.
-- Loading state.
-- Successful submission feedback.
-- Failure handling.
-
-Use a reasonable message limit, such as 500 characters.
-
-After successful submission, animate a paper note floating toward or attaching to the tree.
-
-Only show successful delivery confirmation after the backend reports that the email service accepted the message.
-
-Do not publicly display submitted messages.
-
-Decorative notes on the tree must not expose actual visitor messages.
-
-### Email delivery
-
-All submitted messages should be delivered privately to:
-
-mohammadmayiz9060@gmail.com
-
-Gmail is the only required receiving platform.
-
-Do not add Telegram, WhatsApp, Discord or another messaging platform.
-
-Implement a secure server-side email delivery endpoint using Resend or a suitable equivalent email delivery service.
-
-The visitor must never need their own email account to submit a message.
-
-The delivered email should contain:
-
-Subject:
-mmyz — A New Whisper Tree Note
-
-Body:
-
-- Anonymous message.
-- Submission date and time.
-- Website identifier.
-
-Do not include visitor names, email addresses, IP addresses, tracking identifiers or other identifying information in the email.
-
-Do not intentionally collect unnecessary personal information.
-
-Clearly communicate that messages are anonymous to the portfolio owner, while hosting and security services may process standard connection information.
-
-### Email service configuration
-
-Use environment variables such as:
-
-RESEND_API_KEY
-
-WHISPER_RECIPIENT_EMAIL
-
-WHISPER_FROM_EMAIL
-
-Use the confirmed recipient email address.
-
-Never expose service credentials to the frontend.
-
-Do not commit API keys or secrets to GitHub.
-
-Do not require my Gmail password.
-
-Create a safe .env.example file containing variable names and example placeholders only.
-
-Document the steps required to create an email service account, authorize a sender and configure environment variables on Vercel.
-
-Account for sender-domain verification and testing restrictions.
-
-Do not pretend that production email delivery is configured when credentials or sender verification are missing.
-
-Allow the rest of the portfolio to work without email credentials.
-
-Clearly identify unconfigured email delivery as a setup requirement.
-
-### Security and spam protection
-
-Implement:
-
-- Server-side input validation.
-- Message length restrictions.
-- Plain-text sanitization or safe escaping.
-- Durable production rate limiting suitable for serverless hosting.
-- Honeypot or appropriate bot protection.
-- Request size limits.
-- Abuse prevention.
-- Duplicate submission protection.
-- Safe error responses.
-- Origin validation where appropriate.
-
-Do not use an in-memory rate limiter as the sole production protection in a serverless environment.
-
-If persistent rate limiting or bot protection requires external configuration, document it and ensure unsafe production sending is not silently enabled.
-
-Prevent arbitrary recipient addresses, arbitrary sender addresses and email header injection.
-
-Do not create an open email relay.
-
-Avoid logging private message content unnecessarily.
-
-Test successful delivery behavior, invalid messages, repeated submissions and unavailable email service behavior.
-
+---
 ---
 
 ## 20. CONTACT SECTION
@@ -1421,7 +1305,7 @@ Recommended foundation:
 - Three.js or appropriate WebGL utilities
 - Canvas or WebGL for gravity simulation
 - Vercel-compatible serverless functions
-- Resend or equivalent email delivery integration
+- Upstash Redis storage and moderation
 - Playwright for browser testing
 - Vitest or an equivalent unit testing solution
 - ESLint and TypeScript type checking
@@ -1605,8 +1489,8 @@ Requirements:
 - Safely handle external links.
 - Avoid unsafe HTML rendering.
 - Prevent cross-site scripting.
-- Prevent email header injection.
-- Prevent unauthorized email relay behavior.
+- Enforce approval before public display.
+- Verify administrator sessions server-side.
 - Apply appropriate production rate limiting.
 - Use suitable security headers.
 - Configure Content Security Policy where compatible with required resources.
@@ -1753,7 +1637,7 @@ Include:
 - Build commands.
 - Testing commands.
 - Environment variable configuration.
-- Email delivery service setup.
+- Database and moderation setup.
 - GitHub preparation.
 - Vercel deployment instructions.
 - Asset replacement instructions.
@@ -1846,7 +1730,7 @@ Milestone 7:
 Tic-Tac-Toe integration and Gravity Simulator.
 
 Milestone 8:
-The Whisper Tree and secure anonymous email integration.
+The Whisper Tree and moderated public envelopes.
 
 Milestone 9:
 Contact, Footer, SEO, favicon, social preview and 404 experience.
@@ -1901,7 +1785,7 @@ Verify:
 - Gravity simulation reset.
 - Whisper Tree message validation.
 - Anonymous submission states.
-- Email endpoint security.
+- Moderation endpoint security.
 - Rate-limiting behavior.
 - Contact links.
 - Back-to-top action.
@@ -1951,11 +1835,11 @@ Check for horizontal overflow at representative viewport sizes.
 
 Measure performance using available tools.
 
-Test graceful failure when WebGL or email credentials are unavailable.
+Test graceful failure when WebGL or Redis credentials are unavailable.
 
-If actual email credentials have not been configured, test the integration with clearly identified mocks and report live email delivery as pending verification.
+Test with simulated Redis when credentials are unavailable. Report hosted verification separately.
 
-Do not fabricate test results, screenshots, performance scores or successful email delivery.
+Do not fabricate test results, screenshots, performance scores or hosted persistence.
 
 If browser tools or external network access are unavailable, report those limitations explicitly.
 
@@ -2111,15 +1995,15 @@ Summarize implemented protections.
 
 Identify any remaining security configuration requirements.
 
-## 9. Whisper Tree Email Status
+## 9. Whisper Tree storage status
 
 Clearly state:
 
 - Whether the backend is implemented.
-- Whether email credentials are configured.
-- Whether sender verification is complete.
+- Whether database credentials are configured.
+- Whether administrator authentication is configured.
 - Whether production rate limiting is configured.
-- Whether actual email delivery has been tested.
+- Whether actual hosted persistence has been tested.
 - What user actions remain necessary.
 
 ## 10. Documentation Status

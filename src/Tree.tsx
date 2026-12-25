@@ -1,4 +1,4 @@
-import { useState, useMemo, type ReactNode } from "react";
+import { useEffect, useRef, useState, useMemo, type ReactNode } from "react";
 import { magnetic } from "./magnetic";
 function canopy() {
   let seed = 77;
@@ -78,85 +78,171 @@ function canopy() {
   branch(390, 486, 112, 0, 9);
   return [...wood, ...leaves, ...notes];
 }
+import { request, Modal, Pager, date, type Page, type Note } from "./whisper";
+function Letters() {
+  const [data, setData] = useState<Page>();
+  const [open, show] = useState<Note>();
+  const [failed, fail] = useState(false);
+  const [busy, wait] = useState(false);
+  const page = useRef(1),
+    version = useRef(0);
+  async function load(n = page.current, id?: string) {
+    const current = ++version.current;
+    wait(true);
+    try {
+      const next = await request<Page>({ action: "public", page: n });
+      if (current !== version.current) return;
+      page.current = next.page;
+      setData(next);
+      show((old) => next.messages.find((note) => note.id === (id ?? old?.id)));
+      fail(false);
+    } catch {
+      if (current === version.current) {
+        fail(true);
+        show(undefined);
+        setData(undefined);
+      }
+    } finally {
+      if (current === version.current) wait(false);
+    }
+  }
+  useEffect(() => {
+    function refresh() {
+      void load();
+    }
+    refresh();
+    window.addEventListener("tree-refresh", refresh);
+    return () => window.removeEventListener("tree-refresh", refresh);
+  }, []);
+  return (
+    <div className="letters">
+      {data?.messages.map((note) => (
+        <button
+          className="letter"
+          key={note.id}
+          aria-label={"Read note from " + note.name}
+          onClick={() => load(data.page, note.id)}
+        >
+          <span className="envelope" />
+          {note.name}
+        </button>
+      ))}
+      {failed && (
+        <span>
+          Notes unavailable.{" "}
+          <button onClick={() => load()} disabled={busy}>
+            Retry
+          </button>
+        </span>
+      )}
+      {data && <Pager data={data} busy={busy} load={load} />}
+      {open && (
+        <Modal title="A whisper" close={() => show(undefined)}>
+          <h3 dir="auto">{open.name}</h3>
+          <small>{date(open)}</small>
+          <p dir="auto">{open.message}</p>
+        </Modal>
+      )}
+    </div>
+  );
+}
 export default function Tree() {
   const branches = useMemo(canopy, []);
+  const taps = useRef<number[]>([]);
   const [message, set] = useState(""),
     [status, report] = useState(""),
     [busy, wait] = useState(false),
     [sent, send] = useState(false);
   return (
     <div className="grove wrap">
-      <h2>The Whisper Tree</h2>
+      <h2
+        onClick={() => {
+          const now = Date.now();
+          taps.current = [...taps.current.filter((t) => now - t < 2500), now];
+          if (taps.current.length >= 5) {
+            taps.current = [];
+            window.dispatchEvent(new Event("tree-admin"));
+          }
+        }}
+      >
+        The Whisper Tree
+      </h2>
       <p>
         Leave a thought, a wish, a suggestion, or simply a hello.
         <br />
         Some words don’t need a name.
       </p>
-      <svg viewBox="0 0 780 500" aria-hidden="true">
-        <ellipse
-          cx="390"
-          cy="486"
-          rx="155"
-          ry="6"
-          fill="#72512a"
-          opacity=".16"
-        />
-        <g className="branches">{branches}</g>
-        {sent && (
-          <rect
-            className="fly"
-            x="415"
-            y="327"
-            width="18"
-            height="25"
-            fill="#fff9e3"
-            stroke="#92622d"
+      <div className="boughs">
+        <svg viewBox="0 0 780 500" aria-hidden="true">
+          <ellipse
+            cx="390"
+            cy="486"
+            rx="155"
+            ry="6"
+            fill="#72512a"
+            opacity=".16"
           />
-        )}
-      </svg>
+          <g className="branches">{branches}</g>
+        </svg>
+        {sent && <span aria-hidden="true" className="fly envelope" />}
+      </div>
+      <Letters />
       <form
         onSubmit={async (e) => {
           e.preventDefault();
           if (busy) return;
-          if (!message.trim()) {
-            report("Write a message before sending.");
-            return;
-          }
-          const website = new FormData(e.currentTarget).get("website");
+          if (!message.trim()) return report("Write a message before sending.");
+          const form = e.currentTarget,
+            fields = new FormData(form);
           send(false);
           wait(true);
           report("Sending…");
           try {
-            const r = await fetch("/api/whisper", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ message, website }),
-              signal: AbortSignal.timeout(15000),
+            const result = await request<{ saved: boolean }>({
+              action: "submit",
+              name: fields.get("name"),
+              message,
+              website: fields.get("website"),
             });
-            if (r.ok && (await r.json()).accepted === true) {
-              set("");
-              send(true);
-              report("Your note was accepted for delivery.");
-            } else
-              report(
-                r.status === 429
-                  ? "Please wait before sending another note."
-                  : r.status === 503
-                    ? "Delivery is unavailable until email setup is complete."
+            if (result.saved !== true) throw Error();
+            form.reset();
+            set("");
+            send(true);
+            report("Your whisper is saved and awaiting approval.");
+          } catch (code) {
+            report(
+              code === 429
+                ? "Please wait before sending another note."
+                : code === 400
+                  ? "Please check the name and message."
+                  : code === 503 || code === 507
+                    ? "Submissions are unavailable right now."
                     : "Couldn’t send this note. Please try again later.",
-              );
-          } catch {
-            report("Couldn’t confirm delivery. Please try again later.");
+            );
           } finally {
             wait(false);
           }
         }}
       >
         <input name="website" hidden tabIndex={-1} autoComplete="off" />
-        <textarea
-          aria-label="Anonymous message"
+        <p id="notice">
+          Your message and name may appear publicly after approval. Leave your
+          name blank to appear as Anonymous.
+        </p>
+        <input
+          className="sender"
+          aria-label="Name (optional)"
+          placeholder="Name (optional)"
+          name="name"
+          maxLength={48}
           disabled={busy}
-          placeholder="Write an anonymous note…"
+        />
+        <textarea
+          aria-label="Message"
+          aria-required="true"
+          aria-describedby="notice"
+          disabled={busy}
+          placeholder="Write a note…"
           maxLength={500}
           value={message}
           onChange={(e) => {
@@ -173,8 +259,8 @@ export default function Tree() {
         <div role="status">{status}</div>
       </form>
       <p className="privacy">
-        Anonymous to me. Hosting and security services may process standard
-        connection information. Please leave personal details out of your note.
+        Please keep personal details out of your note. Hosting and security
+        services may process standard connection information.
       </p>
     </div>
   );

@@ -563,6 +563,32 @@ function Deferred({ children }: { children: ReactNode }) {
     </div>
   );
 }
+const Admin = lazy(() => import("./Admin"));
+function AdminEntry() {
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    function show() {
+      if (!document.querySelector("dialog[open]")) setOpen(true);
+    }
+    function key(e: KeyboardEvent) {
+      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "m") {
+        e.preventDefault();
+        show();
+      }
+    }
+    window.addEventListener("keydown", key);
+    window.addEventListener("tree-admin", show);
+    return () => {
+      window.removeEventListener("keydown", key);
+      window.removeEventListener("tree-admin", show);
+    };
+  }, []);
+  return open ? (
+    <Suspense>
+      <Admin close={() => setOpen(false)} />
+    </Suspense>
+  ) : null;
+}
 function App() {
   useEffect(() => {
     const progress = document.querySelector<HTMLElement>(".progress")!;
@@ -605,6 +631,7 @@ function App() {
       </a>
       <Hero />
       <Portfolio />
+      <AdminEntry />
       <footer className="wrap">
         <b className="logo">mmyz</b>
         <span>

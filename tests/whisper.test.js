@@ -1,176 +1,145 @@
-import { test } from "node:test";
+import test from "node:test";
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
 import { once } from "node:events";
-import { LuaFactory } from "wasmoon";
 import handler from "../api/whisper.js";
-
-// Real HTTP handler and production Lua. The Redis commands, clock and both
-// outbound REST transports are local doubles. This test cannot send mail.
-test("Whisper HTTP integration with production Lua and mock services", async (t) => {
-  const origin = "https://mmyz.vercel.app",
-    recipient = "mohammadmayiz9060@gmail.com";
-  const settings = {
-    SITE_URL: origin,
-    VERCEL: "1",
-    RESEND_API_KEY: "mock",
-    WHISPER_FROM_EMAIL: "onboarding@resend.dev",
-    WHISPER_RECIPIENT_EMAIL: recipient,
-    UPSTASH_REDIS_REST_URL: "https://mock.upstash.io",
-    UPSTASH_REDIS_REST_TOKEN: "mock",
-    RATE_SECRET: "x".repeat(32),
-  };
-  Object.assign(process.env, settings);
-  const engine = await new LuaFactory().createEngine();
-  const redis = new Map(),
-    emails = [];
-  let now = 0,
-    failure = "";
-  function call(command, key, ...args) {
-    if (redis.get(key)?.expiry <= now) redis.delete(key);
-    const entry = redis.get(key) ?? { value: 0, expiry: Infinity };
-    if (command === "INCR") {
-      redis.set(key, entry);
-      return ++entry.value;
-    }
-    if (command === "EXPIRE") {
-      entry.expiry = now + args[0];
-      return 1;
-    }
-    assert.deepEqual([command, ...args], ["SET", "1", "NX", "EX", 600]);
-    if (redis.has(key)) return false;
-    redis.set(key, { value: 1, expiry: now + args[3] });
-    return "OK";
-  }
-  engine.global.set("command", call);
-  const httpFetch = globalThis.fetch;
-  t.mock.method(globalThis, "fetch", async (url, opts) => {
-    assert.equal(opts.headers.Authorization, "Bearer mock");
-    const data = JSON.parse(opts.body);
-    if (url === settings.UPSTASH_REDIS_REST_URL) {
-      if (failure === "redis")
-        return Response.json({ error: "internal details" });
-      const [action, script, n, ...keys] = data;
-      assert.equal(action, "EVAL");
-      assert.equal(n, 3);
-      assert.match(keys[0], /^mmyz:ip:[a-f0-9]{64}$/);
-      assert.match(keys[1], /^mmyz:note:[a-f0-9]{64}$/);
-      engine.global.set("ipKey", keys[0]);
-      engine.global.set("noteKey", keys[1]);
-      engine.global.set("totalKey", keys[2]);
-      const result = engine.doStringSync(
-        "local redis={call=command}; local KEYS={ipKey,noteKey,totalKey}; " +
-          script,
-      );
-      return Response.json({ result });
-    }
-    assert.equal(url, "https://api.resend.com/emails");
-    if (failure === "timeout") throw Error("internal details");
-    if (failure === "reject")
-      return Response.json({ error: "internal details" }, { status: 403 });
-    if (failure === "invalid") return Response.json({ id: true });
-    emails.push(data);
-    return Response.json({ id: "mock-accepted" });
-  });
+import { mockRedis } from "./mock-redis.js";
+test("HTTP handler and production Lua with a simulated Redis clock and command store", async (t) => {
+  const db = await mockRedis();
+  process.env.VERCEL = "1";
   const server = createServer(handler).listen(0, "127.0.0.1");
   await once(server, "listening");
   t.after(() => {
     server.close();
-    engine.global.close();
+    db.close();
   });
-  const endpoint = "http://127.0.0.1:" + server.address().port + "/api/whisper";
-  async function post(message, ip = 1, headers = {}, raw) {
-    const res = await httpFetch(endpoint, {
+  const url = "http://127.0.0.1:" + server.address().port;
+  const ip = "192.0.2.1";
+  const post = async (body, status = 200, extra = {}) => {
+    const r = await fetch(url, {
       method: "POST",
       headers: {
-        origin,
         "content-type": "application/json",
-        "x-vercel-forwarded-for": "192.0.2." + ip,
-        ...headers,
+        origin: process.env.SITE_URL,
+        "x-mmyz-tree": "1",
+        "x-vercel-forwarded-for": ip,
+        ...extra,
       },
-      body: raw ?? JSON.stringify({ message, website: "" }),
+      body: JSON.stringify(body),
     });
-    assert.equal(res.headers.get("cache-control"), "no-store");
-    assert.deepEqual(await res.json(), { accepted: res.status === 200 });
-    return res.status;
-  }
-  await t.test("validation, origin, size and no relay", async () => {
     assert.equal(
-      await post("valid", 1, { origin: "https://elsewhere.example" }),
-      403,
+      r.status,
+      status,
+      body.action + " returned " + r.status + " expected " + status,
     );
-    assert.equal(await post("test", 1, { "content-type": "text/plain" }), 415);
-    assert.equal(await post("test", 1, {}, '{"message":'), 400);
-    assert.equal(await post("x".repeat(4097)), 413);
-    for (const message of [" ", "\u200b", "x".repeat(501), "a\u0000b"])
-      assert.equal(await post(message), 400);
-    for (const extra of [
-      { from: "evil@example.org" },
-      { website: "robot" },
-      { website: false },
-      { to: "elsewhere@example.org" },
-      { subject: "modified" },
-    ])
-      assert.equal(
-        await post("", 1, {}, JSON.stringify({ message: "hello", ...extra })),
-        400,
-      );
-    assert.equal(redis.size, 0);
-  });
-  await t.test(
-    "missing configuration and failed providers never report success",
-    async () => {
-      for (const key of Object.keys(settings).filter((k) => k !== "VERCEL")) {
-        process.env[key] = "";
-        assert.equal(await post("valid"), 503, key);
-        process.env[key] = settings[key];
-      }
-      assert.equal(
-        await post("test", 1, { "x-vercel-forwarded-for": "" }),
-        503,
-      );
-      for (failure of ["redis", "timeout", "reject", "invalid"])
-        assert.equal(await post(failure, 2), 502);
-      failure = "";
-      assert.equal(emails.length, 0);
-    },
+    assert.match(r.headers.get("cache-control"), /no-store/);
+    return { ...(await r.json()), cookie: r.headers.get("set-cookie") };
+  };
+  const list = { action: "public" },
+    admin = { action: "admin" },
+    submit = { action: "submit", message: "Hello" },
+    login = { action: "login", password: db.password };
+  await post(admin, 401);
+  await post(submit, 403, { origin: "https://other.example" });
+  await post(submit, 403, { "x-mmyz-tree": "" });
+  await post(submit, 503, { "x-vercel-forwarded-for": "" });
+  await post({ ...submit, message: "x".repeat(5000) }, 413);
+  for (const item of [
+    { name: "x".repeat(49) },
+    { message: "a".repeat(501) },
+    { message: "  " },
+    { website: "bot" },
+    { message: 2 },
+    { status: "approved" },
+    { name: "a\nb" },
+  ])
+    await post({ ...submit, ...item }, 400);
+  const hash = process.env.ADMIN_PASSWORD_HASH;
+  delete process.env.ADMIN_PASSWORD_HASH;
+  await post(login, 503);
+  process.env.ADMIN_PASSWORD_HASH = hash;
+  db.offline = true;
+  await post(submit, 502);
+  db.offline = false;
+  for (let i = 0; i < 5; i++)
+    await post({ ...login, password: "invalid" }, 401);
+  await post(login, 429);
+  db.now += 901;
+  const { cookie } = await post(login);
+  for (const flag of [
+    "__Host-",
+    "HttpOnly",
+    "Secure",
+    "SameSite=Strict",
+    "Max-Age=1800",
+  ])
+    assert.ok(cookie.includes(flag));
+  const auth = { cookie: cookie.split(";")[0] };
+  assert.equal((await post(submit, 201)).saved, true);
+  await post({ ...submit, message: " HELLO  " }, 429);
+  const attack = "<img src=x onerror=alert(1)>";
+  await post({ ...submit, name: "Taylor", message: attack }, 201);
+  await post({ ...submit, message: "four" }, 201);
+  await post({ ...submit, message: "five" }, 429);
+  assert.deepEqual((await post(list)).messages, []);
+  await post({ ...list, filter: "pending" }, 400);
+  const page = await post(admin, 200, auth);
+  assert.equal(page.pending, 3);
+  assert.equal(page.total, 3);
+  const { id } = page.messages.find((m) => m.name === "Taylor");
+  const approve = { action: "approved", id };
+  await post(approve, 401);
+  await post(approve, 403, auth);
+  auth["x-tree-csrf"] = page.csrf;
+  await post(approve, 200, auth);
+  assert.deepEqual(
+    (await post(list)).messages.map((m) => m.message),
+    [attack],
   );
-  await t.test(
-    "anonymous envelope, duplicate suppression, expiry and per-client cap",
-    async () => {
-      redis.clear();
-      assert.equal(await post("Hello world"), 200);
-      assert.deepEqual(Object.keys(emails[0]).sort(), [
-        "from",
-        "subject",
-        "text",
-        "to",
-      ]);
-      assert.deepEqual(emails[0].to, [recipient]);
-      assert.equal(emails[0].subject, "mmyz — A New Whisper Tree Note");
-      assert.equal(emails[0].from, settings.WHISPER_FROM_EMAIL);
-      assert.match(emails[0].text, /^mmyz\n[0-9T:.Z-]+\n\nHello world$/);
-      assert.equal(await post(" HELLO   world ", 3), 429);
-      assert.equal(await post("a".repeat(500)), 200);
-      assert.equal(await post("three"), 200);
-      assert.equal(await post("four"), 200);
-      assert.equal(await post("five"), 429);
-      now += 601;
-      assert.equal(await post("Hello world"), 200);
-      assert.equal(emails.length, 5);
-    },
+  await post({ action: "hidden", id }, 200, auth);
+  assert.deepEqual((await post(list)).messages, []);
+  assert.equal(
+    (await post({ ...admin, filter: "hidden" }, 200, auth)).messages.length,
+    1,
   );
-  await t.test(
-    "concurrent duplicate and global hourly cap across clients",
-    async () => {
-      redis.clear();
-      const results = await Promise.all([post("same", 8), post("same", 9)]);
-      assert.deepEqual(results.sort(), [200, 429]);
-      for (let i = 1; i < 40; i++)
-        assert.equal(await post("note " + i, i), 200);
-      assert.equal(await post("over cap", 41), 429);
-      now += 3601;
-      assert.equal(await post("new hour", 41), 200);
-    },
-  );
+  await post({ action: "pending", id }, 200, auth);
+  await post({ action: "pending", id }, 409, auth);
+  await post(approve, 200, auth);
+  await post({ action: "delete", id }, 400, auth);
+  await post({ action: "delete", id, confirm: id }, 200, auth);
+  assert.deepEqual((await post(list)).messages, []);
+  await post(approve, 404, auth);
+  for (let i = 0; i < 8; i++)
+    await post({ ...submit, message: "note " + i }, 201, {
+      "x-vercel-forwarded-for": "192.0.2." + (2 + i),
+    });
+  for (const n of [1, 2]) {
+    const batch = await post({ ...admin, page: n }, 200, auth);
+    assert.equal(batch.pages, 2);
+    for (const note of batch.messages)
+      await post({ ...approve, id: note.id }, 200, auth);
+  }
+  assert.equal((await post(list)).messages.length, 6);
+  assert.equal((await post({ ...list, page: 2 })).messages.length, 4);
+  assert.ok(![...db.store.keys()].join().includes(ip));
+  await post({ action: "logout" }, 200, auth);
+  await post(admin, 401, auth);
+  const again = await post(login);
+  db.now += 86400;
+  await post(admin, 401, { cookie: again.cookie });
+  assert.equal((await post(list)).messages[0].name, "Anonymous");
+  // Exercise the global limit independently of the client limit.
+  for (let i = 0; i < 41; i++) {
+    await post({ ...submit, message: "hour " + i }, i === 40 ? 429 : 201, {
+      "x-vercel-forwarded-for": "192.0.2." + (i + 10),
+    });
+  }
+  db.now += 3601;
+  const pending = db.store.get("mmyz:{tree}:pending");
+  for (let i = 0; i < 500; i++) pending.set("fixture" + i, i);
+  await post(submit, 507);
+  pending.clear();
+  const all = db.store.get("mmyz:{tree}:all");
+  for (let i = 0; i < 5000; i++) all.set("fixture" + i, i);
+  await post(submit, 507);
 });

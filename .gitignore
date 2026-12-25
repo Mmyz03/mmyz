@@ -15,3 +15,9 @@ coverage/
 .npmrc
 .DS_Store
 Thumbs.db
+
+# Private tree settings and local test artifacts
+*.env.local
+*.redis
+*.rdb
+playwright/.auth/

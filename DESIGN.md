@@ -17,3 +17,7 @@ Carbon ink (#101112), warm paper (#f3f2ed) and amber notes. 8px rhythm, 6.5vw gu
 ## Task 04 — pointer behavior
 
 Use the native system cursor throughout. No cursor follower or ring. Preserve the browser pointer on links and buttons and the canvas crosshair. Scope magnetic movement to the hovered button on mouse input with motion enabled. Gold WebGL displacement uses independent local pointer and touch listeners.
+
+## Task 05 — public Whisper Tree
+
+Moderated public notes replace private delivery. Preserve the warm radial background, SVG canopy, hanging notes and typography. On confirmed save, a folded gold envelope drifts down with rotation and settles by the roots. Show up to six approved envelopes per page beneath the tree. Use charcoal dialogs with champagne controls, visible focus and native Escape. Keep reduced motion static. Hide the moderation shortcut from ordinary navigation.
