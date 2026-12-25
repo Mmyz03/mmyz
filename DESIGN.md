@@ -26,6 +26,12 @@ Moderated public notes replace private delivery. Preserve the warm radial backgr
 
 Keep the greeting and navigation on the original hero grid. At scroll, use a 56px fixed bar with translucent charcoal and 14px blur. Native dialogs sit above the bar. Preserve the mobile menu and omit scroll progress indicators. Maintain clearance for section anchors.
 
-The first-page preview rests at −4°. Mouse movement adds a 1.06 scale and gentle perspective with a 320ms return. Keep touch and reduced motion static. Preserve the original PDF and both document actions.
+The first-page preview rests at −4°. Mouse movement adds a 1.06 scale and gentle perspective with a 320ms return. Keep touch and reduced motion static. Keep one underlined View Research Paper ↗ action.
 
-The bottom-left farewell is exactly “bbye-until next time” in the original logo style. Instagram opens __mmyz in a new tab. Discord copies mmyzzz with a short confirmation or selectable text when unavailable. Keep all other branding intact.
+The bottom-left farewell is exactly “bbye-until next time” in the original logo style. Keep GitHub and LinkedIn in the footer. Keep all other branding intact.
+
+## Task 07 — PDF viewing and Contact
+
+View Research Paper ↗ and both rounded View Résumé ↗ controls open the existing files in new tabs. Leave downloads to the browser PDF viewer. Preserve the magnetic résumé hover.
+
+In Contact, align GitHub, LinkedIn, Instagram, Discord and View Résumé in that order. Wrap between actions on narrow screens. Instagram and Discord appear only here with the same underline and arrow as GitHub. Discord links directly to the profile and replaces the clipboard interface.

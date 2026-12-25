@@ -5,7 +5,7 @@ export const person = {
   github: "https://github.com/Mmyz03",
   linkedin: "https://www.linkedin.com/in/mohammed-mayiz-mohtesham-800a6237a/",
   instagram: "https://www.instagram.com/__mmyz/",
-  discord: "mmyzzz",
+  discord: "https://discord.com/users/817146827409326180",
   resume: "/Mayiz-Mohtesham-Resume.pdf",
 };
 export type Project = {

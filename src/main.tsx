@@ -43,8 +43,14 @@ function Out({
 }
 function Resume() {
   return (
-    <a className="pill magnet" {...magnetic} href={person.resume} download>
-      Download Résumé ↓
+    <a
+      className="pill magnet"
+      {...magnetic}
+      href={person.resume}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      View Résumé ↗
     </a>
   );
 }
@@ -508,10 +514,7 @@ function Portfolio() {
             Cardiovascular Disease Risk Assessment
           </p>
           <div className="actions">
-            <Out url="/Research_Paper.pdf">View Paper</Out>
-            <a href="/Research_Paper.pdf" download>
-              Download Paper ↓
-            </a>
+            <Out url="/Research_Paper.pdf">View Research Paper</Out>
           </div>
         </div>
       </section>
@@ -554,6 +557,8 @@ function Portfolio() {
         <div className="actions">
           <Out url={person.github}>GitHub</Out>
           <Out url={person.linkedin}>LinkedIn</Out>
+          <Out url={person.instagram}>Instagram</Out>
+          <Out url={person.discord}>Discord</Out>
           <Resume />
         </div>
       </section>
@@ -625,58 +630,6 @@ function AdminEntry() {
     </Suspense>
   ) : null;
 }
-function Discord() {
-  const [state, set] = useState<"idle" | "copied" | "manual">("idle");
-  useEffect(() => {
-    if (state !== "copied") return;
-    const timeout = setTimeout(() => set("idle"), 3000);
-    return () => clearTimeout(timeout);
-  }, [state]);
-  return (
-    <div
-      className="discord"
-      onBlur={(e) => {
-        if (state === "manual" && !e.currentTarget.contains(e.relatedTarget))
-          set("idle");
-      }}
-      onKeyDown={(e) => {
-        if (e.key === "Escape") {
-          e.currentTarget.querySelector("button")?.focus();
-          set("idle");
-        }
-      }}
-    >
-      <button
-        aria-label={"Copy Discord username " + person.discord}
-        onClick={async () => {
-          try {
-            await navigator.clipboard.writeText(person.discord);
-            set("copied");
-          } catch {
-            set("manual");
-          }
-        }}
-      >
-        Discord
-      </button>
-      <div role="status">
-        {state === "copied" && "Discord username copied"}
-        {state === "manual" && (
-          <label>
-            Copy username{" "}
-            <input
-              aria-label="Discord username"
-              value={person.discord}
-              readOnly
-              onFocus={(e) => e.currentTarget.select()}
-              onClick={(e) => e.currentTarget.select()}
-            />
-          </label>
-        )}
-      </div>
-    </div>
-  );
-}
 function App() {
   useEffect(() => {
     const io = new IntersectionObserver((entries) =>
@@ -716,10 +669,6 @@ function App() {
         </span>
         <Out url={person.github}>GitHub</Out>
         <Out url={person.linkedin}>LinkedIn</Out>
-        <Out url={person.instagram} label="Instagram @__mmyz">
-          Instagram
-        </Out>
-        <Discord />
         <a href="#top">Back to top ↑</a>
       </footer>
     </>

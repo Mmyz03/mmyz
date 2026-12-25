@@ -312,11 +312,9 @@ try {
     .locator('a[href^="#"]')
     .evaluateAll((list) => list.map((a) => a.hash)))
     assert.equal(await p.locator(href).count(), 1);
-  for (const label of ["Download Paper", "Download Résumé"]) {
-    const download = p.waitForEvent("download");
-    await p.getByText(label).first().click();
-    assert.ok((await download).suggestedFilename().endsWith(".pdf"));
-  }
+  assert.equal(await p.locator("a[download]").count(), 0);
+  assert.equal(await p.getByText("View Résumé ↗", { exact: true }).count(), 2);
+  assert.equal(await p.locator("#research .actions a").count(), 1);
   for (const el of await p.locator(".network button").all()) {
     await el.click();
     assert.equal(await el.getAttribute("aria-pressed"), "true");
@@ -437,7 +435,7 @@ try {
     await p.locator(".email").getAttribute("href"),
     "mailto:mohammadmayiz9060@gmail.com",
   );
-  const paper = await p.getByText("View Paper").getAttribute("href");
+  const paper = await p.getByText("View Research Paper").getAttribute("href");
   const pdf = await p.request.get(new URL(paper, url).href);
   assert.equal(pdf.headers()["content-type"], "application/pdf");
   assert.ok((await pdf.body()).toString("ascii", 0, 5) === "%PDF-");

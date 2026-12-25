@@ -1,4 +1,4 @@
-# Current checkpoint — Task 06 refinements on ddb7bcd
+# Current checkpoint — Task 07 refinements on 80e43d9
 
 Read AGENTS.md, MASTER_PLAN.md, DESIGN.md and this file, then check git status/history and rerun relevant tests. Retain the verified work. The next task is user review and any requested refinement. No remote or deployment authorized.
 
@@ -74,3 +74,11 @@ Removed the progress bar, styles and scroll listener. Fixed the top navigation w
 **Verified locally** — TypeScript, ESLint, npm test, HTTP integration, build, node tests/refinements.js and npm run browser passed. All 16 viewports passed navigation visibility, heading clearance, paper placement and overflow checks. No selected axe violations or unexpected runtime errors. Verified clipboard success and rejection using a simulated writer and Instagram new-tab routing with the destination intercepted. Reviewed checks/task06-research.png, task06-footer.png, task06-mobile-research.png and task06-mobile-footer.png. No physical device or deployment testing.
 
 **Mobile Lighthouse** — Local preview scored 97 performance and 100 each for accessibility, best practices and SEO. FCP 1.2 s, LCP 2.5 s, TBT 100 ms and CLS 0. The development site at http://127.0.0.1:5174/ returned 200, the original research paper returned 200 application/pdf and a missing page returned 404. No push or deployment.
+
+## Task 07 — PDF viewing and contact links
+
+Supersedes the separate download buttons and Task 06 Discord clipboard action. Research now has only View Research Paper ↗. About and Contact use View Résumé ↗. Both documents open in new tabs with native viewer downloads. Moved Instagram and Discord into Contact between LinkedIn and the rounded résumé link. Discord opens the supplied direct user profile. Kept the original PDFs, footer farewell, navigation, tilt, credentials and database intact.
+
+**Verification** — TypeScript, ESLint, unit and isolated HTTP integration tests, build, Chrome regression, selected axe checks and tests/refinements.js passed. Chrome saved byte-identical copies from all three viewer launches in dev and preview. All 16 viewport checks passed. Profile destinations were intercepted after verifying exact URLs. No external account or physical phone test. Reviewed checks/task07-research.png, task07-contact-footer.png, task07-tablet.png, task07-mobile-research.png and task07-mobile-contact-footer.png. Local homepage returned 200. No deployment.
+
+**Local mobile Lighthouse** — Three runs scored 96 performance, 100 accessibility, 100 best practices and 100 SEO. FCP 1.2 s, LCP 2.5 s, CLS 0, TBT 100–130 ms. Historical Task 06 performance was 97. An isolated rebuild of 80e43d9 scored 94 in this session. No unrelated rendering changes.

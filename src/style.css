@@ -398,6 +398,12 @@ figcaption {
   font-size: 0.9rem;
   font-weight: 580;
 }
+#research .actions {
+  margin-top: 1.35rem;
+}
+#contact .actions a {
+  white-space: nowrap;
+}
 .actions a:not(.pill) {
   border-bottom: 1px solid;
   padding: 7px 0;
@@ -914,27 +920,6 @@ nav .logo {
 footer .logo {
   white-space: nowrap;
   font-size: min(1.67rem, 7.7vw);
-}
-.discord {
-  position: relative;
-}
-.discord [role="status"]:not(:empty) {
-  position: absolute;
-  right: 0;
-  bottom: calc(100% + 10px);
-  white-space: nowrap;
-  border-radius: 8px;
-  padding: 8px 12px;
-  background: #f3f2ed;
-  color: #101112;
-}
-.discord input {
-  width: 78px;
-  text-align: center;
-  background: white;
-  border: 1px solid #777;
-  border-radius: 4px;
-  font-size: 16px;
 }
 @media (max-width: 1150px) {
   footer {

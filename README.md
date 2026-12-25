@@ -32,7 +32,9 @@ npm run preview
 
 The test command includes the HTTP suite. The integration command runs it separately. Both the HTTP and Chrome tests execute the real handler and production Lua via Wasmoon with simulated Redis commands and a controlled clock. Browser checks use built dist, local Chrome on port 4178 and ignored checks/ screenshots. These tests cannot establish hosted durability or Vercel behavior.
 
-The Task 06 suite uses local Chrome and Vite ports 4190 and 4191. It verifies actual PDF tab navigation and byte-identical downloads in both modes, the custom 404, fixed navigation without a progress bar, mouse tilt, touch behavior, footer layout and the exact farewell “bbye-until next time”. Instagram opens __mmyz in a new tab. Discord copies mmyzzz with a selectable fallback. Tests intercept Instagram and the clipboard write to avoid external traffic and changing your clipboard.
+The Task 07 suite uses local Chrome on Vite ports 4190 and 4191. Keep the built-in PDF viewer enabled. View Research Paper ↗ and the About and Contact View Résumé ↗ controls open new tabs. Tests save the PDFs via the Chrome toolbar and compare every byte to the public originals. The suite also checks the custom 404, navigation, tilt, responsive layout and exact footer farewell “bbye-until next time”.
+
+Contact links appear in the order GitHub, LinkedIn, [Instagram](https://www.instagram.com/__mmyz/), [Discord](https://discord.com/users/817146827409326180) and View Résumé. Instagram and Discord appear only here. Discord opens the direct profile for mmyzzz and may require sign-in. Tests intercept profile destinations and check that no clipboard write occurs.
 
 ## Check on a phone
 
@@ -116,7 +118,7 @@ git push -u origin HEAD:main
 1. Use Add New → Project and import Mmyz03/mmyz as a **new** project named mmyz. Leave mayiz and its domains unchanged. Use the repository root, production branch main, Vite, npm ci, npm run build and dist. The Node function is api/whisper.js. Keep server code outside public and dist. No catch-all SPA rewrite is needed.
 2. Before deploying add all six settings under Settings → Environment Variables for Production. Mark the token, password hash and both secrets sensitive. Keep preview credentials separate. Do not reuse a production database for unrelated previews.
 3. Deploy only after approval. Check Settings → Domains for actual availability of mmyz.vercel.app. If the final address differs, update SITE_URL, redeploy and check the canonical URL, robots.txt, sitemap.xml, Open Graph URL and share.jpg. Use the exact production origin to submit notes.
-4. Check the homepage, both PDF downloads, paper view, share image, favicon, assets and a missing URL. Confirm the missing URL returns HTTP 404 and the designed 404.html. Verify CSP, referrer policy, permissions policy, frame denial, nosniff and PDF noindex headers. Verify the [Vercel client address header](https://vercel.com/docs/headers/request-headers) is available. Repeat the two-browser storage and moderation checks below the setup steps. Monitor provider errors and run mobile Lighthouse again.
+4. Check the homepage, both PDF viewers and their native download controls, share image, favicon, assets and a missing URL. Confirm the missing URL returns HTTP 404 and the designed 404.html. Verify CSP, referrer policy, permissions policy, frame denial, nosniff and PDF noindex headers. Verify the [Vercel client address header](https://vercel.com/docs/headers/request-headers) is available. Repeat the two-browser storage and moderation checks below the setup steps. Monitor provider errors and run mobile Lighthouse again.
 
 ## Maintenance
 

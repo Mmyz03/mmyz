@@ -370,7 +370,7 @@ Refine this introduction professionally without making unsupported claims.
 
 Keep the section concise and visually engaging.
 
-Include a functional Download Résumé action linked to the supplied résumé PDF.
+Use View Résumé ↗ to open the existing privacy-adjusted PDF in a new tab.
 
 Do not display another personal photograph in this section.
 
@@ -764,13 +764,12 @@ Research Paper
 Paper title:
 I-HEART: A Unified Machine Learning Application for Diabetes and Cardiovascular Disease Risk Assessment
 
-Use the original research paper PDF that I attach. Task 06 requires new-tab viewing and downloading of the same unmodified public/Research_Paper.pdf in both Vite modes. Exclude public PDF files from HTML 404 interception. Use subtle mouse-driven perspective and 1.06 enlargement on the existing preview with a smooth return. Keep the resting orientation, touch layout and reduced motion.
+Use the original research paper PDF that I attach. Task 07 requires new-tab viewing with browser-managed downloading of the same unmodified public/Research_Paper.pdf in both Vite modes. Exclude public PDF files from HTML 404 interception. Use subtle mouse-driven perspective and 1.06 enlargement on the existing preview with a smooth return. Keep the resting orientation, touch layout and reduced motion.
 
 Display a clean, attractive PDF preview or document component with:
 
 - Research paper title.
-- View Paper action.
-- Download Paper action.
+- One View Research Paper ↗ action opening a new tab.
 
 The original PDF must remain unchanged.
 
@@ -1146,7 +1145,9 @@ Include:
 - Email contact action.
 - GitHub link.
 - LinkedIn link, if verified.
-- Download Résumé action.
+- Instagram ↗ linking to https://www.instagram.com/__mmyz/
+- Discord ↗ linking directly to https://discord.com/users/817146827409326180 for mmyzzz. This replaces clipboard copying.
+- Rounded View Résumé ↗ action.
 - Professional invitation to connect regarding opportunities, collaborations and projects.
 
 Do not invent social media URLs.
@@ -1170,7 +1171,7 @@ Create an original minimalist footer featuring:
 - Back-to-top action.
 - Subtle visual or motion detail.
 
-Keep the footer elegant and compact. Preserve GitHub and LinkedIn. Open https://www.instagram.com/__mmyz/ in a new tab. Copy the Discord username mmyzzz on activation with confirmation and a selectable fallback.
+Keep the footer elegant and compact. Preserve GitHub and LinkedIn. Keep Instagram and Discord exclusively in the upper Contact row. All profile links open new tabs with noopener and noreferrer.
 
 Ensure back-to-top behavior integrates correctly with the smooth-scrolling system.
 
@@ -1180,13 +1181,9 @@ Ensure back-to-top behavior integrates correctly with the smooth-scrolling syste
 
 Implement all of the following approved features.
 
-### A. Download Résumé
+### A. PDF viewing (Task 07)
 
-Provide functional résumé download access in appropriate sections.
-
-Use the supplied PDF.
-
-Ensure the downloaded filename is professional and readable.
+About and Contact use the same rounded View Résumé ↗ control. Both documents open in new tabs with downloads left to the native PDF viewer. Keep the original public files unchanged. Do not add direct download controls.
 
 Do not expose additional private documents unnecessarily.
 
@@ -1773,8 +1770,8 @@ Verify:
 - Featured project links.
 - Other project links.
 - PDF preview.
-- Research paper download.
-- Résumé download.
+- Research paper viewer and native download.
+- Both résumé links and native viewer download.
 - Interactive technology selection.
 - Tic-Tac-Toe game modes.
 - Tic-Tac-Toe reset.
