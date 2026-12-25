@@ -1,0 +1,87 @@
+import {useEffect,useRef} from 'react'
+
+// One point cloud. Depth controls focus, drift and the strength of displacement.
+const vertex=`
+attribute vec4 seed;
+uniform vec2 size;
+uniform vec3 cursor;
+uniform float t,dpr;
+varying vec3 tone;
+void main(){
+ float x=seed.x,z=seed.z,r=seed.w;
+ float wave=sin(6.4*x+1.3*sin(t*.22)+z*2.7+t*.26);
+ float ridge=.75+.07*wave-.29*exp(-pow(abs((x-.065)*3.9),2.))-.115*sin(x*4.+z*3.+t*.29);
+ if(size.x<640.) ridge=.79+.06*wave-.12*cos(5.*x+z*2.+t*.31);
+ float y=ridge+seed.y*(.028+.08*z)+.04*sin(12.*x+t*.32+z*5.)+.016*cos(26.*x+z*4.-t*.48);
+ x+=.017*sin(t*.63+z*5.+r*3.)+.007*sin(t*.37+seed.y*4.);
+ vec2 p=vec2(x,y)*size;
+ vec2 delta=p-cursor.xy;
+ float dist=length(delta);
+ float force=cursor.z*exp(-dist*dist/13800.);
+ p+=(delta+vec2(-delta.y,delta.x)*.4)*force*(.7+z);
+ float blur=smoothstep(.21,.54,abs(z-.46));
+ float radius=(.65+2.5*r*r+blur*10.)*(.65+z);
+ gl_PointSize=radius*dpr;
+ gl_Position=vec4(p/size*vec2(2.,-2.)+vec2(-1.,1.),0.,1.);
+ tone=vec3(r>.73?.96:.025+.25*r,(.32+.58*r)*(1.-.92*blur),blur);
+}`
+const fragment=`
+precision mediump float;
+varying vec3 tone;
+void main(){
+ float d=length(gl_PointCoord-.5);
+ float a=1.-smoothstep(.28*(1.-tone.z),.5,d);
+ gl_FragColor=vec4(tone.x,tone.x+.007,tone.x+.013,a*tone.y);
+}`
+export default function Field(){
+const ref=useRef<HTMLCanvasElement>(null)
+useEffect(()=>{
+const c=ref.current!,g=c.getContext('webgl',{alpha:true,antialias:false})
+if(!g)return
+const program=g.createProgram()!
+for(const [type,source] of [[g.VERTEX_SHADER,vertex],[g.FRAGMENT_SHADER,fragment]] as const){
+ const shader=g.createShader(type)!
+ g.shaderSource(shader,source);g.compileShader(shader);g.attachShader(program,shader);g.deleteShader(shader)
+}
+g.linkProgram(program)
+if(!g.getProgramParameter(program,g.LINK_STATUS)){g.deleteProgram(program);return}
+g.useProgram(program)
+const buffer=g.createBuffer()
+g.bindBuffer(g.ARRAY_BUFFER,buffer)
+const loc=g.getAttribLocation(program,'seed')
+g.enableVertexAttribArray(loc);g.vertexAttribPointer(loc,4,g.FLOAT,false,0,0)
+g.enable(g.BLEND);g.blendFuncSeparate(g.SRC_ALPHA,g.ONE_MINUS_SRC_ALPHA,g.ONE,g.ONE_MINUS_SRC_ALPHA)
+const u=(name:string)=>g.getUniformLocation(program,name)
+const time=u('t'),pointer=u('cursor'),motion=matchMedia('(prefers-reduced-motion: reduce)')
+let count=0,frame=0,shown=false,x=0,y=0,tx=0,ty=0,power=0,last=-2000,elapsed=0,prev=0
+function render(now:number){
+const gl=g!
+elapsed+=Math.min(40,Math.max(0,now-prev))*.001;prev=now
+x+=(tx-x)*.14;y+=(ty-y)*.14;power+=((now-last<460?1:0)-power)*.07
+gl.uniform3f(pointer,x,y,motion.matches?0:power);gl.uniform1f(time,elapsed)
+gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.POINTS,0,count)
+if(shown&&!document.hidden&&!motion.matches)frame=requestAnimationFrame(render)
+}
+function start(){cancelAnimationFrame(frame);if(shown&&!document.hidden)render(performance.now())}
+const resize=new ResizeObserver(()=>{
+ const w=c.clientWidth,h=c.clientHeight,d=Math.min(devicePixelRatio,w<700?1.35:1.7)
+ c.width=w*d;c.height=h*d;g.viewport(0,0,c.width,c.height)
+ g.uniform2f(u('size'),w,h);g.uniform1f(u('dpr'),d)
+ count=Math.min(navigator.hardwareConcurrency<=4?47000:155000,Math.floor(w*h*(w<700?.09:.15)))
+ const a=new Float32Array(count*4)
+ for(let i=0;i<a.length;i+=4){
+ a[i]=Math.random()*1.14-.07;a[i+1]=Math.log(Math.max(.00001,Math.random()))*(Math.random()>.5?-.66:.66)
+ a[i+2]=Math.random();a[i+3]=Math.random()
+ }
+ g.bufferData(g.ARRAY_BUFFER,a,g.STATIC_DRAW);start()
+})
+const io=new IntersectionObserver(([e])=>{shown=e.isIntersecting;start()})
+resize.observe(c);io.observe(c)
+function move(e:PointerEvent){const rect=c.getBoundingClientRect();tx=e.clientX-rect.left;ty=e.clientY-rect.top;if(power<.01){x=tx;y=ty}last=performance.now()}
+const host=c.parentElement!
+host.addEventListener('pointermove',move);host.addEventListener('pointerdown',move)
+document.addEventListener('visibilitychange',start);motion.addEventListener('change',start)
+return()=>{cancelAnimationFrame(frame);resize.disconnect();io.disconnect();document.removeEventListener('visibilitychange',start);motion.removeEventListener('change',start);host.removeEventListener('pointermove',move);host.removeEventListener('pointerdown',move);g.deleteBuffer(buffer);g.deleteProgram(program)}
+},[])
+return <canvas ref={ref} aria-hidden="true"/>
+}
