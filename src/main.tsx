@@ -17,7 +17,7 @@ import { person, skills, history } from "./data";
 import SelectedWork from "./SelectedWork";
 const Play = lazy(() => import("./Play"));
 const Tree = lazy(() => import("./Tree"));
-const toolsTitle = "Tools & Technologies";
+const toolsTitle = "Tools";
 const links = [
   ["About", "about"],
   ["Projects", "projects"],
@@ -40,6 +40,18 @@ function Out({
   return (
     <a href={url} aria-label={label} target="_blank" rel="noopener noreferrer">
       {children} ↗
+    </a>
+  );
+}
+function ResumeLink({ onClick }: { onClick?: () => void }) {
+  return (
+    <a
+      href={person.resume}
+      target="_blank"
+      rel="noopener noreferrer"
+      onClick={onClick}
+    >
+      Résumé ↗
     </a>
   );
 }
@@ -224,6 +236,7 @@ function Hero() {
             {l}
           </a>
         ))}
+        <ResumeLink />
         <button className="menuBtn" onClick={() => menu.current?.showModal()}>
           Menu <i />
         </button>
@@ -274,13 +287,6 @@ function Hero() {
             </h1>
           </div>
         </div>
-        <a
-          className="scrollCue"
-          href="#about"
-          aria-label="Scroll down to About Me"
-        >
-          <span aria-hidden="true">↓</span> Scroll down
-        </a>
       </header>
       <dialog
         ref={menu}
@@ -305,6 +311,7 @@ function Hero() {
               {l} ↘
             </a>
           ))}
+          <ResumeLink onClick={() => close()} />
         </div>
       </dialog>
     </>
@@ -382,7 +389,7 @@ function Skills() {
         </div>
       </div>
       <details>
-        <summary>View all tools and technologies</summary>
+        <summary>View all tools</summary>
         {skills.map(([label, , ...items]) => (
           <p key={label}>
             <b>{label}</b> — {items.join(", ")}
@@ -407,7 +414,6 @@ function Portfolio() {
             behind a prediction to the screen that explains it. My research
             interests include machine learning and natural language processing.
           </p>
-          <Resume />
         </div>
       </section>
       <SelectedWork />

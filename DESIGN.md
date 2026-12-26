@@ -4,7 +4,7 @@
 
 The previous separate full-screen portrait and silver particle field are superseded. A single 100dvh hero at #top contains the entire introduction. The original WebP portrait uses public/silhouette.svg as an alpha mask. Keep its 2252 × 4000 coordinate system aligned to the full photograph if changing image sources. The face is untouched. Task 03 frames the head through the waist. The SVG opacity gradient softens the lower jacket from y=1350 to y=1840 in source coordinates, removing all trousers and legs while showing the live particles through the fade. The portrait sits above a transparent, interactive gold point cloud against warm charcoal (#141313) and bronze (#76543e). The lower edge blends to the About Me background (#101112).
 
-Use Times New Roman, Times, serif in ivory (#fffaf1) with a sand second line (#eed4b4). On wide screens the introduction aligns with the left navigation edge beside the portrait. On portrait screens center the face above the text and darken the lower jacket for contrast. Keep only the greeting, name, designation, navigation and scroll cue. The cue points to #about.
+Use Times New Roman, Times, serif in ivory (#fffaf1) with a sand second line (#eed4b4). On wide screens the introduction aligns with the left navigation edge beside the portrait. On portrait screens center the face above the text and darken the lower jacket for contrast. Keep only the greeting, name, designation and navigation. Omit the hero scroll indicator.
 
 Five greetings run for about 1.9 seconds. Welcome holds until the photo and mask decode, fonts are ready and WebGL draws once or falls back. A 1.05s eased lift removes the curtain. Skip and Escape shorten it. The hand waves once on entry. Task 03 supersedes session-based replay prevention. Play the entrance on each new document load and every refresh, including repeated refreshes in the same tab. A reload starts at the top even after section navigation. Do not store replay flags or retrigger the curtain during in-page navigation or scrolling. Keep Skip, Escape and the reduced-motion bypass. Render one point cloud with a cap of 85,000 points or 28,000 on low-core devices. Cap DPR at 1.7 or 1.35 on narrow screens. Pause behind greetings, outside the viewport and in hidden tabs. Use a still frame for reduced motion. Pointer influence recedes after 460ms.
 
@@ -32,7 +32,7 @@ Align “bbye-until next time” right at 15–17px and weight 400. Omit copyrig
 
 ## Task 07 — PDF viewing and Contact
 
-View Research Paper ↗ and both rounded View Résumé ↗ controls open the existing files in new tabs. Leave downloads to the browser PDF viewer. Preserve the magnetic résumé hover.
+View Research Paper ↗, the header and menu Résumé ↗ links and the Contact View Résumé ↗ button open the existing files in new tabs. Leave downloads to the browser PDF viewer. Preserve the magnetic hover in Contact and leave About Me text-only.
 
 In Contact, align GitHub, LinkedIn, Instagram, Discord and View Résumé in that order. Wrap between actions on narrow screens. Instagram and Discord appear only here with the same underline and arrow as GitHub. Discord links directly to the profile and replaces the clipboard interface.
 
@@ -52,6 +52,6 @@ Use regular weight and natural letter spacing. At desktop widths, aim for 44–6
 
 The Whisper Tree returns as a quiet silhouette on charcoal in Contact. Branches frame the right on wide screens and the upper area on phones. Gold and cream petals drift from branch tips, rotate and fade. Draw the canopy once per size, limit pixel density and animate only the foreground when visible and motion is enabled.
 
-## Task 11 — Tools & Technologies
+## Task 12 — Tools and résumé navigation
 
-Place Tools & Technologies after Research in the fixed right-aligned links and full-screen menu. Match the constellation heading. Keep a single row with fluid gaps above 760px and the existing menu-only navigation at smaller widths. Give #skills 20px of scroll margin in addition to section padding for the 56px bar.
+Place Tools after Research in the fixed right-aligned links and full-screen menu. Match the constellation heading. Keep a single row with fluid gaps above 760px and the existing menu-only navigation at smaller widths. Give #skills 20px of scroll margin in addition to section padding for the 56px bar.

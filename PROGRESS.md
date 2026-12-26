@@ -114,3 +114,9 @@ Local Lighthouse performance was 99, 99 and 98 (median 99). All three other cate
 The heading, persistent link between Research and Contact, and full-screen menu share Tools & Technologies. Keep #skills for existing links. Fluid header gaps preserve the greeting and the mobile menu breakpoint. Reserving the paper preview’s intrinsic aspect ratio prevents a first-visit jump during smooth navigation.
 
 Passed TypeScript, ESLint, unit and HTTP tests, build, all 17 viewport checks, desktop and touch showcases, browser regressions and axe with simulated Whisper data. Inspected desktop, tablet and phone captures under checks/task11-*.png. Local Lighthouse performance measured 98, 99 and 99 with median 99. Accessibility, best practices and SEO scored 100 each. Median FCP 1.2 s, LCP 2.0 s, blocking time 100 ms and CLS 0. No deployment.
+
+## Task 12 — Tools, résumé access and hero
+
+Tools replaces Tools & Technologies in the header, menu and constellation heading. The expandable list reads View all tools. Keep #skills and the constellation animation. Removed the hero scroll indicator and its styles. The portrait layout uses a smaller bottom inset. About Me now contains only the original copy. Résumé ↗ follows Contact in the fixed navigation and appears in the full-screen menu. The existing Contact action stays in place. All three links open the unchanged PDF in a new tab.
+
+Verified TypeScript, lint, automated and HTTP tests, production build, browser and axe checks, desktop and touch showcases, Chrome PDF downloads and all 17 viewport sizes. Reviewed 15 captures under checks/task12-*.png. Whisper testing used simulated data. Local Lighthouse performance scored 98, 98 and 97 with median 98. Accessibility, best practices and SEO were 100 in every run. Median FCP 1.2 s, LCP 2.0 s, blocking time 130 ms and CLS 0. Local only.

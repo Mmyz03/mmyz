@@ -165,7 +165,7 @@ try {
   assert.ok(await p.locator("nav .logo").isVisible());
   assert.ok(await p.locator(".backTop").isVisible());
   await p.screenshot({ path: "checks/hero-about.png" });
-  await p.locator(".scrollCue").click();
+  await p.locator('nav [href="#about"]').click();
   await p.waitForFunction(
     () =>
       Math.abs(document.querySelector("#about").getBoundingClientRect().top) <
@@ -183,17 +183,14 @@ try {
   await p.locator(".backTop").waitFor({ state: "hidden" });
   assert.ok(await p.locator("nav .logo").isVisible());
   assert.equal(await p.evaluate(() => document.activeElement.id), "top");
-  await p.locator(".scrollCue").click();
+  await p.locator('nav [href="#about"]').click();
   await p.waitForFunction(
     () =>
       Math.abs(document.querySelector("#about").getBoundingClientRect().top) <
       1,
   );
-  await p.locator("#about .magnet").hover();
-  assert.notEqual(
-    await p.locator("#about .magnet").evaluate((e) => e.style.translate),
-    "",
-  );
+  assert.equal(await p.locator("#about a,header .scrollCue").count(), 0);
+  assert.doesNotMatch(await p.locator("header").innerText(), /Scroll down|↓/i);
   assert.equal(await p.locator(".progress").count(), 0);
   assert.equal(await p.locator(".intro").count(), 0);
   assert.equal(
@@ -220,7 +217,7 @@ try {
     await page.locator(".intro").waitFor({ state: "detached" });
     await checkHero(page);
   }
-  // Retain the hash from the scroll cue and the same tab across reloads.
+  // Retain the hash from About navigation and the same tab across reloads.
   assert.equal(new URL(p.url()).hash, "#about");
   assert.ok(await p.evaluate(() => scrollY > 0));
   await replayFromCurrentPosition(p);
@@ -326,7 +323,14 @@ try {
     .evaluateAll((list) => list.map((a) => a.hash)))
     assert.equal(await p.locator(href).count(), 1);
   assert.equal(await p.locator("a[download]").count(), 0);
-  assert.equal(await p.getByText("View Résumé ↗", { exact: true }).count(), 2);
+  assert.equal(await p.getByText("View Résumé ↗", { exact: true }).count(), 1);
+  await p.emulateMedia({ reducedMotion: "no-preference" });
+  await p.locator("#contact .magnet").hover();
+  assert.notEqual(
+    await p.locator("#contact .magnet").evaluate((e) => e.style.translate),
+    "",
+  );
+  await p.emulateMedia({ reducedMotion: "reduce" });
   assert.equal(await p.locator("#research .actions a").count(), 1);
   for (const el of await p.locator(".network button").all()) {
     await el.click();

@@ -166,7 +166,7 @@ Create an original entrance experience inspired by that interaction.
 3. Transition smoothly between greetings.
 4. Use a cinematic curtain, mask or equivalent refined reveal animation.
 5. Reveal one complete hero containing the original portrait, live transparent particles, navigation, name and designation.
-6. Keep the hero in place until manual scroll or navigation. The scroll cue leads directly to About Me.
+6. Keep the hero in place until manual scroll or navigation. Omit the hero scroll indicator.
 
 The entrance must feel polished and intentional, not like an ordinary loading spinner.
 
@@ -317,7 +317,7 @@ Implement the website in the following order:
 4. Selected Work
 
 5. Research Paper
-6. Tools & Technologies
+6. Tools
 7. Experience
 8. Education
 9. Certifications
@@ -370,7 +370,7 @@ Refine this introduction professionally without making unsupported claims.
 
 Keep the section concise and visually engaging.
 
-Use View Résumé ↗ to open the existing privacy-adjusted PDF in a new tab.
+Keep About Me free of résumé actions.
 
 Do not display another personal photograph in this section.
 
@@ -751,7 +751,7 @@ Use a lightweight preview or lazy-loaded viewer instead of loading a heavy PDF r
 
 ---
 
-## 13. Tools & Technologies
+## 13. Tools
 
 This must be one of the most attractive and distinctive sections.
 
@@ -1132,7 +1132,7 @@ Implement all of the following approved features.
 
 ### A. PDF viewing (Task 07)
 
-About and Contact use the same rounded View Résumé ↗ control. Both documents open in new tabs with downloads left to the native PDF viewer. Keep the original public files unchanged. Do not add direct download controls.
+Place Résumé ↗ in the header and full-screen menu. Retain the rounded View Résumé ↗ action in Contact. Both documents open in new tabs with downloads left to the native PDF viewer. Keep the original public files unchanged. Do not add direct download controls.
 
 Do not expose additional private documents unnecessarily.
 
@@ -1148,9 +1148,9 @@ The effect must feel refined and responsive.
 
 Do not exaggerate movement or reduce usability.
 
-### D. Persistent navigation — Task 11
+### D. Persistent navigation — Task 12
 
-Use About, Projects, Research, Tools & Technologies, Contact and Menu in this order. The full-screen menu and section heading share the Tools & Technologies label. Both links target #skills.
+Use About, Projects, Research, Tools, Contact, Résumé ↗ and Menu in this order. The full-screen menu and section heading share the Tools label. Both links target #skills.
 
 Remove the scroll progress indicator entirely. Keep navigation fixed, transparent at the hero and legible over every section with a compact translucent charcoal backdrop. Retain mobile menu behavior, smooth anchors with heading clearance and dialog priority. Keep the complete greeting until the last part of the hero leaves the viewport. Fade it back on reentry. Keep the right-side navigation aligned throughout.
 ### E. Animated Navigation Menu
@@ -1271,7 +1271,7 @@ Use typed data configuration for:
 
 - Personal information.
 - Projects.
-- Tools & Technologies.
+- Tools.
 - Education.
 - Certifications.
 - Achievements.
@@ -1666,7 +1666,7 @@ Milestone 4:
 About Me and Selected Work.
 
 Milestone 5:
-Research Paper and Tools & Technologies.
+Research Paper and Tools.
 
 Milestone 6:
 Experience, Education, Certifications and Achievements.
@@ -1722,7 +1722,7 @@ Verify:
 - Full-screen project navigation, history and scroll restoration.
 - PDF preview.
 - Research paper viewer and native download.
-- Both résumé links and native viewer download.
+- All résumé links and native viewer download.
 - Interactive technology selection.
 - Tic-Tac-Toe game modes.
 - Tic-Tac-Toe reset.
@@ -1746,7 +1746,7 @@ Capture and inspect representative screenshots for:
 - Selected Work index.
 - All eight project showcases.
 - Research Paper.
-- Tools & Technologies.
+- Tools.
 - Education and achievements.
 - Interactive Playground.
 - The Whisper Tree.

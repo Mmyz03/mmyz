@@ -37,7 +37,7 @@ try {
     );
     for (const [selector, name] of [
       ["#research .actions a", "Research_Paper.pdf"],
-      ["#about .pill", "Mayiz-Mohtesham-Resume.pdf"],
+      ["nav a[href$='.pdf']", "Mayiz-Mohtesham-Resume.pdf"],
       ["#contact .pill", "Mayiz-Mohtesham-Resume.pdf"],
     ]) {
       const target = url + name;
@@ -93,18 +93,18 @@ try {
     ),
   );
 
-  const title = "Tools & Technologies";
+  const title = "Tools";
   assert.equal(await p.locator("#skills h2").textContent(), title);
   assert.deepEqual(
     (await p.locator("nav a:not(.logo),nav button").allTextContents()).map(
       (text) => text.trim(),
     ),
-    ["About", "Projects", "Research", title, "Contact", "Menu"],
+    ["About", "Projects", "Research", title, "Contact", "Résumé ↗", "Menu"],
   );
   async function checkTools(page, device) {
     const capture = (part) =>
       page.screenshot({
-        path: "checks/task11-" + device + "-" + part + ".png",
+        path: "checks/task12-" + device + "-" + part + ".png",
       });
     await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
     await page.locator("nav .logo").waitFor();
@@ -130,6 +130,24 @@ try {
     const heading = await page.locator("#skills h2").boundingBox();
     assert.ok(heading.y >= 56 && heading.y < page.viewportSize().height);
     await capture("tools");
+    for (const id of ["about", "contact"]) {
+      await page
+        .locator("#" + id)
+        .evaluate((n) => n.scrollIntoView({ behavior: "instant" }));
+      await page.waitForTimeout(900);
+      if (id === "contact") {
+        await page.locator(".grove").waitFor();
+        await page
+          .locator("#contact")
+          .evaluate((n) => n.scrollIntoView({ behavior: "instant" }));
+        await page.waitForTimeout(400);
+        const box = await page.locator("#contact .pill").boundingBox();
+        assert.ok(
+          box.y > 56 && box.y + box.height <= page.viewportSize().height,
+        );
+      }
+      await capture(id);
+    }
   }
   await checkTools(p, "desktop");
   for (const id of ["about", "projects", "skills", "contact", "research"]) {
@@ -427,6 +445,19 @@ try {
   await phone.screenshot({ path: "checks/task08-mobile-hero.png" });
   await phone.emulateMedia({ reducedMotion: "no-preference" });
   await checkTools(phone, "mobile");
+  await phone.locator(".menuBtn").tap();
+  const resume = phone.locator('.menu a[href$=".pdf"]');
+  assert.equal(await resume.textContent(), "Résumé ↗");
+  const [viewer] = await Promise.all([
+    phone.waitForEvent("popup"),
+    resume.tap(),
+  ]);
+  await viewer.waitForURL("http://127.0.0.1:4191/Mayiz-Mohtesham-Resume.pdf", {
+    waitUntil: "commit",
+    timeout: 8000,
+  });
+  await viewer.close();
+  await phone.locator(".menu").waitFor({ state: "hidden" });
   await phone.emulateMedia({ reducedMotion: "reduce" });
   await phone.locator(".menuBtn").tap();
   await phone.locator('.menu a[href="#research"]').click();

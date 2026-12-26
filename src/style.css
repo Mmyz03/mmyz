@@ -215,23 +215,6 @@ html:has(.intro[open]) body {
   height: 100dvh;
   overflow: hidden;
 }
-.scrollCue {
-  position: absolute;
-  left: max(6.5%, 50% - 720px);
-  bottom: max(4vh, env(safe-area-inset-bottom));
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 0;
-  font-size: 0.8rem;
-  font-weight: 400;
-  letter-spacing: 0.02em;
-  text-shadow: 0 1px 5px #111;
-}
-.scrollCue span {
-  font-size: 1.3rem;
-  animation: bob 2.6s ease-in-out infinite;
-}
 .intro {
   overflow: hidden;
   will-change: transform;
@@ -323,9 +306,6 @@ h3 {
   color: #101112;
   font-size: 0.9rem;
   font-weight: 400;
-}
-#about .pill {
-  margin-top: 32px;
 }
 .paper {
   background: #f3f2ed;
@@ -802,7 +782,7 @@ nav .logo {
     );
   }
   .title {
-    inset: auto 0 12%;
+    inset: auto 0 max(8%, env(safe-area-inset-bottom));
     transform: none;
     text-align: center;
   }
@@ -813,11 +793,6 @@ nav .logo {
   }
   h1 {
     font-size: clamp(18px, 4.9vw, 28px);
-  }
-  .scrollCue {
-    left: 50%;
-    translate: -50% 0;
-    bottom: max(1.5dvh, env(safe-area-inset-bottom));
   }
 }
 @media (max-height: 550px) and (orientation: landscape) {
@@ -832,9 +807,6 @@ nav .logo {
   }
   h1 {
     font-size: min(3vw, 5dvh);
-  }
-  .scrollCue {
-    bottom: 1vh;
   }
 }
 @media (prefers-reduced-motion: reduce) {
