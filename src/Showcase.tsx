@@ -7,24 +7,15 @@ export default function Showcase({ name }: { name: ProjectName }) {
   const project = work[name];
   const images = project.shots?.map(([file, caption, width, height], index) => (
     <figure key={file}>
-      <a
-        target="_blank"
-        rel="noopener noreferrer"
-        href={"/" + file + ".webp"}
-        aria-label={"Open full-size image of " + caption}
-      >
-        <img
-          alt={caption}
-          width={width}
-          height={height}
-          src={"/" + file + ".webp"}
-          loading={index ? "lazy" : "eager"}
-          decoding="async"
-        />
-      </a>
-      <figcaption>
-        {caption} <span aria-hidden="true">↗</span>
-      </figcaption>
+      <img
+        alt={caption}
+        width={width}
+        height={height}
+        src={"/" + file + ".webp"}
+        loading={index ? "lazy" : "eager"}
+        decoding="async"
+      />
+      <figcaption>{caption}</figcaption>
     </figure>
   ));
   const illustration = project.art && <Artwork art={project.art} />;
@@ -62,12 +53,6 @@ export default function Showcase({ name }: { name: ProjectName }) {
           ))}
         </dl>
       </div>
-      {project.role && (
-        <div className="chapter">
-          <h3>My role</h3>
-          <p>{project.role}</p>
-        </div>
-      )}
       <div className="chapter">
         <h3>Project links</h3>
         <div className="actions">

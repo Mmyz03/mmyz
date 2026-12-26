@@ -48,6 +48,11 @@ export const history = [
   [
     "Experience",
     [
+      "Independent development",
+      "Web Development — Personal Projects",
+      "I build responsive websites and web applications with interactive, mobile-friendly interfaces. My projects include Maison Aura, a premium e-commerce demo, and LORE, where I connected the story editor to a Flask API. I deploy my work on Vercel and Render.",
+    ],
+    [
       "Project role",
       "Lead Backend & Network Engineer",
       "BLACKOUT · Multiplayer state and server-side validation",

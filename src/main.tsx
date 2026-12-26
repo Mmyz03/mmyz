@@ -9,7 +9,7 @@ import {
   type ReactNode,
 } from "react";
 import { createRoot } from "react-dom/client";
-import "@fontsource-variable/inter/index.css";
+import ContactTree from "./ContactTree";
 import "./style.css";
 import Field from "./Field";
 import { magnetic } from "./magnetic";
@@ -482,18 +482,21 @@ function Portfolio() {
           <Tree />
         </Deferred>
       </section>
-      <section className="wrap" id="contact">
-        <h2>Contact</h2>
-        <p>Have a project, collaboration or job opportunity in mind?</p>
-        <a className="email" href={"mailto:" + person.email}>
-          {person.email} ↗
-        </a>
-        <div className="actions">
-          <Out url={person.github}>GitHub</Out>
-          <Out url={person.linkedin}>LinkedIn</Out>
-          <Out url={person.instagram}>Instagram</Out>
-          <Out url={person.discord}>Discord</Out>
-          <Resume />
+      <section id="contact">
+        <ContactTree />
+        <div className="wrap">
+          <h2>Contact</h2>
+          <p>Have a project, collaboration or job opportunity in mind?</p>
+          <a className="email" href={"mailto:" + person.email}>
+            {person.email} ↗
+          </a>
+          <div className="actions">
+            <Out url={person.github}>GitHub</Out>
+            <Out url={person.linkedin}>LinkedIn</Out>
+            <Out url={person.instagram}>Instagram</Out>
+            <Out url={person.discord}>Discord</Out>
+            <Resume />
+          </div>
         </div>
       </section>
     </main>
@@ -598,9 +601,6 @@ function App() {
       <AdminEntry />
       <footer className="wrap">
         <span className="farewell">bbye-until next time</span>
-        <span>
-          © {new Date().getFullYear()} {person.name}
-        </span>
       </footer>
     </>
   );

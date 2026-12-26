@@ -6,7 +6,6 @@ type Project = {
   overview: string;
   features: [string, string][];
   tools: Record<string, string>;
-  role?: string;
   shots?: Shot[];
   art?: "facility" | "voice" | "recognition" | "tables";
   repo: string;
@@ -38,7 +37,6 @@ export const work: Record<ProjectName, Project> = {
       API: "Python, FastAPI, Pydantic",
       "Models and data": "Scikit-learn, Pandas, NumPy",
     },
-    role: "I built the web interface and prediction backend, connecting the shared form to the two model pipelines and presenting the results in one dashboard.",
     shots: [
       ["heart", "I-HEART home and assessment preview", 1400, 900],
       ["assessment", "Unified patient intake form", 1600, 1000],
@@ -67,7 +65,6 @@ export const work: Record<ProjectName, Project> = {
       ],
     ],
     tools: { Interface: "HTML, CSS, JavaScript", Hosting: "Vercel" },
-    role: "I built the responsive storefront, from the campaign page and collection filters through the product, bag and checkout interactions.",
     shots: [
       ["aura", "Maison Aura campaign page", 1400, 900],
       ["editions", "Fragrance collection and scent filters", 1600, 1000],
@@ -80,7 +77,7 @@ export const work: Record<ProjectName, Project> = {
     intro:
       "Seven crew members, one hidden impostor and a research facility on the edge of meltdown.",
     overview:
-      "At the Asterion Research Facility, players have to keep systems running while deciding whom to trust. BLACKOUT is a collaborative, top-down Godot game. The match design combines maintenance, investigation and recovery. The engineering challenge is keeping eight players in sync without giving clients control of the rules.",
+      "At the Asterion Research Facility, players have to keep systems running while deciding whom to trust. BLACKOUT is a collaborative, top-down Godot game. As lead backend and network engineer, I worked on room management and server-side validation. The match design combines maintenance, investigation and recovery. The engineering challenge is keeping eight players in sync without giving clients control of the rules.",
     features: [
       [
         "Rooms and roles",
@@ -100,7 +97,6 @@ export const work: Record<ProjectName, Project> = {
       "Game logic": "GDScript",
       Networking: "Multiplayer RPCs, server-authoritative state",
     },
-    role: "As Lead Backend & Network Engineer, I worked on room lifecycle, real-time networking, server-owned player and match state, role assignment and validation of incoming requests. Other team members owned the rest of the game systems.",
     art: "facility",
     repo: "ABUBAK3R-K/Blackout",
   },
@@ -109,7 +105,7 @@ export const work: Record<ProjectName, Project> = {
     intro:
       "A spoken order becomes a draft bill that a shopkeeper can check before recording the sale.",
     overview:
-      "During a busy sale, searching a catalogue by hand can slow down the counter. Our college hackathon team built HisabKitab for small Indian shops. The browser captures a spoken order, then the backend identifies the products, quantities and prices for review.",
+      "During a busy sale, searching a catalogue by hand can slow down the counter. Our Nexathon 2026 team built HisabKitab for small Indian shops. The browser captures a spoken order, then the backend identifies the products, quantities and prices for review.",
     features: [
       [
         "From speech to items",
@@ -129,7 +125,6 @@ export const work: Record<ProjectName, Project> = {
       Backend: "Python, FastAPI, SQLite",
       "Voice and matching": "OpenAI Whisper API, GPT-4o-mini, RapidFuzz",
     },
-    role: "I collaborated on the voice-billing workflow at Nexathon 2026. Our team combined the recording interface, product matching and inventory updates in a shared prototype.",
     art: "voice",
     shots: [["billing", "Voice entry with Kannada selected", 1280, 450]],
     repo: "M-shahzan/HisabKitab",
@@ -159,7 +154,6 @@ export const work: Record<ProjectName, Project> = {
       Generation: "Python, Flask, OpenAI API, GPT-4o-mini",
       Deployment: "Vercel",
     },
-    role: "I built the story creation and reading experience, connecting the genre and prompt controls to the Flask generation API.",
     shots: [["lore", "LORE genre presets and custom story prompt", 1600, 1000]],
     repo: "Mmyz03/LORE",
     live: "https://lore-lac.vercel.app/",
@@ -169,7 +163,7 @@ export const work: Record<ProjectName, Project> = {
     intro:
       "A shared place for students to report a campus problem and follow the repair.",
     overview:
-      "When a broken fixture comes up in several conversations, it can be hard to tell whether anyone has taken responsibility. FixIt brings location, evidence and progress into a single issue record. The frontend shows the process from a student’s first report to a review of the repair.",
+      "When a broken fixture comes up in several conversations, it can be hard to tell whether anyone has taken responsibility. FixIt brings location, evidence and progress into a single issue record. I worked on the React frontend, which shows the process from a student’s first report to a review of the repair.",
     features: [
       [
         "Report a problem",
@@ -185,7 +179,6 @@ export const work: Record<ProjectName, Project> = {
       ],
     ],
     tools: { Interface: "React, TypeScript, CSS", Build: "Vite" },
-    role: "I worked on the React frontend, including the student approval flow for completed repairs. The prototype demonstrates the interface without claiming a deployed prediction service or production backend.",
     shots: [
       [
         "fixit",
@@ -201,7 +194,7 @@ export const work: Record<ProjectName, Project> = {
     intro:
       "An attendance prototype that pairs face recognition with separate views for students and teachers.",
     overview:
-      "Manual roll calls take class time, and a register alone gives students little visibility into their records. This collaborative project explores how a camera-based match could feed attendance records while giving teachers and students different ways to review them.",
+      "Manual roll calls take class time, and a register alone gives students little visibility into their records. This collaborative project explores how a camera-based match could feed attendance records while giving teachers and students different ways to review them. I built early student and teacher screens using mock data.",
     features: [
       [
         "Recognition workflow",
@@ -221,7 +214,6 @@ export const work: Record<ProjectName, Project> = {
       Recognition: "Python, OpenCV, face_recognition, NumPy",
       "API and records": "FastAPI, SQLAlchemy",
     },
-    role: "I set up the frontend structure and built early student and teacher screens with mock data, including dashboards, attendance tables and notifications. The recognition and attendance system was a team effort.",
     art: "recognition",
     repo: "ismailqamri/smartattendance_facerecognition",
   },

@@ -117,7 +117,7 @@ The primary design direction should combine:
 
 Use a refined monochromatic or restrained neutral palette, with carefully selected accent colors.
 
-The precise typography, spacing, color palette and component styling can be selected according to the overall design quality and supplied particle reference.
+Use Times New Roman, Times, serif with a fluid medium scale, regular weights, natural tracking and consistent section spacing.
 
 Maintain consistent design language throughout the entire website.
 
@@ -382,7 +382,7 @@ Task 09 replaces Featured Projects and Other Projects with a single warm-paper i
 
 Each button opens a full-viewport native dialog with its own scroll area and persistent Close control above other navigation. Keep only the selected content mounted. Animate entry and exit, respect reduced motion, prevent background interaction and preserve the page state. Support Escape and browser Back. Restore exact scroll and focus without loading a new page or replaying the entrance. Preserve the existing Skills anchors.
 
-Use a large title, category, introduction, overview, verified features, grouped tools and supported role descriptions. Retain authentic captures at their natural aspect ratios, lazily load additional views and allow inspection at full size. Label original illustrations explicitly. Never present a concept as a product screenshot. Keep prototype and collaboration boundaries accurate. Only I-HEART, Maison Aura and LORE have verified demos.
+Use a medium title, category, introduction, overview, verified features and grouped tools. Integrate team context in the overview. Omit standalone role and contribution sections. Retain authentic captures at their natural aspect ratios, lazily load additional views and keep screenshots static with no links, hover effects or dimming. Label original illustrations explicitly. Never present a concept as a product screenshot. Keep prototype and collaboration boundaries accurate. Only I-HEART, Maison Aura and LORE have verified demos.
 
 ## 11. PROJECT DETAILS
 
@@ -847,6 +847,8 @@ Do not invent proficiency percentages or expert-level claims.
 
 ## 14. EXPERIENCE
 
+Include Web Development — Personal Projects as independent experience without dates or client claims. Reference Maison Aura and LORE.
+
 Use the supplied résumé, existing portfolio and verified repository information to establish the actual experience section.
 
 Include genuine professional experience, internship experience, technical training and significant collaborative responsibilities where verified.
@@ -1114,9 +1116,11 @@ Ensure all contact links are functional.
 
 ---
 
+Connect Contact visually to the Whisper Tree using a separate charcoal and gold tree with drifting petals. Leave message handling unchanged. Keep links above the artwork and respect reduced motion.
+
 ## 21. FOOTER
 
-Task 08 finalizes the footer as the exact bottom-left farewell “bbye-until next time” in regular Inter (400) with a dynamic copyright year and name. Keep it compact and stack the two lines on mobile. Keep GitHub, LinkedIn, Instagram and Discord in the upper Contact row only. Profile links open new tabs with noopener and noreferrer.
+Task 10 retains only “bbye-until next time” aligned right in regular Times New Roman. Leave the left empty and omit copyright. Keep GitHub, LinkedIn, Instagram and Discord in the upper Contact row only. Profile links open new tabs with noopener and noreferrer.
 
 Use one fixed circular upward arrow outside the footer. Give it the accessible label “Back to top”, keyboard access and a 44px touch target. Respect safe areas and leave room for controls. Fade the arrow in on scroll and out at the top. Hide it during all modal overlays. Return focus to the hero, follow the motion preference and do not replay the entrance.
 

@@ -284,6 +284,38 @@ try {
         if (control.getBoundingClientRect().right > corner.left)
           failures.push("arrow clearance " + control.tagName);
       }
+      const footer = document.querySelector("footer");
+      if (
+        footer.textContent.trim() !== "bbye-until next time" ||
+        Math.abs(
+          footer.getBoundingClientRect().right -
+            parseFloat(getComputedStyle(footer).paddingRight) -
+            footer.querySelector(".farewell").getBoundingClientRect().right,
+        ) > 1
+      )
+        failures.push(
+          "footer " +
+            footer.outerHTML +
+            " " +
+            getComputedStyle(footer).justifyContent,
+        );
+      if (
+        !document
+          .querySelector("#experience")
+          .textContent.includes("Web Development — Personal Projects")
+      )
+        failures.push("experience");
+      if (
+        !document.querySelector(".canopy canvas").width ||
+        getComputedStyle(document.querySelector(".canopy")).pointerEvents !==
+          "none"
+      )
+        failures.push("canopy");
+      for (const el of document.querySelectorAll(
+        "h1,h2,h3,p,a,button,textarea,input,select,small,footer",
+      ))
+        if (!getComputedStyle(el).fontFamily.includes("Times New Roman"))
+          failures.push(el.tagName + " font");
       const boxes = [...document.querySelectorAll("#contact .actions a")].map(
         (el) => el.getBoundingClientRect(),
       );

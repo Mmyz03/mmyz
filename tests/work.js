@@ -185,6 +185,30 @@ try {
             (i + 1) +
             ".png",
         });
+      assert.equal(await dialog.locator("figure a,figure button").count(), 0);
+      assert.equal(
+        await dialog
+          .getByRole("heading", { name: /my role|contributions/i })
+          .count(),
+        0,
+      );
+      for (const img of await dialog.locator("figure img").all()) {
+        if (!mobile) await img.hover();
+        assert.ok(
+          await img.evaluate((el) => {
+            for (let n = el; n; n = n.parentElement) {
+              const style = getComputedStyle(n);
+              if (style.opacity !== "1" || style.filter !== "none")
+                return false;
+            }
+            return (
+              getComputedStyle(el).cursor === "default" &&
+              getComputedStyle(el).transform === "none" &&
+              el.naturalWidth > 0
+            );
+          }),
+        );
+      }
       if (i === 0 || i === 2) {
         await p.keyboard.press("Control+Shift+m");
         assert.equal(await p.locator(".treeDialog").count(), 0);

@@ -37,7 +37,7 @@ The navigation and document suite uses local Chrome on Vite ports 4190 and 4191.
 
 Contact links appear in the order GitHub, LinkedIn, [Instagram](https://www.instagram.com/__mmyz/), [Discord](https://discord.com/users/817146827409326180) and View Résumé. Instagram and Discord appear only here. Discord opens the direct profile for mmyzzz and may require sign-in. Tests intercept profile destinations and check that no clipboard write occurs.
 
-The fixed navigation keeps its right-side links while the greeting fades only after the hero leaves view. The footer retains the regular-weight farewell and copyright. All four social links are in Contact. After scrolling, use the circular Back to top arrow by mouse, touch or keyboard. It returns focus to the hero without replaying the entrance and disappears during dialogs. Check both motion preferences.
+The fixed navigation keeps its right-side links while the greeting fades only after the hero leaves view. The footer retains the right-aligned regular-weight farewell alone. All four social links are in Contact. After scrolling, use the circular Back to top arrow by mouse, touch or keyboard. It returns focus to the hero without replaying the entrance and disappears during dialogs. Check both motion preferences.
 
 ## Check on a phone
 
@@ -134,3 +134,9 @@ The assessment, collection and FixIt captures come from existing local interface
 ## Maintenance
 
 Content lives in src/data.ts and SEO metadata in index.html. Keep the masked WebP files aligned with public/silhouette.svg. Replace the research PDF and paper.webp together. Use a reviewed public résumé without a private phone number. heart.webp and aura.webp are authentic local captures. Project illustrations live in src/Artwork.tsx. share.jpg is 1200 × 630. The system cursor and magnetic buttons are independent of particle input.
+
+### Visual regression checks
+
+After npm run build, run node tests/visual.js with local Chrome and port 4193 available. The suite intercepts Whisper requests, saves desktop, tablet and phone PNGs under checks/ and compares still, moving and offscreen petal frames. Use tests/work.js for static image and project link checks and tests/refinements.js for responsive alignment.
+
+The site inherits Times New Roman, Times, serif with regular weights and responsive spacing. Keep project screenshots unlinked at full brightness and team attribution in the overview. Experience identifies independent web work separately. The decorative Contact canvases in src/ContactTree.tsx echo the Whisper Tree without accessing messages. The footer has no copyright.
