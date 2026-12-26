@@ -37,7 +37,7 @@ The navigation and document suite uses local Chrome on Vite ports 4190 and 4191.
 
 Contact links appear in the order GitHub, LinkedIn, [Instagram](https://www.instagram.com/__mmyz/), [Discord](https://discord.com/users/817146827409326180) and View Résumé. Instagram and Discord appear only here. Discord opens the direct profile for mmyzzz and may require sign-in. Tests intercept profile destinations and check that no clipboard write occurs.
 
-The fixed navigation keeps its right-side links while the greeting fades only after the hero leaves view. The footer retains the right-aligned regular-weight farewell alone. All four social links are in Contact. After scrolling, use the circular Back to top arrow by mouse, touch or keyboard. It returns focus to the hero without replaying the entrance and disappears during dialogs. Check both motion preferences.
+Tools & Technologies opens the existing #skills constellation from the persistent header and the full-screen menu. Run node tests/refinements.js after building to verify alignment and capture both paths. The fixed navigation keeps its right-side links while the greeting fades only after the hero leaves view. The footer retains the right-aligned regular-weight farewell alone. All four social links are in Contact. After scrolling, use the circular Back to top arrow by mouse, touch or keyboard. It returns focus to the hero without replaying the entrance and disappears during dialogs. Check both motion preferences.
 
 ## Check on a phone
 
@@ -127,7 +127,7 @@ git push -u origin HEAD:main
 
 Both Projects links lead to #projects. The eight names alternate across one list. Choose any name to open one full-screen project with independent scrolling. Close, Escape or browser Back restores the previous focus and position. Forward can reopen the view within the same document. No additional server routes are required. The Chrome showcase suite uses port 4192, intercepts tree requests and saves screenshots under checks/.
 
-Edit the ordered names in src/data.ts and matching project entries in src/work.ts. Keep the existing name-based anchors for Skills. src/SelectedWork.tsx owns history and the native dialog. src/Showcase.tsx lazily loads the content and graphics. Only add verified links, features and contributions.
+Edit the ordered names in src/data.ts and matching project entries in src/work.ts. Keep the existing name-based anchors for Tools & Technologies. src/SelectedWork.tsx owns history and the native dialog. src/Showcase.tsx lazily loads the content and graphics. Only add verified links, features and contributions.
 
 The assessment, collection and FixIt captures come from existing local interfaces. The FixIt dashboard contains sample data. LORE shows the public demo, and billing.webp shows the voice-entry area of the repository frontend. The corridor, waveform, face matching and table settings are illustrations. The public Restaurant Management source verifies the Django workflows but gives no specific individual assignment for Mayiz.
 

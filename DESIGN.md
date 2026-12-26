@@ -51,3 +51,7 @@ An opaque charcoal project view slides up, reveals the title, then the introduct
 Use regular weight and natural letter spacing. At desktop widths, aim for 44–64px names, 24–32px designations, 32–44px section headings, 30–44px alternating buttons, 36–48px project titles and 17–19px prose. Align text, captions, controls and records with the shared gutters. Keep verified team context in project prose without a role block. Label web development as independent personal projects.
 
 The Whisper Tree returns as a quiet silhouette on charcoal in Contact. Branches frame the right on wide screens and the upper area on phones. Gold and cream petals drift from branch tips, rotate and fade. Draw the canopy once per size, limit pixel density and animate only the foreground when visible and motion is enabled.
+
+## Task 11 — Tools & Technologies
+
+Place Tools & Technologies after Research in the fixed right-aligned links and full-screen menu. Match the constellation heading. Keep a single row with fluid gaps above 760px and the existing menu-only navigation at smaller widths. Give #skills 20px of scroll margin in addition to section padding for the 56px bar.

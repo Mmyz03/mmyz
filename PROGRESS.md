@@ -108,3 +108,9 @@ Replaced Inter and its preload with the Times New Roman, Times, serif stack. Reb
 TypeScript, lint, automated and HTTP tests, production build, browser and axe checks passed. Verified all 17 established sizes, eight desktop and touch cases, original PDF downloads, navigation, games and isolated Whisper flows. Captured 42 images at 1440 × 900, 768 × 1024 and 390 × 844 under checks/ with tests/visual.js. Compared moving, reduced-motion and offscreen frames. No hosted data or credentials changed.
 
 Local Lighthouse performance was 99, 99 and 98 (median 99). All three other categories scored 100 throughout. FCP 1.2 s, LCP 2.0 s, CLS 0 and blocking time 80, 100 and 110 ms. Unused JS, forced reflow and dependency chain diagnostics remain. No hardware FPS or hosted performance measurement. Local checkpoint only.
+
+## Task 11 — Tools & Technologies
+
+The heading, persistent link between Research and Contact, and full-screen menu share Tools & Technologies. Keep #skills for existing links. Fluid header gaps preserve the greeting and the mobile menu breakpoint. Reserving the paper preview’s intrinsic aspect ratio prevents a first-visit jump during smooth navigation.
+
+Passed TypeScript, ESLint, unit and HTTP tests, build, all 17 viewport checks, desktop and touch showcases, browser regressions and axe with simulated Whisper data. Inspected desktop, tablet and phone captures under checks/task11-*.png. Local Lighthouse performance measured 98, 99 and 99 with median 99. Accessibility, best practices and SEO scored 100 each. Median FCP 1.2 s, LCP 2.0 s, blocking time 100 ms and CLS 0. No deployment.

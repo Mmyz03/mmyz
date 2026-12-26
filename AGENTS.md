@@ -13,8 +13,12 @@ The greeting stays visible until the hero fully exits. Preserve fixed right-side
 
 ## Task 09 — Selected Work
 
-Preserve one #projects index with eight names in src/data.ts, alternating from the left. No extra details in the list. Load src/work.ts and the full-screen view only as needed. Maintain the selected button IDs for Skills, dialog scroll isolation, keyboard access, Close, Escape, browser history and exact position and focus restoration. Keep personal contributions verifiable and distinguish art from screenshots. Run node tests/work.js against a fresh build.
+Preserve one #projects index with eight names in src/data.ts, alternating from the left. No extra details in the list. Load src/work.ts and the full-screen view only as needed. Maintain the selected button IDs for Tools & Technologies, dialog scroll isolation, keyboard access, Close, Escape, browser history and exact position and focus restoration. Keep personal contributions verifiable and distinguish art from screenshots. Run node tests/work.js against a fresh build.
 
 ## Task 10 — typography and Contact
 
 Use Times New Roman, Times, serif throughout, including controls and the 404. Keep regular weights, medium fluid sizes and aligned gutters. Leave project images static at full brightness. Keep attribution in existing descriptions and web development under independent personal projects. Preserve the research tilt. Contact echoes the Whisper Tree with decorative branches and falling petals. Keep both layers outside hit testing and stop motion when hidden, offscreen or reduced. Run node tests/visual.js after building. Keep the footer free of copyright.
+
+## Task 11 — Tools & Technologies
+
+Keep Tools & Technologies between Research and Contact in the persistent header. Reuse the section title in the full-screen menu. Preserve #skills, the interactive constellation and mobile menu behavior.

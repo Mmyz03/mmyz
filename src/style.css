@@ -131,6 +131,8 @@ footer,
   gap: clamp(18px, 3vw, 60px);
 }
 nav {
+  gap: clamp(12px, 4vw - 18px, 40px);
+  white-space: nowrap;
   position: fixed;
   inset: 0 0 auto;
   z-index: 6;
@@ -268,7 +270,7 @@ html:has(.intro[open]) body {
 }
 .menu a {
   display: block;
-  font-size: clamp(25px, 4.8vh, 40px);
+  font-size: min(7.6vw, clamp(25px, 4.8vh, 40px));
   line-height: 1.7;
   width: fit-content;
 }
@@ -278,6 +280,7 @@ html:has(.intro[open]) body {
 }
 /* Sections already have at least 65px of top padding. */
 #research,
+#skills,
 #experience {
   scroll-margin-top: 20px;
 }
@@ -358,6 +361,7 @@ h3 {
 }
 #research img {
   width: 74%;
+  aspect-ratio: auto 743 / 1052;
   transform: perspective(1100px) rotateX(0deg) rotateY(0deg) rotate(-4deg)
     scale(1);
   transition: transform 0.32s cubic-bezier(0.22, 0.65, 0.32, 1);

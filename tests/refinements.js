@@ -92,7 +92,47 @@ try {
       }),
     ),
   );
-  for (const id of ["about", "projects", "contact", "research"]) {
+
+  const title = "Tools & Technologies";
+  assert.equal(await p.locator("#skills h2").textContent(), title);
+  assert.deepEqual(
+    (await p.locator("nav a:not(.logo),nav button").allTextContents()).map(
+      (text) => text.trim(),
+    ),
+    ["About", "Projects", "Research", title, "Contact", "Menu"],
+  );
+  async function checkTools(page, device) {
+    const capture = (part) =>
+      page.screenshot({
+        path: "checks/task11-" + device + "-" + part + ".png",
+      });
+    await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+    await page.locator("nav .logo").waitFor();
+    await page.waitForTimeout(400);
+    await capture("header");
+    const mobile = device === "mobile";
+    const activate = (el) => (mobile ? el.tap() : el.click());
+    await activate(page.locator(".menuBtn"));
+    const link = page.locator('.menu a[href="#skills"]');
+    assert.equal(await link.textContent(), title + " ↘");
+    await page.waitForTimeout(450);
+    await capture("menu");
+    await activate(link);
+    await page.locator(".menu").waitFor({ state: "hidden" });
+    await page.waitForFunction(
+      () =>
+        location.hash === "#skills" &&
+        Math.abs(
+          document.querySelector("#skills").getBoundingClientRect().top - 20,
+        ) < 2,
+    );
+    await page.waitForTimeout(450);
+    const heading = await page.locator("#skills h2").boundingBox();
+    assert.ok(heading.y >= 56 && heading.y < page.viewportSize().height);
+    await capture("tools");
+  }
+  await checkTools(p, "desktop");
+  for (const id of ["about", "projects", "skills", "contact", "research"]) {
     await p.locator('nav [href="#' + id + '"]').click();
     await p.waitForFunction((id) => location.hash === "#" + id, id);
     assert.ok(
@@ -217,6 +257,30 @@ try {
           (el) => el.getBoundingClientRect().x,
         );
       const start = positions();
+      const tools = bar.querySelector('[href="#skills"]');
+      if (Boolean(tools.offsetWidth) !== innerWidth > 760)
+        failures.push("tools visibility");
+      const items = [...bar.children]
+        .filter((el) => el.offsetWidth)
+        .map((el) => el.getBoundingClientRect());
+      if (
+        items.some(
+          (r, i) =>
+            r.height > 56 ||
+            r.left < 0 ||
+            r.right > innerWidth ||
+            (i && items[i - 1].right >= r.left),
+        )
+      )
+        failures.push("header spacing");
+      if (
+        Math.abs(
+          items.at(-1).right -
+            innerWidth +
+            parseFloat(getComputedStyle(bar).paddingRight),
+        ) > 1
+      )
+        failures.push("right alignment");
       if (
         getComputedStyle(greeting).visibility !== "visible" ||
         getComputedStyle(arrow).visibility !== "hidden"
@@ -346,6 +410,7 @@ try {
       return failures;
     });
     assert.deepEqual(problems, [], width + " " + problems);
+    if (width === 768) await checkTools(p, "tablet");
     if (width === 768) await p.screenshot({ path: "checks/task08-tablet.png" });
   }
   const phone = await browser.newPage({
@@ -360,6 +425,9 @@ try {
   await phone.goto("http://127.0.0.1:4191/");
   await phone.locator(".portrait img").evaluate((el) => el.decode());
   await phone.screenshot({ path: "checks/task08-mobile-hero.png" });
+  await phone.emulateMedia({ reducedMotion: "no-preference" });
+  await checkTools(phone, "mobile");
+  await phone.emulateMedia({ reducedMotion: "reduce" });
   await phone.locator(".menuBtn").tap();
   await phone.locator('.menu a[href="#research"]').click();
   await phone.locator(".menu").waitFor({ state: "hidden" });

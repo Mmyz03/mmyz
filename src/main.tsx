@@ -17,11 +17,12 @@ import { person, skills, history } from "./data";
 import SelectedWork from "./SelectedWork";
 const Play = lazy(() => import("./Play"));
 const Tree = lazy(() => import("./Tree"));
+const toolsTitle = "Tools & Technologies";
 const links = [
   ["About", "about"],
   ["Projects", "projects"],
   ["Research", "research"],
-  ["Skills", "skills"],
+  [toolsTitle, "skills"],
   ["Experience", "experience"],
   ["Playground", "play"],
   ["Whisper Tree", "tree"],
@@ -218,7 +219,7 @@ function Hero() {
         <a className="logo" href="#top">
           Hey there! <span className={show ? "" : "wave"}>👋</span>
         </a>
-        {[links[0], links[1], links[2], links[7]].map(([l, h]) => (
+        {[links[0], links[1], links[2], links[3], links[7]].map(([l, h]) => (
           <a key={h} href={"#" + h}>
             {l}
           </a>
@@ -314,7 +315,7 @@ function Skills() {
   const [category, project, ...nodes] = skills[idx];
   return (
     <section className="wrap" id="skills">
-      <h2>Skills &amp; Technologies</h2>
+      <h2>{toolsTitle}</h2>
       <div className="network">
         <div>
           {skills.map(([label], i) => (
@@ -381,7 +382,7 @@ function Skills() {
         </div>
       </div>
       <details>
-        <summary>View all skills</summary>
+        <summary>View all tools and technologies</summary>
         {skills.map(([label, , ...items]) => (
           <p key={label}>
             <b>{label}</b> — {items.join(", ")}

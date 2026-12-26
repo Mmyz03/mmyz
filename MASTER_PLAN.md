@@ -317,7 +317,7 @@ Implement the website in the following order:
 4. Selected Work
 
 5. Research Paper
-6. Interactive Skills & Technologies
+6. Tools & Technologies
 7. Experience
 8. Education
 9. Certifications
@@ -751,7 +751,7 @@ Use a lightweight preview or lazy-loaded viewer instead of loading a heavy PDF r
 
 ---
 
-## 13. INTERACTIVE SKILLS & TECHNOLOGIES
+## 13. Tools & Technologies
 
 This must be one of the most attractive and distinctive sections.
 
@@ -1148,7 +1148,9 @@ The effect must feel refined and responsive.
 
 Do not exaggerate movement or reduce usability.
 
-### D. Persistent navigation — Task 08
+### D. Persistent navigation — Task 11
+
+Use About, Projects, Research, Tools & Technologies, Contact and Menu in this order. The full-screen menu and section heading share the Tools & Technologies label. Both links target #skills.
 
 Remove the scroll progress indicator entirely. Keep navigation fixed, transparent at the hero and legible over every section with a compact translucent charcoal backdrop. Retain mobile menu behavior, smooth anchors with heading clearance and dialog priority. Keep the complete greeting until the last part of the hero leaves the viewport. Fade it back on reentry. Keep the right-side navigation aligned throughout.
 ### E. Animated Navigation Menu
@@ -1269,7 +1271,7 @@ Use typed data configuration for:
 
 - Personal information.
 - Projects.
-- Skills.
+- Tools & Technologies.
 - Education.
 - Certifications.
 - Achievements.
@@ -1664,7 +1666,7 @@ Milestone 4:
 About Me and Selected Work.
 
 Milestone 5:
-Research Paper and Interactive Skills & Technologies.
+Research Paper and Tools & Technologies.
 
 Milestone 6:
 Experience, Education, Certifications and Achievements.
@@ -1744,7 +1746,7 @@ Capture and inspect representative screenshots for:
 - Selected Work index.
 - All eight project showcases.
 - Research Paper.
-- Interactive Skills.
+- Tools & Technologies.
 - Education and achievements.
 - Interactive Playground.
 - The Whisper Tree.
