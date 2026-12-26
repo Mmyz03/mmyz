@@ -1,0 +1,134 @@
+.caseDetails {
+  animation: caseIn 0.65s 0.09s both;
+  padding-bottom: 9vh;
+}
+.caseIntro,
+.chapter {
+  display: grid;
+  grid-template-columns: 32% 1fr;
+  gap: 5%;
+  align-items: start;
+}
+.caseIntro {
+  padding: clamp(26px, 3.6vw, 58px) 0;
+}
+.caseIntro small {
+  color: #e7caab;
+  padding-top: 0.6em;
+}
+.caseIntro p,
+.chapter > p {
+  font-size: clamp(21px, 2vw, 35px);
+  line-height: 1.3;
+  letter-spacing: -0.035em;
+  text-wrap: pretty;
+}
+.caseDetails figure {
+  position: relative;
+  margin: 0 auto clamp(40px, 6vw, 90px);
+  animation: visualIn 0.9s 0.12s both;
+}
+.caseDetails figure:has(svg) {
+  aspect-ratio: 14/9;
+  overflow: hidden;
+}
+.caseDetails figure a {
+  display: block;
+  cursor: zoom-in;
+}
+.caseDetails :is(img, svg) {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.caseDetails figcaption {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+  font-size: clamp(10px, 0.83vw, 14px);
+  color: #e7caab;
+}
+.caseDetails svg + figcaption {
+  position: absolute;
+  left: 4%;
+  bottom: 5%;
+  color: inherit;
+}
+@keyframes visualIn {
+  from {
+    opacity: 0.1;
+    clip-path: inset(6% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+.voice {
+  background: #193e35;
+  color: #e5ecad;
+}
+.facility {
+  background: radial-gradient(#ee5631, #351711 12%, #100d0e 65%);
+}
+.tables {
+  background: #47251e;
+  color: #ffd195;
+}
+.recognition {
+  background: radial-gradient(#134764, #06151d);
+  color: #87efff;
+}
+.chapter {
+  border-top: 1px solid #fff3;
+  padding-block: clamp(34px, 5vw, 78px);
+}
+.chapter h3 {
+  font-size: clamp(21px, 2.1vw, 38px);
+  letter-spacing: -0.045em;
+  line-height: 1.25;
+}
+.chapter dl,
+.chapter .actions {
+  margin: 0;
+}
+.chapter dt {
+  font-size: 1.2em;
+  font-weight: 550;
+}
+.chapter dd {
+  margin: 0.4em 0 0;
+  color: #c5beb5;
+  line-height: 1.65;
+}
+.chapter dl > div + div {
+  margin-top: 1.8em;
+}
+.toolList dt {
+  color: #eed4b4;
+}
+.chapter .actions {
+  font-size: 1.08em;
+}
+@media (max-width: 760px) {
+  .caseIntro,
+  .chapter {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .caseIntro small {
+    padding: 0;
+  }
+  .caseIntro p,
+  .chapter > p {
+    font-size: 19px;
+  }
+  .chapter dt {
+    font-size: 1.08em;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .caseDetails,
+  .caseDetails figure {
+    animation: none;
+  }
+}

@@ -1,0 +1,150 @@
+#projects {
+  padding-block: clamp(76px, 7vw, 124px);
+  overflow: clip;
+  overflow-clip-margin: 10px;
+}
+#workHeading {
+  font-size: clamp(22px, 2.3vw, 40px);
+  margin-bottom: clamp(34px, 4vw, 64px);
+  letter-spacing: -0.045em;
+}
+.workList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: clamp(15px, 1.8vw, 32px);
+}
+.workList li {
+  display: flex;
+  --side: -1;
+}
+.workList li:nth-child(even) {
+  justify-content: flex-end;
+  --side: 1;
+  text-align: right;
+}
+.workList button {
+  display: flex;
+  align-items: center;
+  gap: 0.22em;
+  text-align: inherit;
+  min-height: 52px;
+  max-width: 86%;
+  font-weight: 530;
+  font-size: clamp(30px, 5.65vw, 98px);
+  line-height: 1.1;
+  letter-spacing: -0.067em;
+  scroll-margin-top: 90px;
+  transition:
+    color 0.35s,
+    transform 0.45s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+.workList svg {
+  width: 0.48em;
+  flex: none;
+  color: #856037;
+  transition: transform 0.4s;
+}
+.workList li:nth-child(even) svg {
+  order: -1;
+}
+.workList li.reveal {
+  animation: workReveal 0.8s cubic-bezier(0.18, 0.75, 0.24, 1) both;
+}
+@keyframes workReveal {
+  from {
+    opacity: 0;
+    transform: translateX(calc(55px * var(--side)));
+  }
+}
+#projects button:is(:hover, :focus-visible) {
+  opacity: 1;
+  color: #855122;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .workList button:hover {
+    transform: translateX(calc(var(--side) * -9px)) scale(1.012);
+  }
+  .workList button:hover svg {
+    transform: translate(12%, -17%) rotate(10deg);
+  }
+}
+.workList button:active {
+  color: #542f14;
+}
+@media (max-width: 680px) {
+  .workList {
+    gap: 20px;
+  }
+  .workList button {
+    font-size: clamp(30px, 8.3vw, 50px);
+    max-width: 85%;
+    text-wrap: balance;
+  }
+}
+.showcase {
+  overscroll-behavior: contain;
+  scroll-padding-top: 96px;
+  background: #141312;
+  color: #fffaf1;
+  text-align: left;
+}
+.showcase::backdrop {
+  background: transparent;
+}
+.caseBar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #141312f5;
+  backdrop-filter: blur(14px);
+}
+.caseBar .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: clamp(64px, 8vh, 92px);
+  border-bottom: 1px solid #fff2;
+}
+.caseBar small {
+  color: #e7caab;
+}
+.caseBar button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+}
+.caseBar button span {
+  font-weight: 320;
+  font-size: 1.7em;
+}
+#caseTitle {
+  margin: clamp(32px, 5vw, 78px) 0 0;
+  font-size: clamp(34px, 8.6vw, 144px);
+  line-height: 1.02;
+  letter-spacing: -0.068em;
+  overflow-wrap: anywhere;
+  animation: caseIn 0.65s cubic-bezier(0.2, 0.8, 0.25, 1) both;
+}
+@keyframes caseIn {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+}
+@media (max-width: 600px) {
+  .caseBar small {
+    font-size: 10px;
+  }
+  #caseTitle {
+    font-size: 10.8vw;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .workList li.reveal,
+  #caseTitle {
+    animation: none;
+  }
+}

@@ -320,7 +320,7 @@ try {
   ).violations.map((v) => v.id);
   console.log("axe", violations);
   assert.deepEqual(violations, []);
-  assert.equal(await p.locator("article .actions a,.row a").count(), 11);
+  assert.equal(await p.locator("#projects .workList button").count(), 8);
   for (const href of await p
     .locator('a[href^="#"]')
     .evaluateAll((list) => list.map((a) => a.hash)))

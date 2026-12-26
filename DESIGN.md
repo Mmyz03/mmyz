@@ -12,7 +12,7 @@ Five greetings run for about 1.9 seconds. Welcome holds until the photo and mask
 
 The opening About Me sentence is “I’m Mayiz, a computer science undergraduate specializing in data science, based in Bhatkal, Karnataka, India.”
 
-Carbon ink (#101112), warm paper (#f3f2ed) and amber notes. 8px rhythm, 6.5vw gutters and 1440px maximum content. Native smooth anchors, one-shot upward reveals and static reduced motion. Alternating wide captures with editorial descriptions and a ruled archive. Pine and vermilion project illustrations carry literal captions. The research preview is the actual first page. Connected orbital skills become compact on narrow screens. Stack split layouts below tablet widths. Keep focus visible and text outside canvases. Preserve the procedural SVG tree, native menu focus, Escape support, skip link, keyboard-accessible games and textual skills index.
+Carbon ink (#101112), warm paper (#f3f2ed) and amber notes. 8px rhythm, 6.5vw gutters and 1440px maximum content. Native smooth anchors, one-shot upward reveals and static reduced motion. Selected Work alternates typographic project buttons across warm paper. Reserve imagery and supporting text for the full-screen view. The research preview is the actual first page. Connected orbital skills become compact on narrow screens. Stack split layouts below tablet widths. Keep focus visible and text outside canvases. Preserve the procedural SVG tree, native menu focus, Escape support, skip link, keyboard-accessible games and textual skills index.
 
 ## Task 04 — pointer behavior
 
@@ -39,3 +39,9 @@ In Contact, align GitHub, LinkedIn, Instagram, Discord and View Résumé in that
 ## Task 08 — navigation states
 
 Retain the hero greeting and wave while the hero is even partially onscreen. Fade out the entire greeting at the hero boundary and preserve its space so the right-side links remain fixed. Use a 44px charcoal circle with a fine champagne border and upward arrow near the bottom-right safe area. Fade it in with the compact navigation, hide it at the top and while a dialog is open. Keep game and form controls clear of the touch target. Reduced motion uses immediate state changes.
+
+## Task 09 — Selected Work
+
+One sequence replaces the two tiers. I-HEART, BLACKOUT, LORE and Smart Attendance align left. Maison Aura, HisabKitab, FixIt and Restaurant Management align right in the intervening positions. Keep only the eight names and inward-placed diagonal arrows beneath the heading. Reveal each from its own side and wrap long names naturally within the gutters.
+
+An opaque charcoal project view slides up, reveals the title, then the introduction and visual. Keep a sticky index and Close action above the independent reading area. Images retain their proportions and link to full-size originals. Label the corridor, waveform, face matching and place setting artwork as illustrations. Stack supporting content on phones. Return to the same button and scroll position on close. Disable motion when requested.

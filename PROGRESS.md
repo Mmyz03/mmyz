@@ -1,4 +1,4 @@
-# Current checkpoint — Task 08 refinements on 4d7db01
+# Current checkpoint — Task 09 Selected Work on 974b3df
 
 Read AGENTS.md, MASTER_PLAN.md, DESIGN.md and this file, then check git status/history and rerun relevant tests. Retain the verified work. The next task is user review and any requested refinement. No remote or deployment authorized.
 
@@ -90,3 +90,13 @@ Removed the two duplicate footer links and text return link. Kept the exact fare
 **Verified locally** — TypeScript, ESLint, npm test, HTTP integration with simulated Redis, build, full Chrome regression and node tests/refinements.js passed. No selected axe violations or unexpected runtime errors. The original 16 viewports plus 640×320 passed top, partial hero, section and footer checks, including navigation alignment, arrow clearance, keyboard and touch behavior. Checked modal hiding and smooth return without replay. Reviewed checks/task08-hero.png, task08-research.png, task08-contact-footer.png and the matching mobile images with task08-mobile- prefixes. No live database changes, private configuration changes, push or deployment. Loopback homepage returned 200 at http://127.0.0.1:5174/.
 
 **Mobile Lighthouse** — Final sequential runs scored 77, 97 and 96 performance (median 96), with 100 accessibility, 100 best practices and 100 SEO throughout. CLS 0, median FCP 1.2 s, LCP 2.5 s and TBT 110 ms. Blocking time varied from 100 to 660 ms. Earlier comparison runs of Task 07 scored 91 and 94. Local measurements varied and do not establish physical-device performance.
+
+## Task 09 — Selected Work, verified locally
+
+Verified project data against the supplied reference, the eight repositories, existing local interfaces and three demo URLs. Prepared unified names and on-demand typed detail data. Restaurant Management has no verified individual assignment. Preserve private settings and use isolated browser tests.
+
+The two previous project groups are now one alternating index linking to independently scrollable, full-screen cases. The exact order is I-HEART, Maison Aura, BLACKOUT, HisabKitab, LORE, FixIt, Smart Attendance and Restaurant Management. Details and illustrations load on demand. Preserved the original two captures and both project illustrations. Added five authentic WebP captures and two explicitly labeled illustrations. Reviewed all public repository trees, six root READMEs, relevant source and public commit history. Smart Attendance commits support the frontend role. Retained the owner-supplied Nexathon collaboration. The I-HEART demo returned 200 after waking up.
+
+**Verification** — npm run typecheck, npm run lint, npm test, npm run integration, npm run build, npm run browser, node tests/refinements.js and node tests/work.js passed. Checked the index and longest project at all 17 sizes and all eight cases on desktop and touch. Verified keyboard activation, Close, Escape, Back, Forward, exact focus and scroll restoration, reduced motion, independent scrolling, image decoding, all repositories, three demos and admin isolation. No unexpected runtime errors or selected axe findings. Reviewed local screenshots under checks/task09-*.png. Isolated Whisper Tree requests. No private configuration or hosted data changed. Local review at http://127.0.0.1:5174/#projects. No deployment.
+
+**Performance** — Three local mobile Lighthouse runs each scored 93 performance and 100 accessibility, best practices and SEO. Median LCP 2.4 s, FCP 1.2 s, TBT 230 ms and CLS 0. Historical Task 08 median was 96. A separate paired run measured 86 on rebuilt Task 08 and 93 on Task 09. Entry script gzip size dropped from 78.86 to 78.11 kB. Physical devices and field performance remain unverified.

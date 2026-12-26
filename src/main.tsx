@@ -13,7 +13,8 @@ import "@fontsource-variable/inter/index.css";
 import "./style.css";
 import Field from "./Field";
 import { magnetic } from "./magnetic";
-import { featured, other, person, skills, history, type Project } from "./data";
+import { person, skills, history } from "./data";
+import SelectedWork from "./SelectedWork";
 const Play = lazy(() => import("./Play"));
 const Tree = lazy(() => import("./Tree"));
 const links = [
@@ -308,75 +309,6 @@ function Hero() {
     </>
   );
 }
-function Actions({ p }: { p: Project }) {
-  return (
-    <div className="actions">
-      <Out url={"https://github.com/" + p.repo} label={p.name + " GitHub"}>
-        GitHub
-      </Out>
-      {p.live && (
-        <Out url={p.live} label={p.name + " Live Demo"}>
-          Live Demo
-        </Out>
-      )}
-    </div>
-  );
-}
-function Artwork({ p }: { p: Project }) {
-  if (p.image)
-    return (
-      <figure>
-        <img
-          loading="lazy"
-          decoding="async"
-          fetchPriority="low"
-          src={"/" + p.image + ".webp"}
-          alt={p.name + " homepage"}
-        />
-      </figure>
-    );
-  const voice = p.name === "HisabKitab";
-  return (
-    <figure className={voice ? "voice" : "facility"}>
-      <svg viewBox="0 0 700 450" aria-hidden="true">
-        {voice
-          ? Array.from({ length: 117 }, (_, i) => {
-              const a =
-                12 +
-                Math.abs(Math.sin(i * 0.19) * Math.cos(i * 0.047)) *
-                  155 *
-                  Math.sin((i / 117) * Math.PI);
-              return (
-                <path
-                  key={i}
-                  d={"M" + (60 + i * 5) + " " + (225 - a) + "v" + a * 2}
-                  stroke="currentColor"
-                  strokeWidth="3"
-                  strokeLinecap="round"
-                />
-              );
-            })
-          : Array.from({ length: 26 }, (_, i) => (
-              <path
-                key={i}
-                d="M150 15H550L675 140V310L550 435H150L25 310V140Z"
-                fill="none"
-                stroke="#f45338"
-                strokeWidth={i % 5 ? 1 : 6}
-                transform={
-                  "translate(350 225) scale(" +
-                  Math.pow(0.89, i) +
-                  ") translate(-350 -225)"
-                }
-              />
-            ))}
-      </svg>
-      <figcaption>
-        {voice ? "Voice waveform" : "Asterion corridor"} · Illustration
-      </figcaption>
-    </figure>
-  );
-}
 function Skills() {
   const [idx, select] = useState(0);
   const [category, project, ...nodes] = skills[idx];
@@ -477,36 +409,7 @@ function Portfolio() {
           <Resume />
         </div>
       </section>
-      <div className="paper">
-        <section id="projects" className="wrap">
-          <h2>Featured Projects</h2>
-          {featured.map((p, i) => (
-            <article key={p.name} id={p.name.replace(" ", "-")}>
-              <Artwork p={p} />
-              <div>
-                <small>
-                  0{i + 1} / {p.category}
-                </small>
-                <h3>{p.name}</h3>
-                <p>{p.description}</p>
-                <p className="stack">{p.stack}</p>
-                <Actions p={p} />
-              </div>
-            </article>
-          ))}
-          <h2>Other Projects</h2>
-          {other.map((p) => (
-            <div key={p.name} className="row">
-              <h3>{p.name}</h3>
-              <div>
-                {p.description}
-                <div className="stack">{p.stack}</div>
-              </div>
-              <Actions p={p} />
-            </div>
-          ))}
-        </section>
-      </div>
+      <SelectedWork />
       <section className="wrap split" id="research">
         <img
           loading="lazy"
@@ -672,7 +575,7 @@ function App() {
       }),
     );
     document
-      .querySelectorAll("article,section h2,.row,.records section")
+      .querySelectorAll("section h2,.workList li,.records section")
       .forEach((el) => io.observe(el));
     document
       .querySelectorAll<HTMLElement>("section[id],#experience")

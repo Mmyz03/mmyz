@@ -314,18 +314,18 @@ Implement the website in the following order:
 1. Multilingual entrance overlay
 2. Unified full-screen portrait, typography and interactive particle hero
 3. About Me
-4. Featured Projects
-5. Other Projects
-6. Research Paper
-7. Interactive Skills & Technologies
-8. Experience
-9. Education
-10. Certifications
-11. Achievements & Leadership
-12. Interactive Playground
-13. The Whisper Tree
-14. Contact
-15. Footer
+4. Selected Work
+
+5. Research Paper
+6. Interactive Skills & Technologies
+7. Experience
+8. Education
+9. Certifications
+10. Achievements & Leadership
+11. Interactive Playground
+12. The Whisper Tree
+13. Contact
+14. Footer
 
 The website should primarily be a cohesive single-page experience.
 
@@ -333,7 +333,7 @@ Do not create a forced chapter-based structure.
 
 Avoid unnecessarily lengthening the portfolio.
 
-Dedicated project detail views may be added only if they improve usability without complicating navigation or overcrowding the experience.
+The Projects link uses #projects. Open selected projects as independent full-screen views in the same document.
 
 ---
 
@@ -376,32 +376,18 @@ Do not display another personal photograph in this section.
 
 ---
 
-## 10. FEATURED PROJECTS
+## 10. SELECTED WORK
 
-The featured projects are the four most important projects in my portfolio.
+Task 09 replaces Featured Projects and Other Projects with a single warm-paper index. Present all eight equally in the following order. The first name starts on the left. Alternate right and left for each following entry. Show only the names and quiet arrow indicators until activation. No cards, tier labels, inline project details or connecting line. Use alternating reveals, keyboard focus and motion-sensitive hover feedback. Allow long names to wrap on phones.
 
-Present each through a premium cinematic showcase with large previews, meaningful visual transitions and smooth scroll-reveal effects.
+Each button opens a full-viewport native dialog with its own scroll area and persistent Close control above other navigation. Keep only the selected content mounted. Animate entry and exit, respect reduced motion, prevent background interaction and preserve the page state. Support Escape and browser Back. Restore exact scroll and focus without loading a new page or replaying the entrance. Preserve the existing Skills anchors.
 
-Use authentic screenshots or accurately representative assets where available.
+Use a large title, category, introduction, overview, verified features, grouped tools and supported role descriptions. Retain authentic captures at their natural aspect ratios, lazily load additional views and allow inspection at full size. Label original illustrations explicitly. Never present a concept as a product screenshot. Keep prototype and collaboration boundaries accurate. Only I-HEART, Maison Aura and LORE have verified demos.
 
-Do not fabricate project screenshots or falsely imply that mockups are working applications.
+## 11. PROJECT DETAILS
 
-Each project should include:
+### PROJECT 01 — I-HEART
 
-- Project name.
-- Category.
-- Concise description.
-- Key features.
-- Technology stack.
-- My contribution where applicable.
-- GitHub repository link.
-- Live demo link only when available.
-
-Maintain the following exact project order.
-
-### FEATURED PROJECT 01 — I-HEART
-
-Priority: First and most prominent project.
 
 Category:
 Final-Year Project / Artificial Intelligence / Healthcare
@@ -454,9 +440,8 @@ Include both GitHub and Live Demo buttons.
 
 The Render deployment may require a cold start. Handle external navigation normally without blocking the portfolio.
 
-### FEATURED PROJECT 02 — MAISON AURA
+### PROJECT 02 — MAISON AURA
 
-Priority: Second.
 
 Category:
 Professional Web Development / E-Commerce
@@ -501,65 +486,8 @@ Do not describe it as an operational payment-processing business unless the repo
 
 Include both GitHub and Live Demo buttons.
 
-### FEATURED PROJECT 03 — HISABKITAB
+### PROJECT 03 — BLACKOUT
 
-Priority: Third.
-
-Category:
-Artificial Intelligence / Hackathon / Business Application
-
-Project title:
-HisabKitab — AI-Powered Voice Billing and Inventory Management System
-
-GitHub:
-https://github.com/M-shahzan/HisabKitab
-
-Live demo:
-Not available.
-
-Project context:
-Nexathon 2026 college-level hackathon.
-
-My role:
-Project collaborator.
-
-Description:
-
-An AI-powered voice billing and inventory management application designed to simplify sales operations for small Indian shopkeepers through speech-driven billing and intelligent product identification.
-
-Key features, subject to repository verification:
-
-- Voice-based billing.
-- Speech recognition.
-- AI-powered intent parsing.
-- Automatic bill calculations.
-- Inventory and stock management.
-- Daily sales summaries.
-- Intelligent product matching.
-
-Technologies identified:
-
-- Python
-- FastAPI
-- OpenAI Whisper API
-- LLM integration
-- SQLite
-- RapidFuzz
-- JavaScript
-
-Read the README and relevant implementation files.
-
-Clearly identify this as a collaborative hackathon project.
-
-Do not imply that I independently developed the entire application.
-
-Include only the GitHub repository button.
-
-Connect this project to the Nexathon 2026 achievement section where appropriate.
-
-### FEATURED PROJECT 04 — BLACKOUT
-
-Priority: Fourth.
 
 Category:
 Multiplayer Game Development / Backend Engineering / Networking
@@ -614,42 +542,62 @@ Do not imply a finished commercial release unless supported.
 
 Include only the GitHub repository button.
 
-### GLOBAL PROJECT LINK RULE
+### PROJECT 04 — HISABKITAB
 
-Every project must have its GitHub repository link.
 
-Only projects with an actual supplied or verified deployment should display a Live Demo button.
+Category:
+Artificial Intelligence / Hackathon / Business Application
 
-Do not display disabled demo buttons, empty links, fake deployments, "Coming Soon" buttons or unnecessary unavailable labels.
+Project title:
+HisabKitab — AI-Powered Voice Billing and Inventory Management System
 
-Use descriptive accessible link labels.
+GitHub:
+https://github.com/M-shahzan/HisabKitab
 
-External links should open safely without exposing the original browsing context unnecessarily.
+Live demo:
+Not available.
 
----
+Project context:
+Nexathon 2026 college-level hackathon.
 
-## 11. OTHER PROJECTS
+My role:
+Project collaborator.
 
-Create a separate compact section titled Other Projects.
+Description:
 
-Do not present these projects as individual full-screen scroll experiences.
+An AI-powered voice billing and inventory management application designed to simplify sales operations for small Indian shopkeepers through speech-driven billing and intelligent product identification.
 
-Do not use four additional large cinematic project sections.
+Key features, subject to repository verification:
 
-Group all four projects together inside one attractive, space-efficient archive, compact grid or interactive list.
+- Voice-based billing.
+- Speech recognition.
+- AI-powered intent parsing.
+- Automatic bill calculations.
+- Inventory and stock management.
+- Daily sales summaries.
+- Intelligent product matching.
 
-Use:
+Technologies identified:
 
-- Project names.
-- Short descriptions.
-- Relevant technologies.
-- Subtle hover interactions.
-- GitHub links.
-- Live demo links only where available.
+- Python
+- FastAPI
+- OpenAI Whisper API
+- LLM integration
+- SQLite
+- RapidFuzz
+- JavaScript
 
-The section itself may use scroll-reveal animation, but individual projects must not unnecessarily increase page length.
+Read the README and relevant implementation files.
 
-### OTHER PROJECT 01 — LORE
+Clearly identify this as a collaborative hackathon project.
+
+Do not imply that I independently developed the entire application.
+
+Include only the GitHub repository button.
+
+Connect this project to the Nexathon 2026 achievement section where appropriate.
+
+### PROJECT 05 — LORE
 
 GitHub:
 https://github.com/Mmyz03/LORE
@@ -670,7 +618,7 @@ Inspect the latest repository and deployed website. Use the actual current funct
 
 Include GitHub and Live Demo links.
 
-### OTHER PROJECT 02 — FIXIT
+### PROJECT 06 — FIXIT
 
 GitHub:
 https://github.com/Mmyz03/fixitt
@@ -696,7 +644,7 @@ Do not present planned backend, database or AI functionality as implemented unle
 
 Include GitHub only.
 
-### OTHER PROJECT 03 — SMART ATTENDANCE
+### PROJECT 07 — SMART ATTENDANCE
 
 GitHub:
 https://github.com/ismailqamri/smartattendance_facerecognition
@@ -717,7 +665,7 @@ Do not invent a technology stack or exaggerate my contribution.
 
 Include GitHub only.
 
-### OTHER PROJECT 04 — RESTAURANT MANAGEMENT SYSTEM
+### PROJECT 08 — RESTAURANT MANAGEMENT
 
 GitHub:
 https://github.com/M-shahzan/Restraunt-management-system
@@ -742,15 +690,21 @@ Inspect the source code and verify the implemented modules.
 
 Include GitHub only.
 
-### PROJECT PRESENTATION SUMMARY
+### GLOBAL PROJECT LINK RULE
 
-Featured Projects: 4.
+Every project must have its GitHub repository link.
 
-Other Projects: 4.
+Only projects with an actual supplied or verified deployment should display a Live Demo button.
 
-Total professional projects: 8.
+Do not display disabled demo buttons, empty links, fake deployments, "Coming Soon" buttons or unnecessary unavailable labels.
 
-Tic-Tac-Toe must remain under Interactive Playground and must not be counted as a featured or archived professional project.
+Use descriptive accessible link labels.
+
+External links should open safely without exposing the original browsing context unnecessarily.
+
+---
+
+Tic-Tac-Toe remains part of Interactive Playground.
 
 ---
 
@@ -1703,7 +1657,7 @@ Milestone 3:
 Global smooth scrolling, navigation, native pointer and motion system.
 
 Milestone 4:
-About Me, Featured Projects and Other Projects.
+About Me and Selected Work.
 
 Milestone 5:
 Research Paper and Interactive Skills & Technologies.
@@ -1758,8 +1712,8 @@ Verify:
 - Persistent navigation and absence of scroll progress indicators.
 - Magnetic buttons.
 - Native cursor with no follower.
-- Featured project links.
-- Other project links.
+- Selected Work order, alignment and project links.
+- Full-screen project navigation, history and scroll restoration.
 - PDF preview.
 - Research paper viewer and native download.
 - Both résumé links and native viewer download.
@@ -1783,8 +1737,8 @@ Capture and inspect representative screenshots for:
 - Desktop homepage.
 - Mobile homepage.
 - Entrance reveal.
-- Featured Projects.
-- Other Projects.
+- Selected Work index.
+- All eight project showcases.
 - Research Paper.
 - Interactive Skills.
 - Education and achievements.
@@ -1932,8 +1886,8 @@ Describe:
 - Particle system.
 - Scroll-reveal animations.
 - Navigation.
-- Featured project design.
-- Other Projects layout.
+- Selected Work design.
+- Project showcase layout.
 - Interactive skills.
 - Playground.
 - Whisper Tree.

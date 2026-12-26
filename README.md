@@ -26,13 +26,14 @@ npm run integration
 npm run build
 npm run browser
 node tests/refinements.js
+node tests/work.js
 npm audit
 npm run preview
 ~~~
 
 The test command includes the HTTP suite. The integration command runs it separately. Both the HTTP and Chrome tests execute the real handler and production Lua via Wasmoon with simulated Redis commands and a controlled clock. Browser checks use built dist, local Chrome on port 4178 and ignored checks/ screenshots. These tests cannot establish hosted durability or Vercel behavior.
 
-The Task 08 suite uses local Chrome on Vite ports 4190 and 4191. Keep the built-in PDF viewer enabled. View Research Paper ↗ and the About and Contact View Résumé ↗ controls open new tabs. Tests save the PDFs via the Chrome toolbar and compare every byte to the public originals. The suite also checks the custom 404, navigation, tilt, responsive layout and exact footer farewell “bbye-until next time”.
+The navigation and document suite uses local Chrome on Vite ports 4190 and 4191. Keep the built-in PDF viewer enabled. View Research Paper ↗ and the About and Contact View Résumé ↗ controls open new tabs. Tests save the PDFs via the Chrome toolbar and compare every byte to the public originals. The suite also checks the custom 404, navigation, tilt, responsive layout and exact footer farewell “bbye-until next time”.
 
 Contact links appear in the order GitHub, LinkedIn, [Instagram](https://www.instagram.com/__mmyz/), [Discord](https://discord.com/users/817146827409326180) and View Résumé. Instagram and Discord appear only here. Discord opens the direct profile for mmyzzz and may require sign-in. Tests intercept profile destinations and check that no clipboard write occurs.
 
@@ -122,6 +123,14 @@ git push -u origin HEAD:main
 3. Deploy only after approval. Check Settings → Domains for actual availability of mmyz.vercel.app. If the final address differs, update SITE_URL, redeploy and check the canonical URL, robots.txt, sitemap.xml, Open Graph URL and share.jpg. Use the exact production origin to submit notes.
 4. Check the homepage, both PDF viewers and their native download controls, share image, favicon, assets and a missing URL. Confirm the missing URL returns HTTP 404 and the designed 404.html. Verify CSP, referrer policy, permissions policy, frame denial, nosniff and PDF noindex headers. Verify the [Vercel client address header](https://vercel.com/docs/headers/request-headers) is available. Repeat the two-browser storage and moderation checks below the setup steps. Monitor provider errors and run mobile Lighthouse again.
 
+## Selected Work
+
+Both Projects links lead to #projects. The eight names alternate across one list. Choose any name to open one full-screen project with independent scrolling. Close, Escape or browser Back restores the previous focus and position. Forward can reopen the view within the same document. No additional server routes are required. The Chrome showcase suite uses port 4192, intercepts tree requests and saves screenshots under checks/.
+
+Edit the ordered names in src/data.ts and matching project entries in src/work.ts. Keep the existing name-based anchors for Skills. src/SelectedWork.tsx owns history and the native dialog. src/Showcase.tsx lazily loads the content and graphics. Only add verified links, features and contributions.
+
+The assessment, collection and FixIt captures come from existing local interfaces. The FixIt dashboard contains sample data. LORE shows the public demo, and billing.webp shows the voice-entry area of the repository frontend. The corridor, waveform, face matching and table settings are illustrations. The public Restaurant Management source verifies the Django workflows but gives no specific individual assignment for Mayiz.
+
 ## Maintenance
 
-Content lives in src/data.ts and SEO metadata in index.html. Keep the masked WebP files aligned with public/silhouette.svg. Replace the research PDF and paper.webp together. Use a reviewed public résumé without a private phone number. heart.webp and aura.webp are authentic local captures. The two illustrations live in src/main.tsx. share.jpg is 1200 × 630. The system cursor and magnetic buttons are independent of particle input.
+Content lives in src/data.ts and SEO metadata in index.html. Keep the masked WebP files aligned with public/silhouette.svg. Replace the research PDF and paper.webp together. Use a reviewed public résumé without a private phone number. heart.webp and aura.webp are authentic local captures. Project illustrations live in src/Artwork.tsx. share.jpg is 1200 × 630. The system cursor and magnetic buttons are independent of particle input.
