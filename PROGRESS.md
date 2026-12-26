@@ -1,4 +1,4 @@
-# Current checkpoint — Task 07 refinements on 80e43d9
+# Current checkpoint — Task 08 refinements on 4d7db01
 
 Read AGENTS.md, MASTER_PLAN.md, DESIGN.md and this file, then check git status/history and rerun relevant tests. Retain the verified work. The next task is user review and any requested refinement. No remote or deployment authorized.
 
@@ -82,3 +82,11 @@ Supersedes the separate download buttons and Task 06 Discord clipboard action. R
 **Verification** — TypeScript, ESLint, unit and isolated HTTP integration tests, build, Chrome regression, selected axe checks and tests/refinements.js passed. Chrome saved byte-identical copies from all three viewer launches in dev and preview. All 16 viewport checks passed. Profile destinations were intercepted after verifying exact URLs. No external account or physical phone test. Reviewed checks/task07-research.png, task07-contact-footer.png, task07-tablet.png, task07-mobile-research.png and task07-mobile-contact-footer.png. Local homepage returned 200. No deployment.
 
 **Local mobile Lighthouse** — Three runs scored 96 performance, 100 accessibility, 100 best practices and 100 SEO. FCP 1.2 s, LCP 2.5 s, CLS 0, TBT 100–130 ms. Historical Task 06 performance was 97. An isolated rebuild of 80e43d9 scored 94 in this session. No unrelated rendering changes.
+
+## Task 08 — header, footer and floating navigation
+
+Removed the two duplicate footer links and text return link. Kept the exact farewell in regular 400-weight Inter beside the copyright. All social profiles remain in Contact. The navigation observer now keeps the greeting visible through partial hero scrolling and preserves right-side alignment after it fades. One fixed arrow supports keyboard and touch, safe areas, reduced motion and modal hiding. Returning to the top moves focus to the hero without replaying the entrance.
+
+**Verified locally** — TypeScript, ESLint, npm test, HTTP integration with simulated Redis, build, full Chrome regression and node tests/refinements.js passed. No selected axe violations or unexpected runtime errors. The original 16 viewports plus 640×320 passed top, partial hero, section and footer checks, including navigation alignment, arrow clearance, keyboard and touch behavior. Checked modal hiding and smooth return without replay. Reviewed checks/task08-hero.png, task08-research.png, task08-contact-footer.png and the matching mobile images with task08-mobile- prefixes. No live database changes, private configuration changes, push or deployment. Loopback homepage returned 200 at http://127.0.0.1:5174/.
+
+**Mobile Lighthouse** — Final sequential runs scored 77, 97 and 96 performance (median 96), with 100 accessibility, 100 best practices and 100 SEO throughout. CLS 0, median FCP 1.2 s, LCP 2.5 s and TBT 110 ms. Blocking time varied from 100 to 660 ms. Earlier comparison runs of Task 07 scored 91 and 94. Local measurements varied and do not establish physical-device performance.

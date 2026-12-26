@@ -6,3 +6,7 @@ Use only native cursors, no global cursor follower. Keep button magnetism scoped
 ## Tasks 06 and 07 — navigation, documents and contact
 
 Keep the fixed navigation transparent at the hero and compact with charcoal blur on scroll, below native dialogs. No scroll progress indicator. Open both original PDFs in new tabs. Leave downloads to the browser viewer. The first-page preview tilts only for mouse users with motion enabled. Preserve the exact footer farewell “bbye-until next time”, with Instagram and direct Discord profile links only in Contact. Task 07 supersedes clipboard copying. Run node tests/refinements.js after the build. The owner verified real Upstash submission, login, approval, persistence and deletion. Keep automated tests isolated and leave private configuration intact.
+
+## Task 08 — greeting, footer and floating navigation
+
+The greeting stays visible until the hero fully exits. Preserve fixed right-side link placement as the greeting fades. Keep the footer limited to the exact 400-weight farewell and copyright. All four profile links belong in Contact. Keep a single accessible fixed arrow outside the footer. Hide it at the top and under dialogs, respect safe areas and reduced motion, and return focus to the hero without restarting the entrance.

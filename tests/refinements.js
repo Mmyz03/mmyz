@@ -120,7 +120,7 @@ try {
   const tilt = await transform();
   assert.match(tilt, /matrix3d/);
   assert.ok((await paper.boundingBox()).width > box.width * 1.03);
-  await p.screenshot({ path: "checks/task07-research.png" });
+  await p.screenshot({ path: "checks/task08-research.png" });
   await p.mouse.move(box.x + box.width * 0.25, box.y + box.height * 0.74);
   await p.waitForTimeout(430);
   assert.notEqual(await transform(), tilt);
@@ -143,14 +143,17 @@ try {
     "View Résumé ↗",
   ]);
   assert.equal(
-    await p.locator("footer .logo").textContent(),
+    await p.locator("footer .farewell").textContent(),
     "bbye-until next time",
   );
-  assert.deepEqual(await p.locator("footer a").allTextContents(), [
-    "GitHub ↗",
-    "LinkedIn ↗",
-    "Back to top ↑",
-  ]);
+  assert.equal(await p.locator("footer a,footer button").count(), 0);
+  assert.equal(
+    await p
+      .locator("footer .farewell")
+      .evaluate((el) => getComputedStyle(el).fontWeight),
+    "400",
+  );
+  assert.equal(await p.getByRole("button", { name: "Back to top" }).count(), 1);
   await p.evaluate(() => {
     navigator.clipboard.writeText = async () => {
       window.copied = true;
@@ -173,7 +176,12 @@ try {
   await p.bringToFront();
   await p.evaluate(() => scrollTo(0, document.body.scrollHeight));
   await p.mouse.move(0, 0);
-  await p.screenshot({ path: "checks/task07-contact-footer.png" });
+  await p.screenshot({ path: "checks/task08-contact-footer.png" });
+  await p.locator(".backTop").press("Enter");
+  await p.waitForFunction(() => scrollY === 0);
+  await p.locator(".backTop").waitFor({ state: "hidden" });
+  assert.equal(await p.locator(".intro").count(), 0);
+  await p.screenshot({ path: "checks/task08-hero.png" });
   for (const [width, height] of [
     [320, 568],
     [360, 740],
@@ -184,6 +192,7 @@ try {
     [768, 1024],
     [820, 1180],
     [844, 390],
+    [640, 320],
     [1024, 768],
     [1280, 720],
     [1366, 768],
@@ -196,11 +205,55 @@ try {
     const problems = await p.evaluate(async () => {
       const failures = [];
       const bar = document.querySelector("nav");
+      const greeting = bar.querySelector(".logo"),
+        arrow = document.querySelector(".backTop");
+      const settle = async () => {
+        for (let i = 0; i < 3; i++) await new Promise(requestAnimationFrame);
+      };
+      scrollTo(0, 0);
+      await settle();
+      const positions = () =>
+        [...bar.querySelectorAll("a:not(.logo),button")].map(
+          (el) => el.getBoundingClientRect().x,
+        );
+      const start = positions();
+      if (
+        getComputedStyle(greeting).visibility !== "visible" ||
+        getComputedStyle(arrow).visibility !== "hidden"
+      )
+        failures.push("hero");
+      scrollTo(0, innerHeight / 2);
+      await settle();
+      if (
+        getComputedStyle(greeting).visibility !== "visible" ||
+        getComputedStyle(arrow).visibility !== "visible"
+      )
+        failures.push("partial hero");
+      const corner = arrow.getBoundingClientRect();
+      if (
+        corner.width < 44 ||
+        corner.height < 44 ||
+        corner.right > innerWidth ||
+        corner.bottom > innerHeight
+      )
+        failures.push("arrow bounds");
       for (const el of document.querySelectorAll(
         "main section[id],#experience,footer",
       )) {
         el.scrollIntoView({ behavior: "instant" });
-        await new Promise(requestAnimationFrame);
+        await settle();
+        if (
+          getComputedStyle(greeting).visibility !== "hidden" ||
+          JSON.stringify(positions()) !== JSON.stringify(start)
+        )
+          failures.push("greeting or alignment " + el.id);
+        const a = arrow.getBoundingClientRect();
+        if (
+          a.top !== corner.top ||
+          a.left !== corner.left ||
+          !arrow.contains(document.elementFromPoint(a.x + 22, a.y + 22))
+        )
+          failures.push("floating arrow " + el.id);
         if (
           bar.getBoundingClientRect().top !== 0 ||
           document.elementFromPoint(innerWidth / 2, 20)?.closest("nav") !== bar
@@ -215,7 +268,7 @@ try {
           failures.push("heading " + el.id);
       }
       for (const el of document.querySelectorAll(
-        "footer .logo,footer a,#contact .actions a,#research .actions a,#research img",
+        "footer .farewell,footer a,#contact .actions a,#research .actions a,#research img",
       )) {
         const rect = el.getBoundingClientRect();
         if (
@@ -224,6 +277,12 @@ try {
           el.scrollWidth > el.clientWidth + 1
         )
           failures.push(el.className || el.tagName);
+      }
+      for (const control of document.querySelectorAll(
+        ".games button,.games canvas,.games select,.games input,.grove form,footer span",
+      )) {
+        if (control.getBoundingClientRect().right > corner.left)
+          failures.push("arrow clearance " + control.tagName);
       }
       const boxes = [...document.querySelectorAll("#contact .actions a")].map(
         (el) => el.getBoundingClientRect(),
@@ -255,7 +314,7 @@ try {
       return failures;
     });
     assert.deepEqual(problems, [], width + " " + problems);
-    if (width === 768) await p.screenshot({ path: "checks/task07-tablet.png" });
+    if (width === 768) await p.screenshot({ path: "checks/task08-tablet.png" });
   }
   const phone = await browser.newPage({
     hasTouch: true,
@@ -267,6 +326,8 @@ try {
   );
   await phone.setViewportSize({ width: 390, height: 844 });
   await phone.goto("http://127.0.0.1:4191/");
+  await phone.locator(".portrait img").evaluate((el) => el.decode());
+  await phone.screenshot({ path: "checks/task08-mobile-hero.png" });
   await phone.locator(".menuBtn").tap();
   await phone.locator('.menu a[href="#research"]').click();
   await phone.locator(".menu").waitFor({ state: "hidden" });
@@ -279,12 +340,12 @@ try {
     "",
   );
   await phone.waitForTimeout(450);
-  await phone.screenshot({ path: "checks/task07-mobile-research.png" });
+  await phone.screenshot({ path: "checks/task08-mobile-research.png" });
   await phone.emulateMedia({ reducedMotion: "reduce" });
   await phone.locator("footer").scrollIntoViewIfNeeded();
   await phone.waitForTimeout(400);
   await phone.evaluate(() => scrollTo(0, document.body.scrollHeight));
-  await phone.screenshot({ path: "checks/task07-mobile-contact-footer.png" });
+  await phone.screenshot({ path: "checks/task08-mobile-contact-footer.png" });
   for (const href of profiles.slice(2)) {
     await phone
       .context()
@@ -295,8 +356,17 @@ try {
     assert.equal(tab.url(), href);
     await tab.close();
   }
+  await phone.locator(".menuBtn").tap();
+  await phone.locator(".menu").waitFor();
+  assert.ok(await phone.locator(".backTop").isHidden());
+  await phone.locator(".menu button").tap();
+  await phone.locator(".backTop").tap();
+  await phone.waitForFunction(() => scrollY === 0);
+  await phone.locator(".backTop").waitFor({ state: "hidden" });
+  assert.ok(await phone.locator("nav .logo").isVisible());
+  assert.equal(await phone.locator(".intro").count(), 0);
   assert.deepEqual(errors, []);
-  console.log("Navigation, tilt, social actions and 16 viewports passed");
+  console.log("Navigation, tilt, social actions and 17 viewports passed");
 } finally {
   await browser.close();
   await dev.close();

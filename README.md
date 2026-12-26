@@ -32,9 +32,11 @@ npm run preview
 
 The test command includes the HTTP suite. The integration command runs it separately. Both the HTTP and Chrome tests execute the real handler and production Lua via Wasmoon with simulated Redis commands and a controlled clock. Browser checks use built dist, local Chrome on port 4178 and ignored checks/ screenshots. These tests cannot establish hosted durability or Vercel behavior.
 
-The Task 07 suite uses local Chrome on Vite ports 4190 and 4191. Keep the built-in PDF viewer enabled. View Research Paper ↗ and the About and Contact View Résumé ↗ controls open new tabs. Tests save the PDFs via the Chrome toolbar and compare every byte to the public originals. The suite also checks the custom 404, navigation, tilt, responsive layout and exact footer farewell “bbye-until next time”.
+The Task 08 suite uses local Chrome on Vite ports 4190 and 4191. Keep the built-in PDF viewer enabled. View Research Paper ↗ and the About and Contact View Résumé ↗ controls open new tabs. Tests save the PDFs via the Chrome toolbar and compare every byte to the public originals. The suite also checks the custom 404, navigation, tilt, responsive layout and exact footer farewell “bbye-until next time”.
 
 Contact links appear in the order GitHub, LinkedIn, [Instagram](https://www.instagram.com/__mmyz/), [Discord](https://discord.com/users/817146827409326180) and View Résumé. Instagram and Discord appear only here. Discord opens the direct profile for mmyzzz and may require sign-in. Tests intercept profile destinations and check that no clipboard write occurs.
+
+The fixed navigation keeps its right-side links while the greeting fades only after the hero leaves view. The footer retains the regular-weight farewell and copyright. All four social links are in Contact. After scrolling, use the circular Back to top arrow by mouse, touch or keyboard. It returns focus to the hero without replaying the entrance and disappears during dialogs. Check both motion preferences.
 
 ## Check on a phone
 

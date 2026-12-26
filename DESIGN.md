@@ -28,10 +28,14 @@ Keep the greeting and navigation on the original hero grid. At scroll, use a 56p
 
 The first-page preview rests at −4°. Mouse movement adds a 1.06 scale and gentle perspective with a 320ms return. Keep touch and reduced motion static. Keep one underlined View Research Paper ↗ action.
 
-The bottom-left farewell is exactly “bbye-until next time” in the original logo style. Keep GitHub and LinkedIn in the footer. Keep all other branding intact.
+The bottom-left farewell is exactly “bbye-until next time” in regular Inter at weight 400. Pair it only with the copyright. Keep all four profile links in Contact. Keep all other branding intact.
 
 ## Task 07 — PDF viewing and Contact
 
 View Research Paper ↗ and both rounded View Résumé ↗ controls open the existing files in new tabs. Leave downloads to the browser PDF viewer. Preserve the magnetic résumé hover.
 
 In Contact, align GitHub, LinkedIn, Instagram, Discord and View Résumé in that order. Wrap between actions on narrow screens. Instagram and Discord appear only here with the same underline and arrow as GitHub. Discord links directly to the profile and replaces the clipboard interface.
+
+## Task 08 — navigation states
+
+Retain the hero greeting and wave while the hero is even partially onscreen. Fade out the entire greeting at the hero boundary and preserve its space so the right-side links remain fixed. Use a 44px charcoal circle with a fine champagne border and upward arrow near the bottom-right safe area. Fade it in with the compact navigation, hide it at the top and while a dialog is open. Keep game and form controls clear of the touch target. Reduced motion uses immediate state changes.

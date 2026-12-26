@@ -1162,18 +1162,9 @@ Ensure all contact links are functional.
 
 ## 21. FOOTER
 
-Create an original minimalist footer featuring:
+Task 08 finalizes the footer as the exact bottom-left farewell “bbye-until next time” in regular Inter (400) with a dynamic copyright year and name. Keep it compact and stack the two lines on mobile. Keep GitHub, LinkedIn, Instagram and Discord in the upper Contact row only. Profile links open new tabs with noopener and noreferrer.
 
-- Exact bottom-left farewell “bbye-until next time”.
-- My name.
-- Relevant social links.
-- Dynamic copyright year.
-- Back-to-top action.
-- Subtle visual or motion detail.
-
-Keep the footer elegant and compact. Preserve GitHub and LinkedIn. Keep Instagram and Discord exclusively in the upper Contact row. All profile links open new tabs with noopener and noreferrer.
-
-Ensure back-to-top behavior integrates correctly with the smooth-scrolling system.
+Use one fixed circular upward arrow outside the footer. Give it the accessible label “Back to top”, keyboard access and a 44px touch target. Respect safe areas and leave room for controls. Fade the arrow in on scroll and out at the top. Hide it during all modal overlays. Return focus to the hero, follow the motion preference and do not replay the entrance.
 
 ---
 
@@ -1199,9 +1190,9 @@ The effect must feel refined and responsive.
 
 Do not exaggerate movement or reduce usability.
 
-### D. Persistent navigation — Task 06
+### D. Persistent navigation — Task 08
 
-Remove the scroll progress indicator entirely. Keep navigation fixed, transparent at the hero and legible over every section with a compact translucent charcoal backdrop. Retain mobile menu behavior, smooth anchors with heading clearance and dialog priority.
+Remove the scroll progress indicator entirely. Keep navigation fixed, transparent at the hero and legible over every section with a compact translucent charcoal backdrop. Retain mobile menu behavior, smooth anchors with heading clearance and dialog priority. Keep the complete greeting until the last part of the hero leaves the viewport. Fade it back on reentry. Keep the right-side navigation aligned throughout.
 ### E. Animated Navigation Menu
 
 Create a premium navigation menu with smooth opening and closing transitions.

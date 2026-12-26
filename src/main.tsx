@@ -164,9 +164,15 @@ function Hero() {
     const bar = navigationBar.current!;
     const observer = new IntersectionObserver(
       ([entry]) => {
-        bar.classList.toggle("compact", entry.intersectionRatio < 0.98);
+        bar.classList.toggle(
+          "compact",
+          entry.boundingClientRect.top < 0 && entry.intersectionRatio < 0.98,
+        );
+        bar.classList.toggle("pastHero", entry.intersectionRatio === 0);
       },
-      { threshold: 0.98 },
+      // Include the full 360px minimum-height hero on short screens.
+      // Its exit through the top edge still tracks the visible viewport.
+      { rootMargin: "0px 0px 360px", threshold: [0.00001, 0.98] },
     );
     observer.observe(document.getElementById("top")!);
     return () => observer.disconnect();
@@ -220,6 +226,31 @@ function Hero() {
           Menu <i />
         </button>
       </nav>
+      <button
+        type="button"
+        className="backTop"
+        aria-label="Back to top"
+        onClick={() => {
+          const hero = document.getElementById("top")!;
+          window.history.replaceState(window.history.state, "", "#top");
+          hero.focus({ preventScroll: true });
+          hero.scrollIntoView({ block: "start" });
+        }}
+      >
+        <svg
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.7"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M12 20V4m-7 7 7-7 7 7" />
+        </svg>
+      </button>
       <header id="top" tabIndex={-1}>
         <Field ready={field.ready} />
         <div className="portrait">
@@ -663,13 +694,10 @@ function App() {
       <Portfolio />
       <AdminEntry />
       <footer className="wrap">
-        <b className="logo">bbye-until next time</b>
+        <span className="farewell">bbye-until next time</span>
         <span>
           © {new Date().getFullYear()} {person.name}
         </span>
-        <Out url={person.github}>GitHub</Out>
-        <Out url={person.linkedin}>LinkedIn</Out>
-        <a href="#top">Back to top ↑</a>
       </footer>
     </>
   );

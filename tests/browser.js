@@ -162,6 +162,8 @@ try {
   await p.mouse.wheel(0, 470);
   await p.waitForFunction(() => scrollY > 400);
   await p.waitForTimeout(850);
+  assert.ok(await p.locator("nav .logo").isVisible());
+  assert.ok(await p.locator(".backTop").isVisible());
   await p.screenshot({ path: "checks/hero-about.png" });
   await p.locator(".scrollCue").click();
   await p.waitForFunction(
@@ -173,9 +175,20 @@ try {
   const paused = await p.evaluate(() => window.framesDrawn);
   await p.waitForTimeout(200);
   assert.equal(await p.evaluate(() => window.framesDrawn), paused);
-  await p.mouse.wheel(0, -1100);
+  assert.ok(await p.locator("nav .logo").isHidden());
+  await p.locator(".backTop").click();
+  await p.waitForFunction(() => scrollY > 0 && scrollY < innerHeight - 1);
   await p.waitForFunction(() => scrollY === 0);
   await checkHero(p);
+  await p.locator(".backTop").waitFor({ state: "hidden" });
+  assert.ok(await p.locator("nav .logo").isVisible());
+  assert.equal(await p.evaluate(() => document.activeElement.id), "top");
+  await p.locator(".scrollCue").click();
+  await p.waitForFunction(
+    () =>
+      Math.abs(document.querySelector("#about").getBoundingClientRect().top) <
+      1,
+  );
   await p.locator("#about .magnet").hover();
   assert.notEqual(
     await p.locator("#about .magnet").evaluate((e) => e.style.translate),
@@ -396,6 +409,7 @@ try {
   await p.emulateMedia({ reducedMotion: "reduce" });
   async function signIn(page) {
     await page.locator(".treeDialog input").fill(db.password);
+    assert.ok(await page.locator(".backTop").isHidden());
     await page.getByText("Sign in", { exact: true }).click();
     await page.locator(".review").first().waitFor();
   }
@@ -425,6 +439,7 @@ try {
   await p.locator(".letter").click();
   await p.locator(".treeDialog h3").getByText("Anonymous").waitFor();
   await audit(p);
+  assert.ok(await p.locator(".backTop").isHidden());
   await p.keyboard.press("Escape");
   await p.locator("#tree").screenshot({
     style: ".skip{visibility:hidden}",
@@ -441,7 +456,7 @@ try {
   assert.ok((await pdf.body()).toString("ascii", 0, 5) === "%PDF-");
   for (const a of await p.locator('a[target="_blank"]').all())
     assert.match(await a.getAttribute("rel"), /noopener/);
-  await p.getByText("Back to top").click();
+  await p.getByRole("button", { name: "Back to top" }).click();
   await p.waitForFunction(() => scrollY === 0);
   assert.equal(
     (

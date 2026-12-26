@@ -286,8 +286,7 @@ html:has(.intro[open]) body {
 #experience {
   scroll-margin-top: 20px;
 }
-main :is(a, button, input, textarea, summary),
-footer :is(a, button, input) {
+main :is(a, button, input, textarea, summary) {
   scroll-margin-top: 68px;
 }
 section {
@@ -643,9 +642,77 @@ form [role="status"]:not(:empty) {
 }
 footer {
   border-top: 1px solid #8886;
-  padding-block: 35px;
+  padding-block: 24px;
+  padding-inline-end: var(--arrow-clearance);
+  justify-content: space-between;
+  gap: 6px 20px;
   flex-wrap: wrap;
   font-size: 0.83rem;
+}
+footer .farewell {
+  font-size: 1rem;
+  font-weight: 400;
+  white-space: nowrap;
+}
+:root {
+  --arrow-edge: max(
+    env(safe-area-inset-right),
+    clamp(10px, 6.5vw - 50px, 26px)
+  );
+  --arrow-clearance: max(0px, var(--arrow-edge) + 50px - 6.5vw);
+}
+@media (max-width: 640px) {
+  footer {
+    flex-direction: column;
+    align-items: flex-start;
+    font-size: 0.78rem;
+  }
+}
+/* Keep controls outside the fixed arrow's touch target on narrow screens. */
+.games {
+  margin-inline-end: var(--arrow-clearance);
+}
+.grove :is(form, .letters) {
+  width: calc(100% - var(--arrow-clearance));
+  margin-inline-end: max(var(--arrow-clearance), (100% - 550px) / 2);
+}
+.backTop {
+  position: fixed;
+  right: var(--arrow-edge);
+  bottom: max(18px, calc(env(safe-area-inset-bottom) + 12px));
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #eed4b487;
+  color: #fff2dc;
+  background: #201e1bf5;
+  box-shadow: 0 3px 12px #0002;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.24s,
+    visibility 0s 0.24s,
+    translate 0.24s,
+    background-color 0.24s;
+}
+nav.compact + .backTop {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition-delay: 0s;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  nav.compact + .backTop:hover {
+    translate: 0 -3px;
+    background: #44372c;
+  }
+}
+html:has(dialog[open]) .backTop {
+  display: none;
 }
 .reveal {
   animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
@@ -688,7 +755,16 @@ nav.compact {
   background: rgb(16 17 18 / 89%);
   backdrop-filter: blur(14px);
 }
+nav.pastHero .logo {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition-delay: 0s, 0.25s;
+}
 nav .logo {
+  transition:
+    opacity 0.25s,
+    visibility 0s;
   font-size: clamp(18px, 1.55vw, 26px);
   font-weight: 680;
   letter-spacing: -0.045em;
@@ -810,16 +886,6 @@ nav .logo {
   .grove p {
     font-size: 0.9rem;
   }
-  footer > span {
-    width: 100%;
-    order: 5;
-  }
-  footer {
-    gap: 15px;
-  }
-  footer .logo {
-    width: 100%;
-  }
 }
 @media (orientation: portrait) {
   header {
@@ -916,32 +982,6 @@ nav .logo {
 }
 .grove svg {
   max-height: 440px;
-}
-footer .logo {
-  white-space: nowrap;
-  font-size: min(1.67rem, 7.7vw);
-}
-@media (max-width: 1150px) {
-  footer {
-    column-gap: clamp(12px, 2vw, 22px);
-  }
-  footer > span {
-    order: 5;
-    width: 100%;
-  }
-}
-@media (max-width: 760px) {
-  footer {
-    column-gap: clamp(10px, 3vw, 18px);
-  }
-  footer a:last-child {
-    flex-basis: 100%;
-  }
-}
-@media (max-width: 370px) {
-  footer {
-    font-size: 0.76rem;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   #research img {
