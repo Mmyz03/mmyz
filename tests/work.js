@@ -69,7 +69,7 @@ try {
     await p.waitForFunction(() => location.hash === "#projects");
     assert.equal(
       await p.locator("#workHeading").textContent(),
-      "Selected Work",
+      "01 / Selected Work",
     );
     assert.deepEqual(await buttons.allTextContents(), names);
     assert.equal(

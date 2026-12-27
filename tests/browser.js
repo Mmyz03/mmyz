@@ -166,6 +166,7 @@ try {
   assert.ok(await p.locator(".backTop").isVisible());
   await p.screenshot({ path: "checks/hero-about.png" });
   await p.locator('nav [href="#about"]').click();
+  await p.locator(".sectionCurtain").waitFor({ state: "hidden" });
   await p.waitForFunction(
     () =>
       Math.abs(document.querySelector("#about").getBoundingClientRect().top) <
@@ -184,6 +185,7 @@ try {
   assert.ok(await p.locator("nav .logo").isVisible());
   assert.equal(await p.evaluate(() => document.activeElement.id), "top");
   await p.locator('nav [href="#about"]').click();
+  await p.locator(".sectionCurtain").waitFor({ state: "hidden" });
   await p.waitForFunction(
     () =>
       Math.abs(document.querySelector("#about").getBoundingClientRect().top) <

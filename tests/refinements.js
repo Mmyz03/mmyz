@@ -94,7 +94,7 @@ try {
   );
 
   const title = "Tools";
-  assert.equal(await p.locator("#skills h2").textContent(), title);
+  assert.equal(await p.locator("#skills h2").textContent(), "03 / Tools");
   assert.deepEqual(
     (await p.locator("nav a:not(.logo),nav button").allTextContents()).map(
       (text) => text.trim(),

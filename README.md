@@ -140,3 +140,7 @@ Content lives in src/data.ts and SEO metadata in index.html. Keep the masked Web
 After npm run build, run node tests/visual.js with local Chrome and port 4193 available. The suite intercepts Whisper requests, saves desktop, tablet and phone PNGs under checks/ and compares still, moving and offscreen petal frames. Use tests/work.js for static image and project link checks and tests/refinements.js for responsive alignment.
 
 The site inherits Times New Roman, Times, serif with regular weights and responsive spacing. Keep project screenshots unlinked at full brightness and team attribution in the overview. Experience identifies independent web work separately. The decorative Contact canvases in src/ContactTree.tsx echo the Whisper Tree without accessing messages. The footer has no copyright.
+
+### Section navigation
+
+The five unnumbered primary links in the fixed header and menu open numbered destinations within one page. src/sections.tsx shares titles between headings and the animated curtain. Movement is instant under full cover, or immediate without a curtain for reduced motion. Project dialogs retain separate history and transitions. After building, node tests/sections.js uses Chrome on port 4196 with simulated Whisper responses. It captures navigation, numbered sections and sampled transition frames under checks/.

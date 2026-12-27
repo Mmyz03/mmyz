@@ -1148,11 +1148,11 @@ The effect must feel refined and responsive.
 
 Do not exaggerate movement or reduce usability.
 
-### D. Persistent navigation — Task 12
+### D. Persistent navigation — Task 13
 
-Use About, Projects, Research, Tools, Contact, Résumé ↗ and Menu in this order. The full-screen menu and section heading share the Tools label. Both links target #skills.
+Use About, Projects, Research, Tools, Contact, Résumé ↗ and Menu in this order. Keep navigation labels unnumbered and both Tools links targeting #skills. Use the same numbered titles on the dark curved curtain and in the page headings, from 00 / About Me through 01 / Selected Work, 02 / Research, 03 / Tools and 04 / Contact. Move instantly under full cover and update the fragment without reloading. Bypass the curtain for reduced motion, normal scrolling, other menu destinations, documents, external links, the return arrow and showcase history.
 
-Remove the scroll progress indicator entirely. Keep navigation fixed, transparent at the hero and legible over every section with a compact translucent charcoal backdrop. Retain mobile menu behavior, smooth anchors with heading clearance and dialog priority. Keep the complete greeting until the last part of the hero leaves the viewport. Fade it back on reentry. Keep the right-side navigation aligned throughout.
+Remove the scroll progress indicator entirely. Keep navigation fixed, transparent at the hero and legible over every section with a compact translucent charcoal backdrop. Retain mobile menu behavior, section navigation with fixed-header clearance and dialog priority. Keep the complete greeting until the last part of the hero leaves the viewport. Fade it back on reentry. Keep the right-side navigation aligned throughout.
 ### E. Animated Navigation Menu
 
 Create a premium navigation menu with smooth opening and closing transitions.

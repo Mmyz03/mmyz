@@ -9,6 +9,7 @@ import {
   type ReactNode,
 } from "react";
 import { createRoot } from "react-dom/client";
+import { SectionTitle, navigateSection, alignSection } from "./sections";
 import ContactTree from "./ContactTree";
 import "./style.css";
 import Field from "./Field";
@@ -17,12 +18,11 @@ import { person, skills, history } from "./data";
 import SelectedWork from "./SelectedWork";
 const Play = lazy(() => import("./Play"));
 const Tree = lazy(() => import("./Tree"));
-const toolsTitle = "Tools";
 const links = [
   ["About", "about"],
   ["Projects", "projects"],
   ["Research", "research"],
-  [toolsTitle, "skills"],
+  ["Tools", "skills"],
   ["Experience", "experience"],
   ["Playground", "play"],
   ["Whisper Tree", "tree"],
@@ -211,7 +211,7 @@ function Hero() {
     <>
       {show && (
         <dialog
-          className="intro"
+          className={location.hash ? "intro anchored" : "intro"}
           ref={dialog}
           onCancel={(e) => {
             e.preventDefault();
@@ -232,7 +232,7 @@ function Hero() {
           Hey there! <span className={show ? "" : "wave"}>👋</span>
         </a>
         {[links[0], links[1], links[2], links[3], links[7]].map(([l, h]) => (
-          <a key={h} href={"#" + h}>
+          <a key={h} href={"#" + h} onClick={(e) => void navigateSection(e, h)}>
             {l}
           </a>
         ))}
@@ -288,6 +288,10 @@ function Hero() {
           </div>
         </div>
       </header>
+      <dialog className="sectionCurtain" aria-label="Section navigation">
+        <div aria-hidden="true" />
+        <p aria-hidden="true" />
+      </dialog>
       <dialog
         ref={menu}
         className="menu"
@@ -304,8 +308,10 @@ function Hero() {
               key={h}
               href={"#" + h}
               onClick={(e) => {
-                e.preventDefault();
-                close(h);
+                if (h === "play" || h === "experience" || h === "tree") {
+                  e.preventDefault();
+                  close(h);
+                } else void navigateSection(e, h);
               }}
             >
               {l} ↘
@@ -322,7 +328,9 @@ function Skills() {
   const [category, project, ...nodes] = skills[idx];
   return (
     <section className="wrap" id="skills">
-      <h2>{toolsTitle}</h2>
+      <h2>
+        <SectionTitle section="skills" />
+      </h2>
       <div className="network">
         <div>
           {skills.map(([label], i) => (
@@ -403,7 +411,9 @@ function Portfolio() {
   return (
     <main>
       <section className="wrap split" id="about">
-        <h2>About Me</h2>
+        <h2>
+          <SectionTitle section="about" />
+        </h2>
         <div>
           <p className="bio">
             I’m Mayiz, a computer science undergraduate specializing in data
@@ -449,7 +459,9 @@ function Portfolio() {
           alt="First page of the I-HEART paper"
         />
         <div>
-          <h2>Research Paper</h2>
+          <h2>
+            <SectionTitle section="research" />
+          </h2>
           <p className="bio">
             I-HEART: A Unified Machine Learning Application for Diabetes and
             Cardiovascular Disease Risk Assessment
@@ -492,7 +504,9 @@ function Portfolio() {
       <section id="contact">
         <ContactTree />
         <div className="wrap">
-          <h2>Contact</h2>
+          <h2>
+            <SectionTitle section="contact" />
+          </h2>
           <p>Have a project, collaboration or job opportunity in mind?</p>
           <a className="email" href={"mailto:" + person.email}>
             {person.email} ↗
@@ -590,10 +604,8 @@ function App() {
     document
       .querySelectorAll<HTMLElement>("section[id],#experience")
       .forEach((el) => (el.tabIndex = -1));
-    if (location.hash)
-      document
-        .getElementById(location.hash.slice(1))
-        ?.scrollIntoView({ behavior: "instant" });
+    const destination = document.getElementById(location.hash.slice(1));
+    if (destination) alignSection(destination);
     return () => {
       io.disconnect();
     };

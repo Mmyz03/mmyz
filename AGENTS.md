@@ -24,3 +24,7 @@ Use Times New Roman, Times, serif throughout, including controls and the 404. Ke
 Keep Tools between Research and Contact in the persistent header. Reuse the section title in the full-screen menu. Preserve #skills, the interactive constellation and mobile menu behavior.
 
 Omit the hero scroll cue and About Me résumé button. Place Résumé ↗ between Contact and Menu and in the full-screen menu. Open the unchanged PDF in a new tab and retain View Résumé ↗ in Contact.
+
+## Task 13 — section navigation
+
+Use the common section titles and curved curtain in src/sections.tsx for About, Projects, Research, Tools and Contact in both navigation surfaces. Keep navigation labels unnumbered and apply 00 through 04 only to the destination headings and transition titles. Preserve #skills, reduced-motion jumps, native Back and Forward and independent project transitions. Run node tests/sections.js after building.

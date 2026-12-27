@@ -1,3 +1,4 @@
+import { SectionTitle } from "./sections";
 import { lazy, Suspense, useLayoutEffect, useRef, useState } from "react";
 import { projects, type ProjectName } from "./data";
 import "./selected.css";
@@ -87,7 +88,9 @@ export default function SelectedWork() {
   return (
     <div className="paper">
       <section className="wrap" id="projects" aria-labelledby="workHeading">
-        <h2 id="workHeading">Selected Work</h2>
+        <h2 id="workHeading">
+          <SectionTitle section="projects" />
+        </h2>
         <ol className="workList">
           {projects.map((name) => (
             <li key={name}>

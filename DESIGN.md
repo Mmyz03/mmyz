@@ -12,7 +12,7 @@ Five greetings run for about 1.9 seconds. Welcome holds until the photo and mask
 
 The opening About Me sentence is “I’m Mayiz, a computer science undergraduate specializing in data science, based in Bhatkal, Karnataka, India.”
 
-Carbon ink (#101112), warm paper (#f3f2ed) and amber notes. 8px rhythm, 6.5vw gutters and 1440px maximum content. Native smooth anchors, one-shot upward reveals and static reduced motion. Selected Work alternates typographic project buttons across warm paper. Reserve imagery and supporting text for the full-screen view. The research preview is the actual first page. Connected orbital skills become compact on narrow screens. Stack split layouts below tablet widths. Keep focus visible and text outside canvases. Preserve the procedural SVG tree, native menu focus, Escape support, skip link, keyboard-accessible games and textual skills index.
+Carbon ink (#101112), warm paper (#f3f2ed) and amber notes. 8px rhythm, 6.5vw gutters and 1440px maximum content. Native scrolling, one-shot upward reveals and static reduced motion. Selected Work alternates typographic project buttons across warm paper. Reserve imagery and supporting text for the full-screen view. The research preview is the actual first page. Connected orbital skills become compact on narrow screens. Stack split layouts below tablet widths. Keep focus visible and text outside canvases. Preserve the procedural SVG tree, native menu focus, Escape support, skip link, keyboard-accessible games and textual skills index.
 
 ## Task 04 — pointer behavior
 
@@ -55,3 +55,7 @@ The Whisper Tree returns as a quiet silhouette on charcoal in Contact. Branches 
 ## Task 12 — Tools and résumé navigation
 
 Place Tools after Research in the fixed right-aligned links and full-screen menu. Match the constellation heading. Keep a single row with fluid gaps above 760px and the existing menu-only navigation at smaller widths. Give #skills 20px of scroll margin in addition to section padding for the 56px bar.
+
+## Task 13 — numbered destinations
+
+Use 00 / About Me, 01 / Selected Work, 02 / Research, 03 / Tools and 04 / Contact. Numbers use 72% of the regular serif title size, champagne on charcoal and deeper gold on paper. Leave navigation unnumbered. A shared charcoal sheet with broad elliptical edges rises for 440 ms, holds for a 380 ms title fade and exits upward over 490 ms. Replace the menu behind the sheet at full cover. Reduced motion skips the curtain. Preserve manual scrolling, the entrance, the return arrow and the separate project dialogs.
