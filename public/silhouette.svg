@@ -1,27 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1600" preserveAspectRatio="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1086 1448" preserveAspectRatio="none">
   <defs>
-    <linearGradient id="waist" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="820" y2="1240">
+    <linearGradient id="waist" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="1050" y2="1445">
       <stop stop-color="white"/>
-      <stop offset=".22" stop-color="white" stop-opacity=".93"/>
-      <stop offset=".52" stop-color="white" stop-opacity=".52"/>
-      <stop offset=".83" stop-color="white" stop-opacity=".08"/>
+      <stop offset=".2" stop-color="white" stop-opacity=".95"/>
+      <stop offset=".53" stop-color="white" stop-opacity=".54"/>
+      <stop offset=".84" stop-color="white" stop-opacity=".08"/>
       <stop offset="1" stop-color="white" stop-opacity="0"/>
     </linearGradient>
-    <filter id="edge"><feGaussianBlur stdDeviation="1.6"/></filter>
+    <filter id="edge"><feGaussianBlur stdDeviation="1.8"/></filter>
   </defs>
   <path fill="url(#waist)" filter="url(#edge)" d="
-    M 612 536 L 610 516 Q 582 500 564 454 Q 554 461 555 438
-    C 548 421 540 392 543 385 L 550 383 545 372 538 369 533 348 545 340
-    L 541 324 Q 527 303 541 280 C 535 258 546 228 567 208
-    L 579 197 Q 586 171 606 174 L 642 168 Q 667 167 683 184
-    C 709 189 745 198 754 217 L 763 243 Q 787 273 775 340
-    L 770 347 C 792 327 805 363 795 393 Q 792 425 767 423
-    L 772 478 803 517 Q 817 514 824 520 L 880 548 912 559 961 589
-    Q 987 609 996 631 Q 1028 663 1029 708 Q 1040 740 1036 761
-    Q 1042 779 1034 797 L 1036 919 Q 1035 933 1025 945
-    L 1019 981 Q 1034 1002 1011 1025 L 1008 1062 990 1121
-    Q 985 1139 970 1147 L 985 1250 405 1250 431 1210 471 1195
-    Q 449 1170 445 1149 L 416 1114 400 1074 389 1047 387 998 398 976
-    L 402 929 432 813 Q 431 758 440 733 C 454 682 477 640 515 619
-    L 590 577 Q 603 545 612 536 Z"/>
+    M 427 885 L 424 849 Q 405 820 400 782
+    Q 371 794 375 760 C 370 739 358 720 359 693 Q 360 673 380 681
+    L 369 642 361 593 Q 358 552 374 524 L 408 467 446 435
+    Q 483 406 543 405 Q 572 403 595 420 C 632 431 681 460 696 486
+    Q 733 495 728 553 L 728 605 Q 725 647 712 667
+    C 738 655 743 693 730 734 L 726 769 Q 722 782 707 781
+    Q 702 820 683 853 L 683 886 715 929
+    C 793 958 894 987 979 1012 Q 1011 1015 1015 1078
+    L 1030 1103 Q 1066 1193 1073 1283 L 1090 1337 1090 1450
+    29 1450 35 1415 Q 9 1374 42 1334 L 56 1296 Q 44 1274 61 1252
+    Q 66 1191 96 1123 L 114 1073 Q 120 1016 146 1015
+    C 185 1001 238 989 300 969 Q 373 940 401 931 Z"/>
 </svg>

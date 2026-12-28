@@ -111,9 +111,9 @@ header canvas {
   position: absolute;
   top: 15%;
   left: calc(50% + min(23vw, 390px));
-  width: min(94dvh, 79vw);
+  width: min(87dvh, 54vw);
   height: auto;
-  transform: translate(-56%, -10.4%);
+  transform: translate(-50%, -28%);
   mask: url(/silhouette.svg) center / 100% 100% no-repeat;
 }
 header::after {
@@ -769,7 +769,7 @@ nav .logo {
     );
   }
   .portrait img {
-    width: min(71dvh, 162vw);
+    width: min(66dvh, 155vw);
     top: 12%;
     left: 50%;
   }

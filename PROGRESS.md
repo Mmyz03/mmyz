@@ -132,3 +132,7 @@ Local performance varied considerably. The initial implementation measured 98, 9
 ## Hero portrait replacement
 
 Replaced both responsive WebP assets with the supplied blue-shirt portrait. Matched the SVG mask to the 1200 × 1600 source and adjusted the hero sizing, preload and alternative text. Verified desktop, tablet and mobile captures in checks/photo-*.png. Build, lint, automated tests and Chrome regression checks passed with no axe violations or runtime errors.
+
+## Updated suit portrait
+
+The supplied 1086 × 1448 beige suit portrait replaces the blue shirt photo. Updated the responsive WebP sources, preload, alternative text and silhouette with a soft jacket fade. Reviewed checks/suit-*.png at 1440, 1024, 768 and 390 pixels wide. Build, lint, automated tests and Chrome regressions passed.
