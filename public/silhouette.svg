@@ -1,39 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2252 4000" preserveAspectRatio="none">
-  <!-- Alpha stencil in the coordinate system of the supplied full-length portrait. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1600" preserveAspectRatio="none">
   <defs>
-    <!-- Fade through the jacket at the waist, above the trouser line. -->
-    <linearGradient id="waist" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="1350" y2="1840">
-      <stop offset="0" stop-color="white"/>
-      <stop offset=".24" stop-color="white" stop-opacity=".92"/>
-      <stop offset=".55" stop-color="white" stop-opacity=".54"/>
-      <stop offset=".84" stop-color="white" stop-opacity=".09"/>
+    <linearGradient id="waist" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="820" y2="1240">
+      <stop stop-color="white"/>
+      <stop offset=".22" stop-color="white" stop-opacity=".93"/>
+      <stop offset=".52" stop-color="white" stop-opacity=".52"/>
+      <stop offset=".83" stop-color="white" stop-opacity=".08"/>
       <stop offset="1" stop-color="white" stop-opacity="0"/>
     </linearGradient>
-    <filter id="edge" color-interpolation-filters="sRGB">
-      <feGaussianBlur stdDeviation="2.7"/>
-    </filter>
+    <filter id="edge"><feGaussianBlur stdDeviation="1.6"/></filter>
   </defs>
-  <path fill="url(#waist)" filter="url(#edge)" fill-rule="evenodd" d="
-  M 952 915 L 943 858 Q 914 829 910 797
-  C 883 805 881 766 876 731 Q 870 684 892 700
-  L 890 666 880 650 876 593 879 563 888 529 901 505
-  918 481 932 463 950 451 972 431 991 425 992 417 1010 421
-  1023 414 1038 414 1053 403 1063 409 1071 399 1083 407
-  1091 402 1100 410 1110 405 1121 420 1133 419 1155 439
-  1167 442 1175 460 1196 483 1200 505 1214 533 1223 558
-  1229 584 1225 615 1221 650 1225 653
-  C 1259 629 1269 697 1247 752 Q 1238 779 1217 771
-  L 1213 808 1213 875 1246 916
-  C 1320 940 1433 983 1517 999 Q 1554 1002 1556 1074
-  L 1588 1115 1624 1194 1627 1222 1638 1252 1638 1275
-  Q 1660 1312 1668 1359 L 1654 1381 1687 1470
-  Q 1705 1490 1700 1518 L 1724 1559 1729 1598
-  Q 1745 1626 1735 1669 L 1717 1728 1690 1797 1665 1842
-  1660 1850 470 1850 480 1828 485 1779 499 1742
-  492 1721 501 1675 506 1656 519 1589 540 1511 541 1466
-  558 1422 558 1390 585 1329 586 1286 610 1200 613 1173
-  632 1123 639 1073 Q 644 1025 674 1018
-  C 757 1001 809 984 854 963 L 931 934 Z
-  M 1452 1545 L 1460 1491 Q 1485 1482 1495 1515 L 1498 1556 1514 1602 1530 1637 1536 1674 1542 1690 1539 1721 1516 1768 1490 1708 1460 1595 Z
-  M 717 1628 L 718 1671 700 1742 681 1791 Z"/>
+  <path fill="url(#waist)" filter="url(#edge)" d="
+    M 612 536 L 610 516 Q 582 500 564 454 Q 554 461 555 438
+    C 548 421 540 392 543 385 L 550 383 545 372 538 369 533 348 545 340
+    L 541 324 Q 527 303 541 280 C 535 258 546 228 567 208
+    L 579 197 Q 586 171 606 174 L 642 168 Q 667 167 683 184
+    C 709 189 745 198 754 217 L 763 243 Q 787 273 775 340
+    L 770 347 C 792 327 805 363 795 393 Q 792 425 767 423
+    L 772 478 803 517 Q 817 514 824 520 L 880 548 912 559 961 589
+    Q 987 609 996 631 Q 1028 663 1029 708 Q 1040 740 1036 761
+    Q 1042 779 1034 797 L 1036 919 Q 1035 933 1025 945
+    L 1019 981 Q 1034 1002 1011 1025 L 1008 1062 990 1121
+    Q 985 1139 970 1147 L 985 1250 405 1250 431 1210 471 1195
+    Q 449 1170 445 1149 L 416 1114 400 1074 389 1047 387 998 398 976
+    L 402 929 432 813 Q 431 758 440 733 C 454 682 477 640 515 619
+    L 590 577 Q 603 545 612 536 Z"/>
 </svg>

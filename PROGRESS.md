@@ -128,3 +128,7 @@ One native modal and a transform-driven sheet cover the current page, show the n
 Verified typecheck, lint, unit and HTTP tests, production build, Chrome regression and axe checks with simulated Whisper data. Verified 17 viewport layouts and curtain geometries, both menu and header paths, Escape, repeated input, Back and Forward and direct links. The ignored checks/task13.html gallery includes 44 captures and checks/task13-demo.webm, a 1280 × 720 browser recording with verified playback.
 
 Local performance varied considerably. The initial implementation measured 98, 98 and 96. Final production Lighthouse scores were 67, 66 and 83 (median 67). An alternating comparison on the same host using static Vite previews measured 68, 73 and 67 for a separate Task 12 build and 76, 76 and 70 for Task 13. These comparisons assess performance only. All six final Task 13 runs had zero CLS and 100 in accessibility, best practices and SEO. The historical 99 was not reproduced. No FPS or hosted measurements. No hosted data changes or deployment.
+
+## Hero portrait replacement
+
+Replaced both responsive WebP assets with the supplied blue-shirt portrait. Matched the SVG mask to the 1200 × 1600 source and adjusted the hero sizing, preload and alternative text. Verified desktop, tablet and mobile captures in checks/photo-*.png. Build, lint, automated tests and Chrome regression checks passed with no axe violations or runtime errors.
