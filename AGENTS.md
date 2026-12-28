@@ -32,3 +32,7 @@ Use the common section titles and curved curtain in src/sections.tsx for About, 
 ## Task 14 — My Gaming Journey
 
 The simulator has been permanently removed. Keep Tic-Tac-Toe beside the compact My Gaming Journey button. Open the full-screen collection on demand. Only add owner-confirmed records to src/games.ts with authorized local covers. The original panorama is visual inspiration only. Use the existing curtain to send recommendations to #tree without submitting a message. Run node tests/journey.js after building.
+
+## Task 15 — Archive maintenance
+
+Preserve the confirmed order in GAMES.md and the five local images. Use only authentic authorized publisher assets. Do not generate missing art. Retain fan notices. Treat PUBG Mobile as a rank achievement and paired Pokémon editions as regional history. Keep the two lazy boundaries and verify all layers with node tests/journey.js.

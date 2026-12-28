@@ -1,37 +1,42 @@
-import { completedGames } from "./games";
+import { lazy, Suspense } from "react";
+import { playing, completedGames } from "./games";
 import { navigateSection } from "./sections";
-
+import { Shelf, Detail, useJourneyState } from "./Library";
+import "./library.css";
+const Regions = lazy(() => import("./Regions"));
 export default function Collection() {
+  const state = useJourneyState();
+  const game = [...playing, ...completedGames].find(
+    (g) => g.title === state?.game,
+  );
   return (
     <div className="wrap journeyBody">
-      <div className="collectionHeading">
-        <h3>Completed Games</h3>
-        {completedGames.length > 0 && (
-          <span>{completedGames.length} completed</span>
-        )}
-      </div>
-      {completedGames.length ? (
-        <ul className="covers">
-          {completedGames.map(({ title, cover }) => (
-            <li key={title}>
-              <img
-                src={cover}
-                alt=""
-                loading="lazy"
-                decoding="async"
-                width={400}
-                height={600}
-              />
-              <h4>{title}</h4>
-              <span>✓ Completed</span>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p className="collectionNote">
-          I haven’t shared my completed games yet.
+      <Shelf number={1} title="Currently Playing" entries={playing} />
+      <Shelf number={2} title="Completed Games" entries={completedGames} />
+      {state?.regions ? (
+        <Suspense fallback={<p role="status">Opening Pokémon…</p>}>
+          <Regions />
+        </Suspense>
+      ) : game && "year" in game ? (
+        <Detail game={game} />
+      ) : null}
+      <details className="credits">
+        <summary>Artwork credits</summary>
+        <p>
+          My Gaming Journey was created under Riot Games’ “Legal Jibber Jabber”
+          policy using assets owned by Riot Games. Riot Games does not endorse
+          or sponsor this project.
         </p>
-      )}
+        <p>
+          Clash of Clans — This material is unofficial and is not endorsed by
+          Supercell. For more information see Supercell’s Fan Content Policy at
+          www.supercell.com/fan-content-policy.
+        </p>
+        <p>
+          Rockstar Games covers © Take-Two Interactive. This personal archive is
+          unofficial.
+        </p>
+      </details>
       <div className="invitation">
         <div>
           <h3>What should I play next?</h3>

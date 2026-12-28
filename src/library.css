@@ -1,0 +1,216 @@
+.journeyDialog:has(.gameLayer[open]),
+.regions:has(.detail[open]) {
+  overflow: hidden;
+}
+.shelf + .shelf,
+.personal + .shelf {
+  border-top: 1px solid #ffe7c72b;
+  margin-top: clamp(35px, 5vw, 74px);
+  padding-top: 34px;
+}
+.collectionHeading h3,
+.personal h2,
+.detail h2 {
+  font-weight: 400;
+  line-height: 1.15;
+  font-size: clamp(23px, 2.25vw, 35px);
+}
+.collectionHeading {
+  gap: 8px;
+}
+.collectionHeading h3 span {
+  font-size: 0.83em;
+}
+.covers {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin: 26px 0 0;
+}
+.gameChoice {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  height: 100%;
+  text-align: left;
+  border: 1px solid #f5ddbc29;
+  border-radius: 10px;
+  background: #1d1b19;
+  overflow: hidden;
+  scroll-margin-block: 100px 20px;
+  transition:
+    border-color 0.3s,
+    background 0.3s;
+}
+.gameChoice:enabled:hover,
+.gameChoice:focus-visible {
+  opacity: 1;
+  border-color: #dfbc87aa;
+  background: #26221d;
+}
+.gameInfo {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  flex-direction: column;
+  gap: 9px;
+  padding: clamp(15px, 1.7vw, 28px);
+  min-height: 134px;
+}
+.covers .gameTitle {
+  font-size: clamp(19px, 1.6vw, 25px);
+  line-height: 1.17;
+  color: #fff8ee;
+  overflow-wrap: anywhere;
+}
+.gameChoice small,
+.gameLayer small,
+.rank,
+.credits {
+  color: #e7caab;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.gameArt {
+  display: block;
+  overflow: hidden;
+  background: #100f0e;
+  aspect-ratio: 1.6;
+}
+.gameArt img,
+.covers .gameArt img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  object-fit: contain;
+  border-radius: 0;
+}
+.gameLayer {
+  overscroll-behavior: contain;
+  background: #161513;
+  scroll-padding-top: 96px;
+}
+.gameLayer::backdrop {
+  background: #080706c9;
+}
+dialog.detail {
+  margin: auto;
+  width: min(92vw, 740px);
+  height: fit-content;
+  max-height: 90dvh;
+  border: 1px solid #dbc2974d;
+  border-radius: 14px;
+  background: #1e1b18;
+}
+.detailBody {
+  padding: 6%;
+  display: flex;
+  align-items: center;
+  gap: 5%;
+}
+.detailBody .gameArt {
+  width: 42%;
+  flex: none;
+  aspect-ratio: auto;
+  border-radius: 6px;
+}
+.detailBody img {
+  height: auto;
+}
+.detailBody h2,
+.personal h2 {
+  margin: 9px 0;
+}
+.detailBody p,
+.personal p,
+.credits p {
+  margin: 16px 0;
+}
+.personal,
+.credits {
+  max-width: 69ch;
+}
+.personal h2 {
+  font-size: clamp(34px, 4vw, 56px);
+}
+.credits {
+  margin-top: 44px;
+}
+.regions .covers {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.regions .gameArt {
+  aspect-ratio: 1;
+}
+@media (max-width: 1050px) {
+  .regions .covers,
+  .covers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .covers {
+    gap: 12px;
+  }
+  .covers .gameTitle {
+    font-size: 18px;
+  }
+  .gameInfo {
+    padding: 12px;
+    min-height: 118px;
+  }
+  .gameChoice small {
+    font-size: 14px;
+  }
+  .detailBody {
+    display: block;
+  }
+  .detailBody .gameArt {
+    width: 100%;
+    margin-bottom: 18px;
+  }
+  .detailBody img {
+    height: 25dvh;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gameLayer[open] {
+    animation: openGame 0.26s ease-out;
+  }
+  .covers li:hover img {
+    transform: scale(1.025);
+  }
+  @keyframes openGame {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
+}
+.gameChoice small,
+.gameLayer small {
+  text-transform: none;
+  letter-spacing: normal;
+}
+.covers .folio {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px clamp(12px, 1.7vw, 28px) 0;
+  width: 100%;
+  font-size: 16px;
+}
+.folio span {
+  font-size: 21px;
+}
+.covers .gameMeta {
+  font-size: 15px;
+  color: #d6ccbf;
+}
+.folio + .gameInfo {
+  justify-content: end;
+}
+.gameInfo {
+  width: 100%;
+}

@@ -28,6 +28,12 @@ try {
     const p = await ctx.newPage();
     p.setDefaultTimeout(8500);
     p.on("pageerror", (e) => errors.push(e.message));
+    const covers = new Set();
+    let regionsLoaded = false;
+    p.on("request", (r) => {
+      if (r.url().includes("/games/")) covers.add(r.url());
+      if (r.url().includes("/assets/Regions-")) regionsLoaded = true;
+    });
     let submissions = 0,
       loaded = false;
     p.on("request", (r) => {
@@ -38,11 +44,13 @@ try {
       return r.fulfill({ json: { messages: [], page: 1, pages: 1 } });
     });
     await p.goto(url);
+    assert.equal(covers.size, 0);
+    assert.equal(regionsLoaded, false);
     assert.equal(loaded, false);
     const card = p.locator(".journeyCard");
     const panel = p.locator(".journeyDialog");
     const shot = (label) =>
-      p.screenshot({ path: "checks/task14-" + device + "-" + label + ".png" });
+      p.screenshot({ path: "checks/task15-" + device + "-" + label + ".png" });
     await p.locator("#play").evaluate((n) => n.scrollIntoView());
     await card.locator("img").evaluate((n) => n.decode());
     assert.equal(loaded, false);
@@ -96,6 +104,22 @@ try {
           ),
           w + " showcase",
         );
+        const checkWidth = async (selector) =>
+          assert.ok(
+            await p
+              .locator(selector)
+              .evaluate((n) => n.scrollWidth <= n.clientWidth + 1),
+            w + " " + selector,
+          );
+        const choices = p.locator(".gameChoice");
+        await choices.nth(25).click();
+        await checkWidth(".regions");
+        await p.locator(".regions .gameChoice").last().click();
+        await checkWidth(".detail");
+        await p.locator(".detail button").click();
+        await p.locator(".detail").waitFor({ state: "detached" });
+        await p.locator(".regions .caseBar button").click();
+        await p.locator(".regions").waitFor({ state: "detached" });
         await panel.locator(".caseBar button").click();
         await panel.waitFor({ state: "detached" });
       }
@@ -104,7 +128,7 @@ try {
     await p.mouse.move(1, 1);
     await p.waitForTimeout(400);
     await p.locator("#play").screenshot({
-      path: "checks/task14-" + device + "-play.png",
+      path: "checks/task15-" + device + "-play.png",
       style: "nav,.backTop{visibility:hidden!important}",
     });
     await card.evaluate((n) => n.scrollIntoView({ block: "center" }));
@@ -128,7 +152,195 @@ try {
     await p.waitForTimeout(650);
     assert.equal(loaded, true);
     assert.equal(await panel.locator("h2").innerText(), "My Gaming Journey");
-    assert.equal(await panel.locator("li,.collectionHeading span").count(), 0);
+    const expected = [
+      "Genshin Impact",
+      "VALORANT",
+      "Clash of Clans",
+      "Red Dead Redemption 2",
+      "Sekiro: Shadows Die Twice",
+      "Elden Ring",
+      "Elden Ring Nightreign",
+      "Grand Theft Auto V",
+      "The Last of Us Part I",
+      "The Last of Us Part II",
+      "Ghost of Tsushima",
+      "PUBG Mobile",
+      "Tomb Raider (2013)",
+      "Rise of the Tomb Raider",
+      "Shadow of the Tomb Raider",
+      "Dishonored",
+      "Dishonored 2",
+      "Dishonored: Death of the Outsider",
+      "Detroit: Become Human",
+      "The Forest",
+      "Sons of the Forest",
+      "Raft",
+      "Uncharted 4: A Thief's End",
+      "Uncharted: The Lost Legacy",
+      "Getting Over It with Bennett Foddy",
+      "Pokémon — Special Collection",
+      "Bully",
+      "Pokémon FireRed Version",
+      "Pokémon LeafGreen Version",
+      "Pokémon HeartGold Version",
+      "Pokémon SoulSilver Version",
+      "Pokémon Emerald Version",
+      "Pokémon Ruby Version",
+      "Pokémon Omega Ruby",
+      "Pokémon Alpha Sapphire",
+      "Pokémon Diamond Version",
+      "Pokémon Pearl Version",
+      "Pokémon Brilliant Diamond",
+      "Pokémon Shining Pearl",
+      "Pokémon Black Version",
+      "Pokémon White Version",
+      "Pokémon Black Version 2",
+      "Pokémon White Version 2",
+      "Pokémon X",
+      "Pokémon Y",
+      "Pokémon Sun",
+      "Pokémon Moon",
+      "Pokémon Ultra Sun",
+      "Pokémon Ultra Moon",
+      "Pokémon Sword",
+      "Pokémon Shield",
+      "Pokémon Scarlet",
+      "Pokémon Violet",
+    ];
+    const main = p.locator(".journeyBody > .shelf .gameChoice");
+    const regional = p.locator(".regions .gameChoice");
+    const detail = p.locator(".detail");
+    assert.deepEqual(
+      await main.locator(".gameTitle").allTextContents(),
+      expected.slice(0, 27),
+    );
+    assert.deepEqual(
+      await panel.locator(".collectionHeading > span").allTextContents(),
+      ["3 entries", "24 entries"],
+    );
+    if (device !== "desktop") assert.equal(regionsLoaded, false);
+    const center = async (item) => {
+      await item.evaluate((n) =>
+        n.scrollIntoView({ block: "center", behavior: "instant" }),
+      );
+      await p.waitForTimeout(100);
+    };
+    const audit = async (selector) => {
+      if (device === "desktop")
+        assert.deepEqual(
+          (
+            await new AxeBuilder({ page: p })
+              .include(selector)
+              .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
+              .analyze()
+          ).violations.map((v) => v.id),
+          [],
+        );
+    };
+    const inspect = async (item, title, container, label) => {
+      await center(item);
+      const top = await container.evaluate((n) => n.scrollTop);
+      await item.click();
+      await detail.waitFor();
+      assert.equal(await detail.locator("h2").innerText(), title);
+      if (label) {
+        await p.waitForTimeout(330);
+        await shot(label);
+        await audit(".detail");
+      }
+      if (title === "PUBG Mobile") {
+        assert.match(
+          await detail.innerText(),
+          /Highest rank achieved: Conqueror\./,
+        );
+        assert.match(await item.innerText(), /Conqueror Achieved/);
+      }
+      if (title === "Pokémon FireRed Version") {
+        await p.goBack();
+        await detail.waitFor({ state: "detached" });
+        await p.goForward();
+        await detail.waitFor();
+      }
+      await p.keyboard.press("Escape");
+      await detail.waitFor({ state: "detached" });
+      assert.equal(await container.evaluate((n) => n.scrollTop), top);
+      assert.ok(
+        await item.evaluate((n) => n === document.activeElement),
+        title,
+      );
+    };
+    await center(main.nth(1));
+    await shot("playing");
+    for (const [i, label] of [
+      [3, "completed"],
+      [5, "elden"],
+      [8, "last"],
+      [25, "special"],
+    ]) {
+      await center(main.nth(i));
+      await shot(label);
+    }
+    for (let i = 0; i < 27; i++) {
+      if (i === 25) continue;
+      if (device === "desktop" || i === 3 || i === 11)
+        await inspect(
+          main.nth(i),
+          expected[i],
+          panel,
+          i === 3 ? "red" : i === 11 ? "pubg" : null,
+        );
+    }
+    await center(main.nth(25));
+    const mainY = await panel.evaluate((n) => n.scrollTop);
+    await main.nth(25).press("Enter");
+    const regions = p.locator(".regions");
+    await regions.waitFor();
+    await p.waitForTimeout(310);
+    assert.ok(regionsLoaded);
+    await shot("intro");
+    await audit(".regions");
+    assert.deepEqual(
+      await regional.locator(".gameTitle").allTextContents(),
+      expected.slice(27),
+    );
+    assert.ok(!(await regions.innerText()).includes("Completed"));
+    const names = [
+      "Kanto",
+      "Johto",
+      "Hoenn",
+      "Sinnoh",
+      "Unova",
+      "Kalos",
+      "Alola",
+      "Galar",
+      "Paldea",
+    ];
+    for (const [i, name] of names.entries()) {
+      const shelf = regions.locator(".shelf").nth(i);
+      assert.equal(
+        await shelf.locator("h3").textContent(),
+        "0" + (i + 1) + " / " + name,
+      );
+      await center(shelf);
+      await shot(name);
+    }
+    for (let i = 0; i < 26; i++)
+      if (device === "desktop" || !i)
+        await inspect(
+          regional.nth(i),
+          expected[i + 27],
+          regions,
+          i === 0 ? "edition" : null,
+        );
+    await p.keyboard.press("Escape");
+    await regions.waitFor({ state: "detached" });
+    assert.equal(await panel.evaluate((n) => n.scrollTop), mainY);
+    assert.ok(await main.nth(25).evaluate((n) => n === document.activeElement));
+    await panel
+      .locator(".gameArt img")
+      .evaluateAll((nodes) => Promise.all(nodes.map((n) => n.decode())));
+    assert.equal(covers.size, 5);
+    await panel.evaluate((n) => (n.scrollTop = 0));
     await shot("collection");
     await panel.evaluate((n) => (n.scrollTop = n.scrollHeight));
     await p.waitForTimeout(300);

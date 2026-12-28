@@ -147,6 +147,13 @@ The five unnumbered primary links in the fixed header and menu open numbered des
 
 ### My Gaming Journey
 
-The compact Playground card loads a separate full-screen collection when opened. Edit src/games.ts to add only confirmed titles and local cover paths under public/covers/. Use a 2:3 image that is authorized for portfolio display. No records or completion totals are published until the owner supplies titles. Recommend a Game ↗ uses #tree and the existing moderated form. Run node tests/journey.js against the production build on port 4194. It intercepts all Whisper requests.
+The compact Playground card loads a separate full-screen collection when opened. The two shelves use owner-confirmed data and calculate their own counts. See GAMES.md for the order and artwork permissions. Recommend a Game ↗ uses #tree and the existing moderated form. Run node tests/journey.js against the production build on port 4194. It intercepts all Whisper requests.
 
-Artwork provenance — public/journey.webp is a 1860 × 846 WebP encoded from an original OpenAI image generation made for this portfolio. The four visual references are Sekiro: Shadows Die Twice, Elden Ring, Red Dead Redemption 2 and Grand Theft Auto V. No publisher artwork, logos or game covers were imported. Use of the generated composition is subject to the applicable OpenAI terms. The references imply neither publisher endorsement nor completion. Track source and usage permission for each future cover separately.
+Artwork provenance — public/journey.webp is a 1860 × 846 WebP encoded from an original OpenAI image generation made for this portfolio. The four visual references are Sekiro: Shadows Die Twice, Elden Ring, Red Dead Redemption 2 and Grand Theft Auto V. No publisher artwork, logos or game covers were imported into this panorama. Use of the generated composition is subject to the applicable OpenAI terms. The references imply neither publisher endorsement nor completion. Track source and usage permission for each future cover separately.
+
+#### Updating the archive
+
+1. Edit playing or completedGames in src/games.ts in display order. Include the earliest full release year, genre, status and a short original summary. Keep a special achievement separate from campaign completion.
+2. For Pokémon, update indexByRegion and the matching title key in src/Regions.tsx. TypeScript checks the edition metadata. Only the small title index is shared with the main gallery to derive totals. Descriptions, generation, platform and region UI load on selection.
+3. For a permitted image, store a proportionally scaled WebP under public/games, add art.file and art.credit, and record source URL, authorization, notices and bytes in GAMES.md. Leave art absent when permission is unclear. Do not generate replacements. The same local file appears in the card and detail. Keep case-sensitive paths intact.
+4. Update the expected titles, counts and image checks in tests/journey.js. Build and run the test. Confirm focus and scroll restoration after Back, Forward and Escape, plus navigation to the existing Whisper Tree. The archive uses no persistence or new API.

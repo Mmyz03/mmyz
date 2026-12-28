@@ -10,6 +10,7 @@ export default function Journey() {
   const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDialogElement>(null);
+  const galleryTop = useRef(0);
   const position = useRef(0);
   const session = performance.timeOrigin;
   useLayoutEffect(() => {
@@ -24,6 +25,7 @@ export default function Journey() {
         position.current = scrollY;
         setOpen(true);
       } else if (dialog?.open) {
+        galleryTop.current = dialog.scrollTop;
         const restore = () => {
           dialog.close();
           trigger.current?.focus({ preventScroll: true });
@@ -50,7 +52,7 @@ export default function Journey() {
     if (!open) return;
     const dialog = panel.current!;
     dialog.showModal();
-    dialog.scrollTop = 0;
+    dialog.scrollTop = galleryTop.current;
     if (motion())
       dialog.animate(
         [{ transform: "translateY(100%)" }, { transform: "none" }],
@@ -60,6 +62,7 @@ export default function Journey() {
   function show() {
     if (open || document.querySelector("dialog[open]")) return;
     position.current = scrollY;
+    galleryTop.current = 0;
     window.history.pushState({ journey: session }, "");
     setOpen(true);
   }
@@ -96,7 +99,9 @@ export default function Journey() {
           className="showcase journeyDialog"
           ref={panel}
           aria-labelledby="journeyTitle"
-          onClose={() => setOpen(false)}
+          onClose={(e) => {
+            if (e.target === e.currentTarget) setOpen(false);
+          }}
           onCancel={(event) => {
             event.preventDefault();
             back();

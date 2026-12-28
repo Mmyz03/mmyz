@@ -63,3 +63,7 @@ Use 00 / About Me, 01 / Selected Work, 02 / Research, 03 / Tools and 04 / Contac
 ## Task 14 — My Gaming Journey
 
 The Playground pairs Tic-Tac-Toe with a compact, rounded panorama. Stack them at phone widths. Keep the samurai, luminous tree, rider and city car visible together. Place the serif title and invitation against the dark foreground. Hover gently enlarges the landscape and lifts the arrow. The full-screen dialog uses the existing showcase bar and motion. The gallery uses local portrait covers with a restrained Completed label and derived total. Keep the empty state honest. The recommendation action reveals the existing Whisper Tree through the shared curtain.
+
+## Task 15 — Gallery and regional view
+
+Use numbered champagne headings with computed counts and a two-column phone grid. Show the full publisher image where available. For missing artwork use numbered text entries with year and genre or platform. Preserve the dimensions of the dashboard. Details open in a compact native dialog with a sticky Close control. Pokémon opens a separate scrollable dialog with a personal introduction, nine subtly tinted headings and an always available Back button. Do not imply separate completions for paired editions. Keep reduced-motion navigation immediate.
