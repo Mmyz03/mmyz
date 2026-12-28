@@ -2,7 +2,7 @@
 
 ## Task 02 — unified hero
 
-The previous separate full-screen portrait and silver particle field are superseded. A single 100dvh hero at #top contains the entire introduction. The original WebP portrait uses public/silhouette.svg as an alpha mask. Keep its 1086 × 1448 coordinate system aligned to the full photograph if changing image sources. The face is untouched. The close portrait shows the head and upper torso. The mask fades the suit from y=1050 to y=1445 so the live particles show through the lower edge. The portrait sits above a transparent, interactive gold point cloud against warm charcoal (#141313) and bronze (#76543e). The lower edge blends to the About Me background (#101112).
+The previous separate full-screen portrait and silver particle field are superseded. A single 100dvh hero at #top contains the entire introduction. The original WebP portrait uses public/silhouette.svg as an alpha mask. Keep its 1024 × 1536 coordinate system aligned to the supplied illustration if changing image sources. The face is untouched. The illustrated portrait is framed from head to waist. The mask fades the suit from y=492 to y=697 so the live particles show through the lower edge. The portrait sits above a transparent, interactive gold point cloud against warm charcoal (#141313) and bronze (#76543e). The lower edge blends to the About Me background (#101112).
 
 Use Times New Roman, Times, serif in ivory (#fffaf1) with a sand second line (#eed4b4). On wide screens the introduction aligns with the left navigation edge beside the portrait. On portrait screens center the face above the text and darken the lower jacket for contrast. Keep only the greeting, name, designation and navigation. Omit the hero scroll indicator.
 

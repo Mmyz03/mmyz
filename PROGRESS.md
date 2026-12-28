@@ -136,3 +136,7 @@ Replaced both responsive WebP assets with the supplied blue-shirt portrait. Matc
 ## Updated suit portrait
 
 The supplied 1086 × 1448 beige suit portrait replaces the blue shirt photo. Updated the responsive WebP sources, preload, alternative text and silhouette with a soft jacket fade. Reviewed checks/suit-*.png at 1440, 1024, 768 and 390 pixels wide. Build, lint, automated tests and Chrome regressions passed.
+
+## Illustrated hero portrait
+
+Replaced the suit photograph with the supplied 1024 × 1536 illustration. Updated the responsive WebP files, preload, alternative text and SVG silhouette to frame the portrait from head to waist. Reviewed four screen sizes in checks/illustration-*.png. Build, lint, automated tests and Chrome regressions passed.

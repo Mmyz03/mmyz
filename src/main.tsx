@@ -272,9 +272,9 @@ function Hero() {
           <img
             ref={portrait}
             src="/intro.webp"
-            srcSet="/intro-small.webp 800w, /intro.webp 1086w"
+            srcSet="/intro-small.webp 800w, /intro.webp 1024w"
             sizes="100vw"
-            alt="Mohammed Mayiz Mohtesham wearing glasses, a beige suit and a pink shirt"
+            alt="Illustration of Mohammed Mayiz Mohtesham wearing sunglasses and a cream suit"
             fetchPriority="high"
           />
         </div>
