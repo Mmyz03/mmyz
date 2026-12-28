@@ -71,7 +71,13 @@ export async function navigateSection(
     return;
   const target = document.getElementById(id);
   const heading = target?.querySelector("h2");
-  if (!target || !heading || !Object.hasOwn(sections, id)) return;
+  const recommendation =
+    id === "tree" && event.currentTarget.closest(".journeyDialog");
+  if (
+    !target ||
+    (!recommendation && (!heading || !Object.hasOwn(sections, id)))
+  )
+    return;
   event.preventDefault();
   const curtain = document.querySelector<HTMLDialogElement>(".sectionCurtain")!;
   const menu = event.currentTarget.closest("dialog");
@@ -85,7 +91,8 @@ export async function navigateSection(
     if (moved) return;
     menu?.close();
     const hash = "#" + id;
-    if (location.hash !== hash) window.history.pushState(null, "", hash);
+    if (recommendation) window.history.replaceState(null, "", hash);
+    else if (location.hash !== hash) window.history.pushState(null, "", hash);
     alignSection(target!);
     moved = true;
   }
@@ -104,9 +111,11 @@ export async function navigateSection(
       move();
       return;
     }
-    title.replaceChildren(
-      ...Array.from(heading.childNodes, (n) => n.cloneNode(true)),
-    );
+    if (recommendation) title.textContent = "The Whisper Tree";
+    else
+      title.replaceChildren(
+        ...Array.from(heading!.childNodes, (n) => n.cloneNode(true)),
+      );
     curtain.showModal();
     curtain.addEventListener("cancel", finish, options);
     window.addEventListener("popstate", finish, { ...options, capture: true });

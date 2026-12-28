@@ -1,0 +1,151 @@
+.journeyCard {
+  position: relative;
+  align-self: center;
+  width: 100%;
+  aspect-ratio: 1.83;
+  min-height: 210px;
+  overflow: hidden;
+  border: 1px solid #e6bb826b;
+  border-radius: 14px;
+  background: #0c0d0c;
+  color: #fffaf1;
+  text-align: left;
+  transition:
+    border-color 0.4s,
+    box-shadow 0.4s;
+}
+.journeyCard img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: auto;
+  mask-image: linear-gradient(black 66%, transparent);
+}
+.journeyCopy {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 45px clamp(14px, 2vw, 32px) clamp(16px, 2vw, 32px);
+  background: linear-gradient(transparent, #0c0d0cdb 55%);
+  font-size: clamp(15px, 1.2vw, 18px);
+  line-height: 1.5;
+}
+.journeyCopy span {
+  display: block;
+  font-size: clamp(23px, 2vw, 30px);
+  margin-bottom: 3px;
+}
+.journeyArrow {
+  position: absolute;
+  right: 5%;
+  top: 7%;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid #fff8;
+  border-radius: 50%;
+  background: #101112aa;
+  font-size: 23px;
+}
+.journeyCard:enabled:hover,
+.journeyCard:focus-visible {
+  opacity: 1;
+  border-color: #ebc58e;
+  box-shadow: 0 12px 30px #0005;
+}
+.journeyBanner {
+  display: flex;
+  align-items: end;
+  min-height: clamp(330px, 39vw, 640px);
+  padding-block: 32px;
+  background:
+    linear-gradient(transparent 50%, #141312 99%),
+    url(/journey.webp) center top/100% auto no-repeat;
+}
+.journeyBanner h2 {
+  font-size: clamp(32px, 3.3vw, 48px);
+  margin-bottom: 0.2em;
+}
+.journeyBody {
+  padding-block: clamp(32px, 4vw, 68px) 12vh;
+}
+.collectionHeading,
+.invitation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.collectionNote,
+.invitation p {
+  margin-top: 10px;
+  color: #ded4c8;
+}
+.invitation {
+  margin-top: clamp(40px, 6vw, 88px);
+  padding-top: clamp(36px, 5vw, 72px);
+  border-top: 1px solid #fff3;
+}
+.invitation .pill {
+  white-space: nowrap;
+}
+.covers {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+  gap: 32px 22px;
+  list-style: none;
+  padding: 0;
+  margin: 32px 0;
+}
+.covers img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2/3;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.covers h4 {
+  font-size: 1.12rem;
+  font-weight: 400;
+  margin: 14px 0 2px;
+  overflow-wrap: anywhere;
+}
+.covers span,
+.collectionHeading span {
+  color: #e7caab;
+  font-size: 0.93rem;
+}
+@media (max-width: 760px) {
+  .journeyBanner {
+    min-height: calc(40vw + 130px);
+    padding-bottom: 16px;
+    background-image:
+      linear-gradient(transparent 22vw, #141312 45vw), url(/journey.webp);
+  }
+  .journeyDialog .caseBar small {
+    font-size: 12px;
+    letter-spacing: 0;
+  }
+  .covers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 14px;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .journeyCard img,
+  .journeyArrow,
+  .covers img {
+    transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .journeyCard:hover img {
+    transform: scale(1.035);
+  }
+  .journeyCard:hover .journeyArrow {
+    transform: translate(3px, -3px);
+  }
+  .covers li:hover img {
+    transform: translateY(-5px);
+  }
+}

@@ -59,3 +59,7 @@ Place Tools after Research in the fixed right-aligned links and full-screen menu
 ## Task 13 — numbered destinations
 
 Use 00 / About Me, 01 / Selected Work, 02 / Research, 03 / Tools and 04 / Contact. Numbers use 72% of the regular serif title size, champagne on charcoal and deeper gold on paper. Leave navigation unnumbered. A shared charcoal sheet with broad elliptical edges rises for 440 ms, holds for a 380 ms title fade and exits upward over 490 ms. Replace the menu behind the sheet at full cover. Reduced motion skips the curtain. Preserve manual scrolling, the entrance, the return arrow and the separate project dialogs.
+
+## Task 14 — My Gaming Journey
+
+The Playground pairs Tic-Tac-Toe with a compact, rounded panorama. Stack them at phone widths. Keep the samurai, luminous tree, rider and city car visible together. Place the serif title and invitation against the dark foreground. Hover gently enlarges the landscape and lifts the arrow. The full-screen dialog uses the existing showcase bar and motion. The gallery uses local portrait covers with a restrained Completed label and derived total. Keep the empty state honest. The recommendation action reveals the existing Whisper Tree through the shared curtain.

@@ -349,16 +349,9 @@ try {
     await p.getByText("Restart").click();
     assert.equal(await p.locator(".board button:disabled").count(), 0);
   }
-  if (await p.getByText("Resume", { exact: true }).count())
-    await p.getByText("Resume", { exact: true }).click();
-  await p.getByText("Pause", { exact: true }).click();
-  const field = p.locator(".games canvas");
-  await field.click();
-  await field.press("Enter");
-  await p.getByText("Resume", { exact: true }).click();
-  await p.locator("input[type=range]").first().fill("2");
-  await p.getByText("Reset ↻").click();
-  await p.getByText("Gravity 1×").waitFor();
+  await p.locator(".journeyCard").click();
+  await p.locator(".journeyDialog .caseBar button").click();
+  await p.locator(".journeyDialog").waitFor({ state: "hidden" });
   const send = p.getByText("Send whisper");
   await send.click();
   await p.getByText("Write a message before sending.").waitFor();
@@ -499,7 +492,9 @@ try {
   await checkHero(mobile);
   await mobile.locator(".menuBtn").tap();
   await mobile.locator('.menu a[href="#play"]').tap();
-  await mobile.locator(".games canvas").tap();
+  await mobile.locator(".journeyCard").tap();
+  await mobile.locator(".journeyDialog .caseBar button").tap();
+  await mobile.locator(".journeyDialog").waitFor({ state: "hidden" });
   await mobile.locator(".letter").tap();
   await mobile.locator(".treeDialog h3").waitFor();
   await mobile.waitForTimeout(400);

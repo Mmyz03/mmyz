@@ -361,7 +361,7 @@ try {
           failures.push(el.className || el.tagName);
       }
       for (const control of document.querySelectorAll(
-        ".games button,.games canvas,.games select,.games input,.grove form,footer span",
+        ".games button,.games select,.grove form,footer span",
       )) {
         if (control.getBoundingClientRect().right > corner.left)
           failures.push("arrow clearance " + control.tagName);

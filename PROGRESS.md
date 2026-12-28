@@ -10,7 +10,7 @@ Read AGENTS.md, MASTER_PLAN.md, DESIGN.md and this file, then check git status/h
 | 4 Projects | Verified locally | data.ts, public/heart.webp and aura.webp. All eight repositories reachable, supplied demos responded 200 including Render after retry |
 | 5 Research and skills | Verified locally | paper preview, download and category selection |
 | 6 Records | Verified locally | Resume and master prompt compared with data.ts, full page screenshots reviewed |
-| 7 Playground | Verified locally | Play.tsx, game.js, ai.js. All modes, reset, gravity controls, touch |
+| 7 Playground | Verified locally | Play.tsx, game.js, ai.js. All modes, restart, touch |
 | 8 Tree | Implemented | Public moderation and server-side Redis sessions. Hosted verification pending |
 | 9 Contact and metadata | Implemented | main.tsx, index.html, public, vite.config.js and vercel.json. Local 404 and metadata checked. Hosted routing unverified |
 | 10 QA | Verified locally | tests/, checks/. 16 viewports. Fixed hidden input, crop and headline contrast. No axe findings in selected scan |
@@ -42,7 +42,7 @@ Local Lighthouse mobile sample 94 performance, 100 accessibility, 100 best pract
 
 ## Task 04 — release preparation
 
-**Implemented** — Removed the cursor follower, styles and global pointer handler. Buttons handle their own mouse movement. Kept WebGL pointer and touch events. Moved shader setup after the initial paint, reused seed capacity on resize, lowered offscreen capture priority, stopped the idle gravity loop and inlined the small production stylesheet. Preview applies the common Vercel headers.
+**Implemented** — Removed the cursor follower, styles and global pointer handler. Buttons handle their own mouse movement. Kept WebGL pointer and touch events. Moved shader setup after the initial paint, reused seed capacity on resize, lowered offscreen capture priority, and inlined the small production stylesheet. Preview applies the common Vercel headers.
 
 **Tested locally** — npm run typecheck, npm run lint, npm test (7 reported checks including subtests), npm run integration, npm run build, npm run browser, npm audit and production-only audit passed. No known npm vulnerabilities reported.
 
@@ -140,3 +140,11 @@ The supplied 1086 × 1448 beige suit portrait replaces the blue shirt photo. Upd
 ## Illustrated hero portrait
 
 Replaced the suit photograph with the supplied 1024 × 1536 illustration. Updated the responsive WebP files, preload, alternative text and SVG silhouette to frame the portrait from head to waist. Reviewed four screen sizes in checks/illustration-*.png. Build, lint, automated tests and Chrome regressions passed.
+
+## Task 14 — My Gaming Journey
+
+Replaced the Playground simulation and all of its rendering and input code with the compact gaming card. The local original WebP (225,974 bytes) blends samurai, golden fantasy, western and urban settings. README.md records its source and usage. The lazy full-screen gallery reads src/games.ts. It contains no confirmed titles yet, so the count and covers stay hidden. Recommend a Game uses the existing curtain and #tree form without sending a message. Tic-Tac-Toe and the latest illustrated hero remain in place.
+
+Build, typecheck, lint, automated and HTTP tests, Chrome and axe regressions, all eight project cases, 17 viewport checks, navigation and collection tests passed. The section test waits for native scrollend before reversing history. Verified a populated layout with 12 intercepted test fixtures on a separate local server. Desktop, tablet and phone captures under checks/task14.html show the actual empty collection and simulated Whisper data. No hosted data changes or deployment.
+
+Alternating local Lighthouse runs compared the pre-change production output at 3280c22 with Task 14. Previous scores 95, 95, 95 and updated scores 95, 97, 95. Both medians were 95 with FCP 1.2 s, LCP 2.6 s, TBT 140 ms and CLS 0. Accessibility, best practices and SEO were 100 throughout. Benchmark indices ranged from 3291 to 3520 during this comparison. This run does not establish a speedup from removing the simulation or a hardware FPS figure.

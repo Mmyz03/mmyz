@@ -1007,40 +1007,9 @@ Test all available game modes and interactions.
 
 Provide the GitHub and original game deployment links where appropriate.
 
-### PLAYGROUND EXPERIENCE 02 — GRAVITY SIMULATOR
+### PLAYGROUND EXPERIENCE 02 — MY GAMING JOURNEY
 
-Build an original, fully functional interactive gravity simulation.
-
-Visitors should be able to:
-
-- Create particles or gravitational objects.
-- Observe attraction and orbital movement.
-- Interact with the simulation using a cursor or touch.
-- Adjust meaningful simulation parameters.
-- Pause and resume the simulation.
-- Reset the environment.
-
-Suggested controls:
-
-- Gravity strength.
-- Particle count.
-- Simulation speed.
-
-Use stable numerical integration and appropriate safeguards against invalid or unstable simulation states.
-
-Use Canvas, WebGL or another suitable rendering approach.
-
-The simulation should feel visually elegant, smooth and consistent with the portfolio.
-
-It must be a real simulation, not a prerecorded animation.
-
-Optimize the number of particles and computational workload.
-
-Pause the simulation when outside the viewport.
-
-Lazy-load it when appropriate.
-
-Ensure mobile touch controls work correctly.
+Use a compact cinematic card beside Tic-Tac-Toe. The original local panorama combines samurai, golden fantasy, western and modern urban landscapes inspired by Sekiro, Elden Ring, Red Dead Redemption 2 and GTA V. Open a lazy full-screen collection with persistent Close, Escape, history, focus and position restoration. Render only confirmed games from src/games.ts and omit totals until records exist. Use Recommend a Game ↗ to close under the curtain and navigate to the existing Whisper Tree. Never submit automatically.
 
 ---
 
@@ -1248,7 +1217,7 @@ Recommended foundation:
 - ScrollTrigger
 - Lenis
 - Three.js or appropriate WebGL utilities
-- Canvas or WebGL for gravity simulation
+- Responsive local artwork for the gaming collection
 - Vercel-compatible serverless functions
 - Upstash Redis storage and moderation
 - Playwright for browser testing
@@ -1381,7 +1350,7 @@ Target smooth 60 FPS animations on capable hardware, without guaranteeing identi
 - Minimize JavaScript bundle size.
 - Use code splitting.
 - Lazy-load heavy interactive sections.
-- Lazy-load simulations and PDF viewers.
+- Lazy-load the gaming collection and PDF viewers.
 - Optimize supplied photographs and screenshots.
 - Use responsive image sizes.
 - Prefer efficient image formats where appropriate.
@@ -1672,7 +1641,7 @@ Milestone 6:
 Experience, Education, Certifications and Achievements.
 
 Milestone 7:
-Tic-Tac-Toe integration and Gravity Simulator.
+Tic-Tac-Toe integration and My Gaming Journey.
 
 Milestone 8:
 The Whisper Tree and moderated public envelopes.
@@ -1726,8 +1695,7 @@ Verify:
 - Interactive technology selection.
 - Tic-Tac-Toe game modes.
 - Tic-Tac-Toe reset.
-- Gravity simulation controls.
-- Gravity simulation reset.
+- Gaming collection opening, closing, history and recommendation navigation.
 - Whisper Tree message validation.
 - Anonymous submission states.
 - Moderation endpoint security.

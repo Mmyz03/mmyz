@@ -147,6 +147,17 @@ try {
       );
       await shot(id);
     }
+    // Wait for native history scrolling to settle before reversing direction.
+    await p.evaluate(() => {
+      window.backSettled = false;
+      document.addEventListener(
+        "scrollend",
+        () => {
+          window.backSettled = true;
+        },
+        { once: true },
+      );
+    });
     await p.goBack();
     await p.waitForFunction(
       () =>
@@ -156,6 +167,7 @@ try {
     );
     assert.equal(new URL(p.url()).hash, "#skills");
     assert.ok((await p.locator("#skills h2").boundingBox()).y >= 56);
+    await p.waitForFunction(() => window.backSettled);
     await p.goForward();
     await p.waitForFunction(
       () =>

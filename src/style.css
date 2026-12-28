@@ -469,19 +469,9 @@ select {
 .board .win {
   color: #ffce8a;
 }
-.games p {
+.games > div > p {
   font-size: 0.88rem;
   margin-top: 16px;
-}
-.games canvas {
-  width: 100%;
-  display: block;
-  cursor: crosshair;
-}
-input[type="range"] {
-  accent-color: #ffce8a;
-  display: block;
-  max-width: 100%;
 }
 .defer {
   min-height: 500px;
