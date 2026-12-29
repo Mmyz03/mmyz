@@ -2,42 +2,6 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { volumes } from "./data";
 import "./books.css";
 
-const insignia = [
-  "M12 26h40v26H12z M24 26v-7h16v7 M12 31q20 12 40 0 M29 35h6v6h-6z",
-  "M32 5l5 22 22 5-22 5-5 22-5-22-22-5 22-5z M32 5v54M5 32h54 M16 16l7 7m18 18 7 7m0-32-7 7M23 41l-7 7",
-  "M5 27l27-13 27 13-27 13z M16 33v12q16 10 32 0V33 M55 29v15l-2 5h4l-2-5",
-  "M32 10l5 4 7 1 1 6 4 6-4 6-1 6-7 1-5 4-5-4-7-1-1-6-4-6 4-6 1-6 7-1z M24 40l-5 16 9-5 4 6 5-16 6 15-2-17 M25 27l5 5 9-10",
-];
-function Seal({ index }: { index: number }) {
-  return (
-    <svg
-      viewBox="0 0 84 84"
-      aria-hidden="true"
-      fill="none"
-      stroke="currentColor"
-    >
-      <circle cx="42" cy="42" r="40" strokeDasharray="1 3" />
-      <circle cx="42" cy="42" r="36" />
-      <path
-        d={insignia[index]}
-        transform="translate(10 10)"
-        strokeWidth="1.6"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-function Cover({ index }: { index: number }) {
-  return (
-    <span className="binding">
-      <span className="gilt">
-        <Seal index={index} />
-        <span>{volumes[index][0]}</span>
-        <i aria-hidden="true">✦</i>
-      </span>
-    </span>
-  );
-}
 const reduced = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
 function Volume({ index }: { index: number }) {
   const [title, ...entries] = volumes[index];
@@ -50,7 +14,10 @@ function Volume({ index }: { index: number }) {
   const [page, setPage] = useState(0);
   const [single, setSingle] = useState(false);
   const step = single ? 1 : 2;
-  const pages = !single && entries.length % 2 ? [null, ...entries] : entries;
+  const rows = entries.map((item) => [item]);
+  const pages = single
+    ? rows
+    : [null, ...(entries.length === 2 ? [entries] : rows)];
   useLayoutEffect(() => {
     const small = matchMedia("(max-width:720px)");
     function resize() {
@@ -68,66 +35,101 @@ function Volume({ index }: { index: number }) {
       lid = cover.current!,
       button = trigger.current!;
     if (dialog.classList.contains("moving")) return;
+    const spine = button.querySelector(".spine")!;
+    const source = spine.getBoundingClientRect();
     if (!closing) {
       dialog.showModal();
       button.style.opacity = "0";
     }
     dialog.classList.add("moving");
     if (!reduced()) {
-      const a = button.getBoundingClientRect(),
-        b = lid.getBoundingClientRect();
-      const start =
-        "translate(" +
-        (a.x - b.x) +
-        "px," +
-        (a.y - b.y) +
-        "px) scale(" +
-        a.width / b.width +
-        "," +
-        a.height / b.height +
-        ")";
+      // Both the spine and cover pivot around the same vertical hinge.
+      const face = lid.getBoundingClientRect();
+      const scale = source.height / face.height;
+      const side = book.querySelector<HTMLElement>(".flyingSpine")!;
+      side.style.width = source.width / scale + "px";
+      side.style.fontSize =
+        parseFloat(getComputedStyle(spine).fontSize) / scale + "px";
+      const x = source.right - face.left,
+        y = source.top - face.top;
+      const pose = (dx: number, dy: number, s: number) =>
+        `translate(${dx}px,${dy}px) scale(${s})`;
       const options: KeyframeAnimationOptions = {
-        duration: 850,
-        easing: "cubic-bezier(.32,.02,.24,1)",
+        duration: 1380,
         direction: closing ? "reverse" : "normal",
+        easing: "cubic-bezier(.38,.02,.26,1)",
       };
+      const spread = book.querySelector(".spread")!;
       const animations = [
         book.animate(
           [
-            { transform: start },
-            { transform: "none", offset: 0.73 },
+            { transform: pose(x, y, scale) },
+            { transform: pose(x, y - 14, scale * 1.04), offset: 0.16 },
+            {
+              transform: pose(
+                single ? 0 : -face.width * 0.21,
+                y * 0.2,
+                scale * 0.3 + 0.7,
+              ),
+              offset: 0.53,
+            },
+            { transform: "none", offset: 0.9 },
             { transform: "none" },
+          ],
+          options,
+        ),
+        side.animate(
+          [
+            { transform: "rotateY(0deg)", opacity: 1 },
+            { transform: "rotateY(0deg)", opacity: 1, offset: 0.16 },
+            { transform: "rotateY(-90deg)", opacity: 1, offset: 0.53 },
+            { transform: "rotateY(-90deg)", opacity: 0, offset: 0.56 },
+            { opacity: 0, transform: "rotateY(-90deg)" },
           ],
           options,
         ),
         lid.animate(
           [
-            { transform: "rotateY(0deg)", opacity: 1, offset: 0 },
-            { transform: "rotateY(0deg)", opacity: 1, offset: 0.45 },
-            { transform: "rotateY(-168deg)", opacity: 1, offset: 0.92 },
-            { transform: "rotateY(-180deg)", opacity: 0 },
+            { transform: "rotateY(90deg)" },
+            { transform: "rotateY(90deg)", offset: 0.16 },
+            { transform: "rotateY(0deg)", offset: 0.53 },
+            { transform: "rotateY(0deg)", offset: 0.59 },
+            { transform: "rotateY(-90deg)", offset: 0.795 },
+            { transform: "rotateY(-180deg)" },
           ],
           options,
         ),
-        book
-          .querySelector(".spread")!
-          .animate(
-            [
-              { opacity: 0 },
-              { opacity: 0, offset: 0.4 },
-              { opacity: 1, offset: 0.64 },
-              { opacity: 1 },
-            ],
-            options,
-          ),
+        spread.animate(
+          [
+            { opacity: 0 },
+            { opacity: 0, offset: 0.52 },
+            { opacity: 1, offset: 0.59 },
+            { opacity: 1 },
+          ],
+          options,
+        ),
         dialog.animate(
           [
             { backgroundColor: "transparent" },
+            { backgroundColor: "rgba(12,10,9,.8)", offset: 0.65 },
             { backgroundColor: "rgba(12,10,9,.8)" },
           ],
           options,
         ),
       ];
+      if (!single)
+        animations.push(
+          spread
+            .querySelector(".leaf")!
+            .animate(
+              [
+                { transform: "rotateY(90deg)" },
+                { transform: "rotateY(90deg)", offset: 0.795 },
+                { transform: "rotateY(0deg)" },
+              ],
+              options,
+            ),
+        );
       await Promise.allSettled(animations.map((a) => a.finished));
     }
     dialog.classList.remove("moving");
@@ -152,23 +154,25 @@ function Volume({ index }: { index: number }) {
     setPage(next);
   }
   function renderPages(start: number) {
-    return pages.slice(start, start + step).map((item, i) => (
+    return pages.slice(start, start + step).map((items, i) => (
       <div className="leaf" key={i}>
-        {item ? (
+        {items ? (
           <>
-            <small>{title}</small>
-            <div className="entry">
-              <em>{item[0]}</em>
-              <h3>{item[1]}</h3>
-              {item[2] && <p>{item[2]}</p>}
-            </div>
-            <span>{start + i + 1}</span>
+            {single && start === 0 ? (
+              <div className="mobileTitle">{title}</div>
+            ) : (
+              <small>{title}</small>
+            )}
+            {items.map((item) => (
+              <div className="entry" key={item[1]}>
+                <em>{item[0]}</em>
+                <h3>{item[1]}</h3>
+                {item[2] && <p>{item[2]}</p>}
+              </div>
+            ))}
           </>
         ) : (
-          <div className="frontispiece">
-            <Seal index={index} />
-            {title}
-          </div>
+          <div className="frontispiece">{title}</div>
         )}
       </div>
     ));
@@ -181,7 +185,7 @@ function Volume({ index }: { index: number }) {
         aria-haspopup="dialog"
         onClick={() => move()}
       >
-        <Cover index={index} />
+        <span className="spine">{title}</span>
       </button>
       <dialog
         ref={reader}
@@ -238,8 +242,11 @@ function Volume({ index }: { index: number }) {
               </div>
             )}
           </div>
+          <span className="spine flyingSpine" aria-hidden="true">
+            {title}
+          </span>
           <div className="lid" aria-hidden="true" ref={cover}>
-            <Cover index={index} />
+            {title}
           </div>
         </div>
         <div className="pagination">
@@ -250,10 +257,7 @@ function Volume({ index }: { index: number }) {
           >
             ←
           </button>
-          <span>
-            {page + 1}
-            {!single && " – " + (page + 2)} / {pages.length}
-          </span>
+          <span aria-live="polite">{page / step + 1}</span>
           <button
             aria-label="Next page"
             aria-disabled={page + step >= pages.length}

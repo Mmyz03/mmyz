@@ -33,9 +33,10 @@ try {
     await p
       .locator("#experience")
       .evaluate((el) => el.scrollIntoView({ behavior: "instant" }));
+    if (height > 700) await p.locator(".board").waitFor();
     await p.waitForTimeout(600);
     const shot = (name) =>
-      p.screenshot({ path: "checks/task24-" + device + "-" + name + ".png" });
+      p.screenshot({ path: "checks/task25-" + device + "-" + name + ".png" });
     await shot("shelf");
     if (device === "desktop" || device === "mobile")
       await p.emulateMedia({ reducedMotion: "no-preference" });
@@ -66,8 +67,17 @@ try {
         await p.waitForTimeout(250);
         await shot("open");
       }
+      if (!mobile)
+        assert.equal(
+          await reader.locator(".frontispiece").innerText(),
+          await button.innerText(),
+        );
       let count = 0;
       for (let turns = 0; turns < 4; turns++) {
+        assert.equal(
+          await reader.locator(".pagination span").innerText(),
+          String(turns + 1),
+        );
         count += await reader.locator(".spread .entry").count();
         assert.ok(
           await reader

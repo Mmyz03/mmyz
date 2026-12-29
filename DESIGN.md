@@ -97,3 +97,7 @@ Project, game, research and social actions keep their typography and ease back o
 ## Task 24 — Experience bookshelf and layout stability
 
 Experience uses four embossed hardcovers on walnut shelves. Forest, burgundy, navy and brown covers pair gilt rules with line emblems. Open from the selected cover into a dimmed, cream spread. Single pages replace spreads at 720px and below. Keep the page stack scrollable on short displays. Reserve the root gutter through dialog transitions and let only the curtain extend across the track.
+
+## Task 25 — Book spines and opening motion
+
+Task 25 supersedes the front-facing covers. Four closely spaced leather spines vary in height and thickness on one walnut shelf. Gold rules cross the raised bands. Move the selected spine and front board around a shared hinge, then swing the cover open. Reverse that motion on close. Center the title on the first left page opposite the first entry. At 720px and below, put the title above the first entry on a single page.

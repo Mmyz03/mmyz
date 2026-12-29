@@ -2019,3 +2019,7 @@ Use plain external action links with mouse-only attraction. Share the magnetic m
 ## Task 24 — Experience bookshelf and layout stability
 
 Keep Experience, Leadership Activities, Education and Certifications together in the bookshelf. Preserve the existing content and navigation. Support a reversible cover animation, keyboard and swipe page turns, and immediate reduced-motion operation. Verify stable page, navigation and Contact canvas dimensions during modal and curtain transitions.
+
+## Task 25 — Book spines and opening motion
+
+Keep the Experience shelf in one row at every width. Use the measured spine position for reversible 3D opening. Retain all 11 entries, with both certifications on the first right page on desktop. Number each displayed spread once.

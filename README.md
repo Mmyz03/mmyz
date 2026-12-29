@@ -169,3 +169,7 @@ After building, run node tests/work.js to check the destinations and styling of 
 ## Task 24 — Experience bookshelf and layout stability
 
 Under Experience, select a cover to read its entries. Turn pages with the controls, horizontal swipes or Left and Right. Close with Escape, the × button or the dimmed background. After npm run build, run node tests/books.js for desktop, touch and reduced-motion checks and node tests/sections.js for navigation and scrollbar stability.
+
+## Task 25 — Book spines and opening motion
+
+Select a vertical book spine to start reading immediately. The number between the arrows identifies the current spread. Narrow screens display one page at a time.

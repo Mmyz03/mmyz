@@ -228,3 +228,9 @@ TypeScript, ESLint, automated tests, isolated integration, build and all seven C
 Reused all 11 entries in four hardcover books. Added reversible opening, page turns, touch swipes, keyboard navigation, focus return and reduced motion. Replaced per-dialog root padding and the intro height override with a measured stable gutter and a legacy fallback. The curtain covers the reserved strip. The Contact canvas and navigation kept their widths throughout the tested menu and curtain phases.
 
 TypeScript, ESLint, unit tests, isolated integration, production build, all seven existing Chrome suites and tests/books.js passed. Reviewed checks/task24-desktop-shelf.png, checks/task24-desktop-entries.png, checks/task24-mobile-shelf.png and checks/task24-mobile-open.png. Mobile Lighthouse measured 90 performance, 100 accessibility, 100 best practices and 100 SEO. LCP was 2.6 s, total blocking time 260 ms and CLS zero.
+
+## Task 25 — Spine-facing bookshelf
+
+Four textured spines share one shelf. The measured spine and front board rotate around a common hinge before the book opens. Closing reverses the sequence. The first spread pairs the title with content, and phones show the title above the first entry. Each visible spread has one sequential number. Preserved all 11 entries.
+
+TypeScript build, ESLint, unit tests, isolated integration and all eight Chrome suites passed after rerunning timing-sensitive tests sequentially. Chrome measured CLS 0 and the automated accessibility scan returned no violations. Reviewed checks/task25-desktop-shelf.png, task25-mobile-shelf.png, opening frames and the first and subsequent spreads.

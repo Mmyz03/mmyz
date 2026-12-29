@@ -72,3 +72,7 @@ Keep external action links free of underlines, borders and decorative arrows. Re
 ## Task 24 — Experience bookshelf and layout stability
 
 Keep the 11 original entries in src/data.ts and the #experience navigation target. Use native modal book readers with focus return, touch, arrow keys and reduced motion. Reserve the measured root scrollbar gutter across all dialogs. Run node tests/books.js and node tests/sections.js after building.
+
+## Task 25 — Book spines and opening motion
+
+Keep all four titles vertical on one shelf. Open each book directly to its first entry. Display only one sequential number between the arrows, starting at 1.
