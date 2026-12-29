@@ -103,15 +103,6 @@ export default function SelectedWork() {
                 onClick={(e) => open(name, e.currentTarget)}
               >
                 <span>{name}</span>
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 32 32"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                >
-                  <path d="M5 27 26 6M6 6h20v20" />
-                </svg>
               </button>
             </li>
           ))}

@@ -36,16 +36,7 @@
   scroll-margin-top: 90px;
   transition:
     color 0.35s,
-    transform 0.45s cubic-bezier(0.2, 0.8, 0.3, 1);
-}
-.workList svg {
-  width: 0.48em;
-  flex: none;
-  color: #856037;
-  transition: transform 0.4s;
-}
-.workList li:nth-child(even) svg {
-  order: -1;
+    translate 0.25s cubic-bezier(0.2, 0.8, 0.3, 1);
 }
 .workList li.reveal {
   animation: workReveal 0.8s cubic-bezier(0.18, 0.75, 0.24, 1) both;
@@ -59,14 +50,6 @@
 #projects button:is(:hover, :focus-visible) {
   opacity: 1;
   color: #855122;
-}
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .workList button:hover {
-    transform: translateX(calc(var(--side) * -9px)) scale(1.012);
-  }
-  .workList button:hover svg {
-    transform: translate(12%, -17%) rotate(10deg);
-  }
 }
 .workList button:active {
   color: #542f14;

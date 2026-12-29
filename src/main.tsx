@@ -13,7 +13,7 @@ import { SectionTitle, navigateSection, alignSection } from "./sections";
 import ContactTree from "./ContactTree";
 import "./style.css";
 import Field from "./Field";
-import { magnetic } from "./magnetic";
+import { installMagnetism } from "./magnetic";
 import { person, skills, history } from "./data";
 import SelectedWork from "./SelectedWork";
 const Play = lazy(() => import("./Play"));
@@ -39,7 +39,7 @@ function Out({
 }) {
   return (
     <a href={url} aria-label={label} target="_blank" rel="noopener noreferrer">
-      {children} ↗
+      {children}
     </a>
   );
 }
@@ -51,7 +51,7 @@ function ResumeLink({ onClick }: { onClick?: () => void }) {
       rel="noopener noreferrer"
       onClick={onClick}
     >
-      Résumé ↗
+      Résumé
     </a>
   );
 }
@@ -59,16 +59,17 @@ function Resume() {
   return (
     <a
       className="pill magnet"
-      {...magnetic}
+
       href={person.resume}
       target="_blank"
       rel="noopener noreferrer"
     >
-      View Résumé ↗
+      View Résumé
     </a>
   );
 }
 function Hero() {
+  useEffect(installMagnetism, []);
   const [field] = useState(() => {
     let ready!: () => void;
     const firstFrame = new Promise<void>((resolve) => {
@@ -86,6 +87,7 @@ function Hero() {
     // Reserve only an actual scrollbar. Overlay scrollbars need no extra space.
     const root = document.documentElement;
     const gutter = window.innerWidth - root.clientWidth;
+    root.style.setProperty("--gallery-gutter", gutter ? "stable" : "auto");
     root.style.setProperty("--scrollbar-width", gutter + "px");
     if (!show) return;
     const curtain = dialog.current!;
@@ -196,15 +198,40 @@ function Hero() {
     return () => observer.disconnect();
   }, []);
   const menu = useRef<HTMLDialogElement>(null);
+  const [expanded, setExpanded] = useState(false);
+  function openMenu() {
+    const d = menu.current!;
+    const atEnd =
+      scrollY + innerHeight >= document.documentElement.scrollHeight - 1;
+    const active = atEnd
+      ? links.at(-1)
+      : links
+          .filter(
+            ([, id]) =>
+              document.getElementById(id)!.getBoundingClientRect().top <=
+              Math.min(100, innerHeight * 0.2),
+          )
+          .at(-1);
+    d.querySelector("[aria-current]")?.removeAttribute("aria-current");
+    if (active)
+      d.querySelector('a[href="#' + active[1] + '"]')?.setAttribute(
+        "aria-current",
+        "location",
+      );
+    setExpanded(true);
+    d.showModal();
+    d.querySelector(".panelBody")!.scrollTop = 0;
+  }
   function close() {
     const d = menu.current!;
+    if (d.classList.contains("closing")) return;
     d.classList.add("closing");
     setTimeout(
       () => {
         d.close();
         d.classList.remove("closing");
       },
-      matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 240,
+      matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 360,
     );
   }
   return (
@@ -224,7 +251,7 @@ function Hero() {
               <span key={g}>{g}</span>
             ))}
           </div>
-          <button onClick={() => skip.current()}>Skip intro ↗</button>
+          <button onClick={() => skip.current()}>Skip intro</button>
         </dialog>
       )}
       <nav ref={navigationBar} aria-label="Main">
@@ -247,8 +274,16 @@ function Hero() {
           ),
         )}
         <ResumeLink />
-        <button className="menuBtn" onClick={() => menu.current?.showModal()}>
-          Menu <i />
+        <button
+          className="menuBtn"
+          aria-label="Open menu"
+          aria-haspopup="dialog"
+          aria-expanded={expanded}
+          aria-controls="siteMenu"
+          onClick={openMenu}
+        >
+          {" "}
+          <i />
         </button>
       </nav>
       <button
@@ -299,6 +334,11 @@ function Hero() {
       </dialog>
       <dialog
         ref={menu}
+        id="siteMenu"
+        onClose={() => setExpanded(false)}
+        onClick={(e) => {
+          if (e.target === e.currentTarget) close();
+        }}
         className="menu"
         aria-label="Navigation"
         onCancel={(e) => {
@@ -306,18 +346,22 @@ function Hero() {
           close();
         }}
       >
-        <div className="wrap">
-          <button onClick={() => close()}>Close ×</button>
-          {links.map(([l, h]) => (
-            <a
-              key={h}
-              href={"#" + h}
-              onClick={(e) => void navigateSection(e, h)}
-            >
-              {l} ↘
-            </a>
-          ))}
-          <ResumeLink onClick={() => close()} />
+        <button className="menuClose" aria-label="Close menu" onClick={close}>
+          <i />
+        </button>
+        <div className="panelBody">
+          <div className="panelLinks">
+            {links.map(([l, h]) => (
+              <a
+                key={h}
+                href={"#" + h}
+                onClick={(e) => void navigateSection(e, h)}
+              >
+                {l}
+              </a>
+            ))}
+            <ResumeLink onClick={close} />
+          </div>
         </div>
       </dialog>
     </>
@@ -379,7 +423,7 @@ function Skills() {
           <a href={"#" + project.replace(" ", "-")}>
             Related project
             <br />
-            {project} ↗
+            {project}
           </a>
           {nodes.map((n, i) => (
             <span
@@ -511,7 +555,7 @@ function Portfolio() {
           </h2>
           <p>Let's work together.</p>
           <a className="email" href={"mailto:" + person.email}>
-            {person.email} ↗
+            {person.email}
           </a>
           <div className="actions">
             <Out url={person.github}>GitHub</Out>

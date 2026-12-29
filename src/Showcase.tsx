@@ -61,11 +61,11 @@ export default function Showcase({ name }: { name: ProjectName }) {
             target="_blank"
             rel="noopener noreferrer"
           >
-            GitHub Repository ↗
+            GitHub Repository
           </a>
           {project.live && (
             <a href={project.live} target="_blank" rel="noopener noreferrer">
-              Live Demo ↗
+              Live Demo
             </a>
           )}
         </div>

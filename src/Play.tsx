@@ -79,14 +79,14 @@ function Board() {
           target="_blank"
           rel="noopener noreferrer"
         >
-          GitHub ↗
+          GitHub
         </a>
         <a
           target="_blank"
           rel="noopener noreferrer"
           href="https://ttt-ai-ten.vercel.app/"
         >
-          Original game ↗
+          Original game
         </a>
       </div>
     </div>

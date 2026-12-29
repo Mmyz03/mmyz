@@ -54,11 +54,11 @@ The Whisper Tree returns as a quiet silhouette on charcoal in Contact. Branches 
 
 ## Task 12 — Tools and résumé navigation
 
-Place Tools after Research in the fixed right-aligned links and full-screen menu. Match the constellation heading. Keep a single row with fluid gaps at 980px and above and the existing menu-only navigation at smaller widths. Give #skills 20px of scroll margin in addition to section padding for the 56px bar.
+Place Tools after Research in the fixed right-aligned links and right-side panel. Match the constellation heading. Keep a single row with fluid gaps at 980px and above and the existing menu-only navigation at smaller widths. Give #skills 20px of scroll margin in addition to section padding for the 56px bar.
 
 ## Task 19 — Section navigation
 
-Use unnumbered headings and curtains. Ease the sheet in over 560 ms. Fade the title in for 200 ms, hold at full opacity for 1000 ms, then fade out for 200 ms. Ease the sheet out over 600 ms. Change destinations only under full cover. Reserve the actual scrollbar width while locked. Reduced motion bypasses the sheet.
+Use unnumbered headings and curtains. Ease the sheet in over 560 ms. Fade the title in for 200 ms, hold at full opacity for 800 ms, then fade out for 200 ms. Ease the sheet out over 600 ms. Change destinations only under full cover. Reserve the actual scrollbar width while locked. Reduced motion bypasses the sheet.
 
 ## Task 14 — My Gaming Journey
 
@@ -81,3 +81,7 @@ Keep the four active covers in one desktop row and two columns on smaller screen
 Use the full gaming setup in the dashboard button and collection banner. Pulse the controller and monitor light gently. Limit pointer movement to lighting and dust. Keep the plants and desk still. Game cards show titles without status labels. Regional cards retain platform and year.
 
 The Fun Side gives the dashboard 64% of the laptop grid when the board has room and the full content width on phones. Keep the original setup proportions, lighting and dust. Contact opens with “Let's work together.”
+
+## Task 20 — Navigation and interactions
+
+Center the champagne dot and curtain title as one group. Use a 48px circular menu control and a charcoal panel that slides in from the right over 360 ms. The panel takes 38% of desktop width and uses a scrollable list on short screens. A dot marks the current destination and follows hover or keyboard focus. Keep mouse attraction within 4px per axis. Social links are plain text and the rounded View Résumé and Send Whisper buttons retain their contrasting fills.

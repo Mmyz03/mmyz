@@ -56,7 +56,7 @@ export default function Collection() {
           href="#tree"
           onClick={(e) => void navigateSection(e, "tree")}
         >
-          Recommend a Game ↗
+          Recommend a Game
         </a>
       </div>
     </div>

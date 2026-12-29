@@ -245,6 +245,9 @@ try {
   await p.locator(".intro").waitFor({ state: "detached" });
   await checkHero(p);
 
+  await p
+    .locator("#about")
+    .evaluate((n) => n.scrollIntoView({ behavior: "instant" }));
   await p.locator(".menuBtn").click();
   await p.keyboard.press("Escape");
   await p.locator(".menu").waitFor({ state: "hidden" });
@@ -331,7 +334,7 @@ try {
     .evaluateAll((list) => list.map((a) => a.hash)))
     assert.equal(await p.locator(href).count(), 1);
   assert.equal(await p.locator("a[download]").count(), 0);
-  assert.equal(await p.getByText("View Résumé ↗", { exact: true }).count(), 1);
+  assert.equal(await p.getByText("View Résumé", { exact: true }).count(), 1);
   await p.emulateMedia({ reducedMotion: "no-preference" });
   await p.locator("#contact .magnet").hover();
   assert.notEqual(
@@ -358,7 +361,7 @@ try {
   await p.locator(".journeyCard").click();
   await p.locator(".journeyDialog .caseBar button").click();
   await p.locator(".journeyDialog").waitFor({ state: "hidden" });
-  const send = p.getByText("Send whisper");
+  const send = p.getByText("Send Whisper");
   await send.click();
   await p.getByText("Write a message before sending.").waitFor();
   await p

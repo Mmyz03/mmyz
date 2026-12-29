@@ -33,13 +33,15 @@ try {
     assert.equal(await p.locator("[download]").count(), 0);
     assert.deepEqual(
       await p.locator("#research .actions a").allTextContents(),
-      ["View Research Paper ↗"],
+      ["View Research Paper"],
     );
     for (const [selector, name] of [
       ["#research .actions a", "Research_Paper.pdf"],
       ["nav a[href$='.pdf']", "Mayiz-Mohtesham-Resume.pdf"],
       ["#contact .pill", "Mayiz-Mohtesham-Resume.pdf"],
     ]) {
+      if (selector.startsWith("nav"))
+        await p.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
       const target = url + name;
       const link = p.locator(selector);
       assert.equal(await link.getAttribute("target"), "_blank");
@@ -96,8 +98,8 @@ try {
   const title = "Tools";
   assert.equal(await p.locator("#skills h2").textContent(), "Tools");
   assert.deepEqual(
-    (await p.locator("nav a:not(.logo),nav button").allTextContents()).map(
-      (text) => text.trim(),
+    (await p.locator("nav a:not(.logo)").allTextContents()).map((text) =>
+      text.trim(),
     ),
     [
       "About",
@@ -107,14 +109,13 @@ try {
       "The Fun Side",
       "Whisper Tree",
       "Contact",
-      "Résumé ↗",
-      "Menu",
+      "Résumé",
     ],
   );
   async function checkTools(page, device) {
     const capture = (part) =>
       page.screenshot({
-        path: "checks/task12-" + device + "-" + part + ".png",
+        path: "checks/task20-" + device + "-" + part + ".png",
       });
     await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
     await page.locator("nav .logo").waitFor();
@@ -122,10 +123,30 @@ try {
     await capture("header");
     const mobile = device === "mobile";
     const activate = (el) => (mobile ? el.tap() : el.click());
+    assert.equal(
+      await page.locator(".menuBtn").isVisible(),
+      device !== "desktop",
+    );
+    if (!mobile)
+      await page
+        .locator("#about")
+        .evaluate((n) => n.scrollIntoView({ behavior: "instant" }));
     await activate(page.locator(".menuBtn"));
     const link = page.locator('.menu a[href="#skills"]');
-    assert.equal(await link.textContent(), title + " ↘");
+    assert.equal(await link.textContent(), title);
     await page.waitForTimeout(450);
+    const box = await page.locator(".menu").boundingBox();
+    assert.ok(Math.abs(box.x + box.width - page.viewportSize().width) < 1);
+    if (!mobile) {
+      assert.ok(
+        Math.abs(box.width - Math.max(360, page.viewportSize().width * 0.38)) <
+          1,
+      );
+      assert.equal(
+        await page.locator(".menu a[aria-current]").textContent(),
+        "About",
+      );
+    }
     await capture("menu");
     await activate(link);
     await page.locator(".menu").waitFor({ state: "hidden" });
@@ -161,6 +182,7 @@ try {
   }
   await checkTools(p, "desktop");
   for (const id of ["about", "projects", "skills", "contact", "research"]) {
+    await p.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
     await p.locator('nav [href="#' + id + '"]').click();
     await p.waitForFunction((id) => location.hash === "#" + id, id);
     assert.ok(
@@ -204,11 +226,11 @@ try {
   ];
   const contact = p.locator("#contact .actions a");
   assert.deepEqual(await contact.allTextContents(), [
-    "GitHub ↗",
-    "LinkedIn ↗",
-    "Instagram ↗",
-    "Discord ↗",
-    "View Résumé ↗",
+    "GitHub",
+    "LinkedIn",
+    "Instagram",
+    "Discord",
+    "View Résumé",
   ]);
   assert.equal(
     await p.locator("footer .farewell").textContent(),
@@ -320,6 +342,7 @@ try {
       await settle();
       if (
         getComputedStyle(greeting).visibility !== "visible" ||
+        JSON.stringify(positions()) !== JSON.stringify(start) ||
         getComputedStyle(arrow).visibility !== "visible"
       )
         failures.push("partial hero");
@@ -338,7 +361,8 @@ try {
         await settle();
         if (
           getComputedStyle(greeting).visibility !== "hidden" ||
-          JSON.stringify(positions()) !== JSON.stringify(start)
+          tools.offsetWidth ||
+          !bar.querySelector(".menuBtn").offsetWidth
         )
           failures.push("greeting or alignment " + el.id);
         const a = arrow.getBoundingClientRect();
@@ -350,7 +374,7 @@ try {
           failures.push("floating arrow " + el.id);
         if (
           bar.getBoundingClientRect().top !== 0 ||
-          document.elementFromPoint(innerWidth / 2, 20)?.closest("nav") !== bar
+          !bar.classList.contains("pastHero")
         )
           failures.push("bar " + el.id);
         if (
@@ -470,7 +494,7 @@ try {
   await checkTools(phone, "mobile");
   await phone.locator(".menuBtn").tap();
   const resume = phone.locator('.menu a[href$=".pdf"]');
-  assert.equal(await resume.textContent(), "Résumé ↗");
+  assert.equal(await resume.textContent(), "Résumé");
   const [viewer] = await Promise.all([
     phone.waitForEvent("popup"),
     resume.tap(),

@@ -9,7 +9,7 @@ Keep the fixed navigation transparent at the hero and compact with charcoal blur
 
 ## Task 08 — greeting, footer and floating navigation
 
-The greeting stays visible until the hero fully exits. Preserve fixed right-side link placement as the greeting fades. Keep the footer limited to the exact right-aligned 400-weight farewell. All four profile links belong in Contact. Keep a single accessible fixed arrow outside the footer. Hide it at the top and under dialogs, respect safe areas and reduced motion, and return focus to the hero without restarting the entrance.
+The greeting stays visible until the hero fully exits. Switch to the compact button when the greeting leaves view. Keep the footer limited to the exact right-aligned 400-weight farewell. All four profile links belong in Contact. Keep a single accessible fixed arrow outside the footer. Hide it at the top and under dialogs, respect safe areas and reduced motion, and return focus to the hero without restarting the entrance.
 
 ## Task 09 — Selected Work
 
@@ -21,9 +21,9 @@ Use Times New Roman, Times, serif throughout, including controls and the 404. Ke
 
 ## Task 12 — Tools and résumé navigation
 
-Keep Tools between Research and Contact in the persistent header. Reuse the section title in the full-screen menu. Preserve #skills, the interactive constellation and mobile menu behavior.
+Keep Tools between Research and Contact in the persistent header. Reuse the section title in the right-side panel. Preserve #skills, the interactive constellation and mobile menu behavior.
 
-Omit the hero scroll cue and About Me résumé button. Place Résumé ↗ between Contact and Menu and in the full-screen menu. Open the unchanged PDF in a new tab and retain View Résumé ↗ in Contact.
+Omit the hero scroll cue and About Me résumé button. Place Résumé after Contact and in the right-side panel. Open the unchanged PDF in a new tab and retain View Résumé in Contact.
 
 ## Task 13 — section navigation
 
@@ -51,4 +51,8 @@ Use the supplied setup for Beyond Code & Reality. Keep ambient effects local to 
 
 ## Task 19 — Navigation and sizing
 
-Keep the one-second title hold separate from both fades. Prevent modal scrollbar changes from resizing content. Verify classic and overlay scrollbars, touch, reduced motion, hero focus and the unnumbered gallery shelves.
+Keep the title hold separate from both fades. Prevent modal scrollbar changes from resizing content. Verify classic and overlay scrollbars, touch, reduced motion, hero focus and the unnumbered gallery shelves.
+
+## Task 20 — Navigation and interactions
+
+Use the desktop link row over the hero and the circular menu beyond it. Below 980px keep the menu available throughout. Preserve native dialog focus, Escape, the active section dot and the 800 ms curtain hold. Keep decorative arrows off links. Reserve gallery scrollbar space during nested dialogs and keep game art stationary. Enable magnetic movement only for a fine mouse pointer with motion allowed.

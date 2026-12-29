@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, useMemo, type ReactNode } from "react";
-import { magnetic } from "./magnetic";
+
 function canopy() {
   let seed = 77;
   function random() {
@@ -252,8 +252,8 @@ export default function Tree() {
         />
         <div className="tools">
           <span>{message.length} / 500</span>
-          <button disabled={busy} className="pill magnet" {...magnetic}>
-            {busy ? "Sending…" : "Send whisper ↑"}
+          <button disabled={busy} className="pill magnet">
+            {busy ? "Sending…" : "Send Whisper"}
           </button>
         </div>
         <div role="status">{status}</div>

@@ -105,7 +105,7 @@ export async function navigateSection(
       move();
       return;
     }
-    title.textContent = sections[id];
+    title.textContent = id === "about" ? "About" : sections[id];
     curtain.showModal();
     curtain.addEventListener("cancel", finish, options);
     window.addEventListener("popstate", finish, { ...options, capture: true });
@@ -129,7 +129,7 @@ export async function navigateSection(
     if (events.signal.aborted) return;
     move();
     const fade = 200,
-      hold = 1000,
+      hold = 800,
       duration = 2 * fade + hold;
     await title.animate(
       [

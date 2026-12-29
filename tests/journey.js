@@ -60,7 +60,7 @@ try {
     const card = p.locator(".journeyCard");
     const panel = p.locator(".journeyDialog");
     const shot = (label) =>
-      p.screenshot({ path: "checks/task19-" + device + "-" + label + ".png" });
+      p.screenshot({ path: "checks/task20-" + device + "-" + label + ".png" });
     await p.locator("#play").evaluate((n) => n.scrollIntoView());
     await card.locator("img").evaluate((n) => n.decode());
     assert.equal(loaded, false);
@@ -143,7 +143,7 @@ try {
     await p.mouse.move(1, 1);
     await p.waitForTimeout(400);
     await p.locator("#play").screenshot({
-      path: "checks/task19-" + device + "-play.png",
+      path: "checks/task20-" + device + "-play.png",
       style: "nav,.backTop{visibility:hidden!important}",
     });
     await card.evaluate((n) => n.scrollIntoView({ block: "center" }));
@@ -266,7 +266,14 @@ try {
           [],
         );
     };
+    const dimensions = (item) =>
+      item.evaluate((el) => [
+        el.closest("dialog").clientWidth,
+        el.getBoundingClientRect().width,
+        visualViewport.scale,
+      ]);
     const inspect = async (item, title, container, label) => {
+      const initial = await dimensions(item);
       await center(item);
       const src = await item
         .locator("img")
@@ -274,6 +281,7 @@ try {
       const top = await container.evaluate((n) => n.scrollTop);
       await item.click();
       await detail.waitFor();
+      assert.deepEqual(await dimensions(item), initial);
       assert.deepEqual(
         await detail.locator("img").evaluateAll((ns) =>
           Promise.all(
@@ -457,9 +465,11 @@ try {
     }
     await center(main.nth(26));
     const mainY = await panel.evaluate((n) => n.scrollTop);
+    const folderSize = await dimensions(main.nth(26));
     await main.nth(26).press("Enter");
     const regions = p.locator(".regions");
     await regions.waitFor();
+    assert.deepEqual(await dimensions(main.nth(26)), folderSize);
     await p.waitForTimeout(310);
     assert.ok(regionsLoaded);
     await checkImages(regional, 27);

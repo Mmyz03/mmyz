@@ -1999,3 +1999,7 @@ Task 18 supersedes the previous collection and shelf names. Keep “A collection
 ## Task 19 — Navigation, layout and transitions
 
 Supersede the numbered sections and the previous dashboard sizing. Use About, Work, Research, Tools, The Fun Side, Whisper Tree, Contact, Résumé ↗ and Menu in the fixed bar. Preserve existing anchors, menu access to Experience and independent project dialogs. Remove numbering from gaming categories and regions. Keep the new Contact invitation short. The shared curtain holds each title for one second, including Back to the Beginning. Preserve focus, history, instant reduced-motion navigation and the separate multilingual entrance.
+
+## Task 20 — Navigation and interaction polish
+
+This supersedes the persistent desktop menu and the one-second hold from Task 19. Switch the desktop links to a circular menu after the hero. Keep the menu on smaller screens and preserve every destination in the right-side panel. Use dotted curtain titles with an 800 ms hold. Remove decorative arrows, preserve functional controls and support reduced motion. Keep gallery dimensions stable across nested dialogs.

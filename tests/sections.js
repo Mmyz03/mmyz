@@ -55,7 +55,7 @@ try {
       "Let's work together.",
     );
     const shot = (label) =>
-      p.screenshot({ path: "checks/task19-" + device + "-" + label + ".png" });
+      p.screenshot({ path: "checks/task20-" + device + "-" + label + ".png" });
     const dialog = p.locator(".sectionCurtain");
     await p.evaluate(() => scrollTo(0, 0));
     await p.waitForTimeout(320);
@@ -84,8 +84,11 @@ try {
       ]);
     const baseline = await metrics();
     for (const id of Object.keys(labels)) {
-      const menu = width < 980 || id === "research";
+      const menu = width < 980 || id !== "about";
       if (menu) {
+        await p
+          .locator("#about")
+          .evaluate((n) => n.scrollIntoView({ behavior: "instant" }));
         await p.locator(".menuBtn").click();
         await p.waitForTimeout(440);
         if (id === "research") await shot("menu");
@@ -101,12 +104,24 @@ try {
       );
       if (width < 761) await link.tap();
       else await link.click();
+      await dialog.waitFor();
+      assert.equal(
+        await dialog.locator("p").textContent(),
+        id === "about" ? "About" : labels[id],
+      );
+      assert.ok(
+        await dialog
+          .locator("p")
+          .evaluate(
+            (n) => parseFloat(getComputedStyle(n, "::before").width) > 0,
+          ),
+      );
       if (capture) {
         for (const stage of ["entry", "covered", "exit"]) {
           await p.waitForFunction(() => window.phase?.playState === "paused");
           assert.equal(await dialog.count(), 1);
           assert.deepEqual(await metrics(), baseline);
-          assert.equal(await dialog.locator("p").textContent(), labels[id]);
+
           if (stage === "entry") {
             assert.equal(await p.evaluate(() => scrollY), before);
             await p.evaluate(() =>
@@ -124,7 +139,7 @@ try {
                   effect.getTiming().duration,
               );
             });
-            assert.equal(hold, 1000);
+            assert.equal(hold, 800);
             const box = await dialog.locator("p").boundingBox();
             assert.ok(
               Math.abs(box.x + box.width / 2 - width / 2) < 2 &&

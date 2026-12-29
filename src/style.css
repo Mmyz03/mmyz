@@ -50,6 +50,7 @@ button {
   transition:
     opacity 0.25s,
     translate 0.25s,
+    color 0.25s,
     background 0.25s;
 }
 a:hover,
@@ -152,14 +153,6 @@ nav {
   line-height: 1;
   margin-right: auto;
 }
-.menuBtn {
-  gap: 12px;
-}
-.menuBtn i {
-  width: 24px;
-  height: 7px;
-  border-block: 1.5px solid;
-}
 .title {
   position: absolute;
   inset: 48% 0 auto;
@@ -252,24 +245,194 @@ html:has(.intro[open]:not(.anchored)) body {
   background: #111b;
   padding: 12px 22px;
 }
+.menuBtn,
+.menuClose {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #201e1c;
+  color: #fffaf1;
+  border: 1px solid #e7caab66;
+}
+.menuBtn {
+  display: none;
+  margin-left: auto;
+  pointer-events: auto;
+}
+html:has(dialog[open]) nav.pastHero,
+nav.pastHero {
+  padding-right: clamp(16px, 4vw, 64px);
+  pointer-events: none;
+}
+nav.pastHero a {
+  display: none;
+}
+nav.pastHero .menuBtn {
+  display: grid;
+}
+@media (max-width: 979px) {
+  nav:not(.compact) {
+    transform: none;
+  }
+  .menuBtn {
+    display: grid;
+  }
+}
+.menuBtn i,
+.menuClose i {
+  display: grid;
+  width: 21px;
+}
+:is(.menuBtn, .menuClose) i::before,
+:is(.menuBtn, .menuClose) i::after {
+  content: "";
+  grid-area: 1/1;
+  background: currentColor;
+  height: 2px;
+  transform: translateY(-4px);
+}
+:is(.menuBtn, .menuClose) i::after {
+  transform: translateY(4px);
+}
 .menu {
-  animation: drop 0.4s both;
+  margin-left: auto;
+  width: max(360px, 38vw);
+  overflow: hidden;
+  background: transparent;
 }
-.menu.closing {
-  animation: lift 0.25s both;
+.menu::backdrop {
+  background: #09080785;
+  animation: veil 0.36s both;
 }
-.menu .wrap {
-  padding-block: 5vh;
+.panelBody {
+  height: 100%;
+  overflow: auto;
+  background: #191816;
+  color: #fffaf1;
+  padding: 76px 14% 44px;
+  display: flex;
+  flex-direction: column;
+  animation: panelIn 0.36s cubic-bezier(0.25, 0.75, 0.25, 1) both;
+}
+.panelLinks {
+  margin-block: auto;
 }
 .menu a {
-  display: block;
-  font-size: min(7.6vw, clamp(25px, 4.8vh, 40px));
-  line-height: 1.7;
+  display: flex;
   width: fit-content;
+  align-items: center;
+  position: relative;
+  font-size: clamp(25px, min(3vw, 4.4dvh), 42px);
+  min-height: 44px;
+  line-height: 1.55;
 }
-.menu button {
-  float: right;
-  padding: 10px;
+.menu a::before,
+.sectionCurtain p::before {
+  content: "";
+  width: 0.19em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #e7caab;
+}
+.menu a::before {
+  position: absolute;
+  left: -0.6em;
+  transform: scale(0);
+  transition: transform 0.22s;
+}
+.menu a:is(:hover, :focus-visible, [aria-current])::before {
+  transform: scale(1);
+}
+.menuClose {
+  position: absolute;
+  top: 4px;
+  right: calc(var(--locked-gap, 0px) + clamp(16px, 4vw, 64px));
+  z-index: 1;
+}
+.menuClose i::before {
+  transform: rotate(45deg);
+  animation: cross 0.36s both;
+}
+.menuClose i::after {
+  transform: rotate(-45deg);
+  animation: cross 0.36s both;
+  --start: 4px;
+}
+nav:not(.pastHero) ~ .menu .menuClose {
+  right: calc(
+    var(--locked-gap, 0px) + (100vw - var(--locked-gap, 0px)) * 0.065
+  );
+}
+html:has(.menu[open]) .menuBtn {
+  opacity: 0;
+}
+.menu.closing .panelBody {
+  animation: panelOut 0.36s cubic-bezier(0.55, 0, 0.75, 0.35) both;
+}
+.menu.closing::backdrop {
+  animation: veilOut 0.36s both;
+}
+.menu.closing .menuClose i::before,
+.menu.closing .menuClose i::after {
+  animation: uncross 0.36s both;
+}
+@keyframes cross {
+  from {
+    transform: translateY(var(--start, -4px));
+  }
+}
+@keyframes uncross {
+  to {
+    transform: translateY(var(--start, -4px));
+  }
+}
+@keyframes panelIn {
+  from {
+    transform: translateX(100%);
+  }
+}
+@keyframes panelOut {
+  to {
+    transform: translateX(100%);
+  }
+}
+@keyframes veil {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes veilOut {
+  to {
+    opacity: 0;
+  }
+}
+@media (max-width: 760px) {
+  .menu {
+    width: min(100%, 440px);
+  }
+  .menu a {
+    font-size: clamp(25px, 7.6vw, 34px);
+  }
+}
+@media (hover: hover) {
+  :is(nav, .menu, #contact, footer) a:hover {
+    color: #e7caab;
+    opacity: 1;
+  }
+  .paper a:hover {
+    color: #855122;
+    opacity: 1;
+  }
+  .menuBtn:enabled:hover,
+  .menuClose:enabled:hover,
+  #contact .pill:hover,
+  form .pill:enabled:hover {
+    background: #e7caab;
+    color: #161412;
+    opacity: 1;
+  }
 }
 /* Sections already have at least 65px of top padding. */
 #research,
@@ -338,6 +501,7 @@ h3 {
 }
 #contact .actions a {
   white-space: nowrap;
+  border-bottom: none;
 }
 .actions a:not(.pill) {
   border-bottom: 1px solid;
@@ -372,10 +536,7 @@ h3 {
 .network button[aria-pressed="true"] {
   color: #ffce8a;
 }
-.network button[aria-pressed="true"]:after {
-  content: "→";
-  float: right;
-}
+
 .orbit {
   position: relative;
   aspect-ratio: 1;
@@ -626,35 +787,19 @@ html:has(dialog[open]) .backTop {
     transform: translateY(24px);
   }
 }
-@keyframes lift {
-  to {
-    clip-path: inset(0 0 100% 0);
-  }
-  from {
-    clip-path: inset(0);
-  }
-}
-@keyframes drop {
-  from {
-    clip-path: inset(0 0 100% 0);
-  }
-  to {
-    clip-path: inset(0);
-  }
-}
 nav.compact {
   transform: none;
+}
+nav.compact:not(.pastHero) {
   background: rgb(16 17 18 / 89%);
   backdrop-filter: blur(14px);
 }
 nav.pastHero .logo {
-  opacity: 0;
   visibility: hidden;
-  pointer-events: none;
-  transition-delay: 0s, 0.25s;
 }
 nav .logo {
   transition:
+    translate 0.25s,
     opacity 0.25s,
     visibility 0s;
   font-size: clamp(18px, 1.55vw, 26px);
@@ -934,6 +1079,9 @@ nav .logo {
   border-radius: 50% / 19%;
 }
 .sectionCurtain p {
+  display: flex;
+  align-items: center;
+  gap: 0.38em;
   position: relative;
   font-size: clamp(24px, 5.8vw, 42px);
   text-align: center;

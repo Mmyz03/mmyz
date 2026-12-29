@@ -150,9 +150,6 @@ export default function Journey() {
           <span>{title}</span>
           {subtitle}
         </span>
-        <span className="journeyArrow" aria-hidden="true">
-          ↗
-        </span>
       </button>
       {open && (
         <dialog

@@ -101,7 +101,6 @@ export const Shelf = memo(function Shelf({
               {!entry.art && (
                 <span className="folio" style={{ color: accent }}>
                   {String(i + 1).padStart(2, "0")}{" "}
-                  <span aria-hidden="true">↗</span>
                 </span>
               )}
               <span className="gameInfo">
@@ -179,7 +178,7 @@ export function Layer({
             {name === "regions" ? "Beyond Code & Reality" : "Game details"}
           </small>
           <button onClick={back}>
-            {name === "regions" ? "← Back" : "Close ×"}
+            {name === "regions" ? "Back" : "Close ×"}
           </button>
         </div>
       </div>
