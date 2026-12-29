@@ -737,27 +737,6 @@ select {
   border: 1px solid #888;
   border-radius: 25px;
 }
-.board {
-  width: min(100%, 340px);
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1px;
-  background: #999;
-  margin: auto;
-}
-.board button {
-  background: #101112;
-  aspect-ratio: 1;
-  font-size: clamp(28px, 4vw, 62px);
-  line-height: 1;
-}
-.board .win {
-  color: #ffce8a;
-}
-.games > div > p {
-  font-size: 0.88rem;
-  margin-top: 16px;
-}
 .defer {
   min-height: 500px;
 }

@@ -80,3 +80,7 @@ Keep all four titles vertical on one shelf. Open each book directly to its first
 ## Task 26 — Interaction and visual refinements
 
 Keep Work and Contact in navigation and curtains. The visible headings are Selected Work and Let's work together. Keep the external project, research and game actions as magnetic pills. Verify book page clicks, swipes, reduced motion, category transitions and the tool disclosure.
+
+## Task 27 — Tic-Tac-Toe
+
+Keep the existing game.js and ai.js rules, all four game modes, accessible square labels and reduced motion. Test the board via node tests/board.js after building. Keep the collection alongside the game.

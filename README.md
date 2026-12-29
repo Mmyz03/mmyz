@@ -177,3 +177,7 @@ Select a vertical book spine to start reading immediately. The number between th
 ## Task 26 — Interaction and visual refinements
 
 Click or tap the right side of the open book to advance and the left side to go back. Swipe or use the arrow controls as before. In Tools, choose a category for its related project or expand View all tools for the full list.
+
+## Task 27 — Tic-Tac-Toe
+
+Under The Fun Side choose Two players or AI at Easy, Medium or Bihar (Impossible). X starts. Use Tab and Enter or Space, click, or tap to play. Restart clears the board. Run node tests/board.js after the production build to check gameplay and responsive layouts.

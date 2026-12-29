@@ -2027,3 +2027,7 @@ Keep the Experience shelf in one row at every width. Use the measured spine posi
 ## Task 26 — Interaction and visual refinements
 
 Keep the Work and Contact navigation labels independent from the on-page headings. In all four books, the right side advances and the left side returns. For Certifications, pair each course with its issuer on its own desktop spread. Preserve sequential numbering, keyboard arrows and swipes. This supersedes Task 25’s combined certificate spread.
+
+## Task 27 — Tic-Tac-Toe
+
+Keep board visuals within the deferred Play view. Preserve the 340 ms AI response delay, cancel pending moves on restart or mode switch and derive the win line directly from the engine's winning combination.

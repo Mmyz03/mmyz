@@ -371,7 +371,7 @@ try {
     if (mode === "pvp") {
       for (const n of [3, 1, 4, 2]) await sq.nth(n).click();
       await p.getByText("X wins").waitFor();
-    } else await p.locator(".board button", { hasText: "O" }).waitFor();
+    } else await p.locator('.board button[aria-label$=" O"]').waitFor();
     await p.getByText("Restart").click();
     assert.equal(await p.locator(".board button:disabled").count(), 0);
   }

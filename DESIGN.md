@@ -105,3 +105,7 @@ Task 25 supersedes the front-facing covers. Four closely spaced leather spines v
 ## Task 26 — Interaction and visual refinements
 
 Use the résumé pill for research, Tic-Tac-Toe and project actions. Keep the fill off-white through hover and press. The book turns from the outer edge across the binding in 580 ms. Show a small fold on hover where a turn is available. The constellation rotates gently with a 640 ms entrance and staggered tool names. The tool list expands and collapses in 400 ms.
+
+## Task 27 — Tic-Tac-Toe
+
+The board has a walnut rim, fine brass inlay, recessed squares, champagne-gold crosses and ivory rings. Each mark draws along its own path and settles. Use one line and one synchronized celebration for a win. Motion is finite, with immediate positions and results for reduced motion.
