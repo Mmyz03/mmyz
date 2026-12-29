@@ -520,6 +520,10 @@ h3 {
   font-size: 0.9rem;
   font-weight: 400;
 }
+a.pill:hover,
+a.pill:active {
+  opacity: 1;
+}
 .paper {
   background: #f3f2ed;
   color: #141516;
@@ -584,6 +588,50 @@ h3 {
   margin: auto;
   background: radial-gradient(circle, #49494777, transparent 70%);
 }
+.wheel {
+  position: absolute;
+  inset: 0;
+  animation: wheelIn 0.64s ease-out both;
+}
+.wheel.leaving {
+  animation: wheelOut 0.22s ease-in both;
+  pointer-events: none;
+}
+.wheel:not(.leaving) line {
+  transform-origin: center;
+  animation: connect 0.32s ease-out both;
+}
+.wheel:not(.leaving) a {
+  animation: toolIn 0.32s 0.18s ease-out both;
+}
+@keyframes wheelIn {
+  from {
+    transform: rotate(-9deg) scale(0.91);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes wheelOut {
+  to {
+    transform: rotate(5deg) scale(0.96);
+    opacity: 0;
+  }
+}
+@keyframes connect {
+  from {
+    transform: scale(0.15);
+    opacity: 0;
+  }
+}
+@keyframes toolIn {
+  from {
+    opacity: 0;
+    scale: 0.91;
+  }
+}
 .orbit svg {
   width: 100%;
   stroke: #fff8;
@@ -605,6 +653,11 @@ h3 {
 .orbit span {
   animation: bob 5s ease-in-out infinite;
 }
+.wheel:not(.leaving) span {
+  animation:
+    bob 5s ease-in-out infinite,
+    toolIn 0.3s ease-out both;
+}
 .orbit span:before {
   content: "";
   display: block;
@@ -625,11 +678,46 @@ h3 {
   color: #ffce8a;
   background: none;
 }
-details {
-  margin-top: 30px;
+.toolsToggle {
+  margin-top: 22px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
-details p {
-  margin-top: 12px;
+.toolsToggle::before {
+  content: "";
+  border: 6px solid transparent;
+  border-left: 9px solid currentColor;
+  border-right: 0;
+  transition: transform 0.4s;
+}
+.toolsToggle[aria-expanded="true"]::before {
+  transform: rotate(90deg);
+}
+#toolList {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+#toolList:not([inert]) {
+  grid-template-rows: 1fr;
+}
+#toolList > div {
+  min-height: 0;
+  overflow: hidden;
+}
+#toolList p {
+  padding-top: 12px;
+  opacity: 0;
+  transform: translateY(-5px);
+  transition:
+    opacity 0.18s,
+    transform 0.2s;
+}
+#toolList:not([inert]) p {
+  opacity: 1;
+  transform: none;
 }
 .games {
   grid-template-columns: minmax(300px, 32%) minmax(0, 1fr);
@@ -1023,7 +1111,9 @@ nav .logo {
   border: 0;
 }
 #contact h2 {
-  margin-bottom: 0.55em;
+  font-size: clamp(36px, 5vw, 72px);
+  line-height: 1.1;
+  margin-bottom: 0.32em;
 }
 .canopy,
 .canopy canvas {
@@ -1067,6 +1157,8 @@ nav .logo {
     font-size: max(17px, 5vw);
   }
   #contact {
+    /* At the footer, keep the Whisper form and privacy note above the floating menu. */
+    min-height: max(420px, 100svh - 90px);
     padding-top: 215px;
     padding-bottom: 48px;
   }

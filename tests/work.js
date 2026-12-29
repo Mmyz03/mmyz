@@ -67,7 +67,10 @@ try {
       await p.locator('.menu a[href="#projects"]').tap();
     } else await p.locator('nav a[href="#projects"]').click();
     await p.waitForFunction(() => location.hash === "#projects");
-    assert.equal(await p.locator("#workHeading").textContent(), "Work");
+    assert.equal(
+      await p.locator("#workHeading").textContent(),
+      "Selected Work",
+    );
     assert.deepEqual(await buttons.allTextContents(), names);
     assert.equal(
       await p
@@ -159,6 +162,10 @@ try {
         "https://github.com/" + repos[i],
         ...(live[i] ? [live[i]] : []),
       ]);
+      assert.equal(
+        await dialog.locator(".actions a.pill").count(),
+        links.length,
+      );
       for (const a of await dialog.locator("a").all()) {
         assert.deepEqual(
           await a.evaluate((n) => {

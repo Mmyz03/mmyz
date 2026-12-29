@@ -36,7 +36,7 @@ try {
     if (height > 700) await p.locator(".board").waitFor();
     await p.waitForTimeout(600);
     const shot = (name) =>
-      p.screenshot({ path: "checks/task25-" + device + "-" + name + ".png" });
+      p.screenshot({ path: "checks/task26-" + device + "-" + name + ".png" });
     await shot("shelf");
     if (device === "desktop" || device === "mobile")
       await p.emulateMedia({ reducedMotion: "no-preference" });
@@ -72,6 +72,35 @@ try {
           await reader.locator(".frontispiece").innerText(),
           await button.innerText(),
         );
+      const surface = reader.locator(".current");
+      async function pressPage(right) {
+        const box = await surface.boundingBox();
+        const position = {
+          x: box.width * (right ? 0.75 : 0.25),
+          y: box.height * 0.4,
+        };
+        if (mobile) await surface.tap({ position });
+        else await surface.click({ position });
+        await p.locator(".turning").waitFor({ state: "detached" });
+        assert.equal(
+          await reader.locator(".pagination span").innerText(),
+          right ? "2" : "1",
+        );
+      }
+      if (device === "desktop") {
+        const right = reader.locator(".current .leaf").last();
+        await right.hover();
+        await p.waitForTimeout(380);
+        assert.equal(
+          await right.evaluate(
+            (el) => getComputedStyle(el, "::after").transform,
+          ),
+          "matrix(1, 0, 0, 1, 0, 0)",
+        );
+        if (!i) await shot("curl");
+      }
+      await pressPage(true);
+      await pressPage(false);
       let count = 0;
       for (let turns = 0; turns < 4; turns++) {
         assert.equal(

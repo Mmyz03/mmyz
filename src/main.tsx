@@ -37,16 +37,24 @@ const links = [
   ["Contact", "contact"],
 ] as const;
 function Out({
+  className,
   url,
   children,
   label,
 }: {
+  className?: string;
   url: string;
   children: ReactNode;
   label?: string;
 }) {
   return (
-    <a href={url} aria-label={label} target="_blank" rel="noopener noreferrer">
+    <a
+      className={className}
+      href={url}
+      aria-label={label}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
       {children}
     </a>
   );
@@ -412,9 +420,68 @@ function Hero() {
     </>
   );
 }
+function Constellation({
+  index,
+  leaving = false,
+  onExit,
+}: {
+  index: number;
+  leaving?: boolean;
+  onExit?: () => void;
+}) {
+  const [, project, ...nodes] = skills[index];
+  return (
+    <div
+      className={leaving ? "wheel leaving" : "wheel"}
+      inert={leaving}
+      onAnimationEnd={(e) => {
+        if (e.target === e.currentTarget) onExit?.();
+      }}
+    >
+      <svg aria-hidden="true" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="36" fill="none" opacity=".6" />
+        <circle cx="50" cy="50" r="23" fill="none" opacity=".35" />
+        {nodes.map((n, i) => (
+          <line
+            key={n}
+            style={{ animationDelay: 145 + i * 24 + "ms" }}
+            x1="50"
+            y1="50"
+            x2={50 + 36 * Math.cos((i * 2 * Math.PI) / nodes.length)}
+            y2={50 + 36 * Math.sin((i * 2 * Math.PI) / nodes.length)}
+          />
+        ))}
+      </svg>
+      <a href={"#" + project.replace(" ", "-")}>
+        Related project
+        <br />
+        {project}
+      </a>
+      {nodes.map((n, i) => (
+        <span
+          key={n}
+          style={{
+            left: 50 + 36 * Math.cos((i * 2 * Math.PI) / nodes.length) + "%",
+            top: 50 + 36 * Math.sin((i * 2 * Math.PI) / nodes.length) + "%",
+            animationDelay: -i + "s," + (175 + i * 34) + "ms",
+          }}
+        >
+          {n}
+        </span>
+      ))}
+    </div>
+  );
+}
 function Skills() {
   const [idx, select] = useState(0);
-  const [category, project, ...nodes] = skills[idx];
+  const [previous, setPrevious] = useState<number | null>(null);
+  const [expanded, setExpanded] = useState(false);
+  useEffect(() => {
+    const motion = matchMedia("(prefers-reduced-motion:reduce)");
+    const finish = () => setPrevious(null);
+    motion.addEventListener("change", finish);
+    return () => motion.removeEventListener("change", finish);
+  }, []);
   return (
     <section className="wrap" id="skills">
       <h2>
@@ -426,7 +493,15 @@ function Skills() {
             <button
               key={label}
               aria-pressed={i === idx}
-              onClick={() => select(i)}
+              onClick={() => {
+                if (i === idx) return;
+                setPrevious(
+                  matchMedia("(prefers-reduced-motion:reduce)").matches
+                    ? null
+                    : idx,
+                );
+                select(i);
+              }}
             >
               {label}
             </button>
@@ -449,50 +524,39 @@ function Skills() {
               "deg)";
           }}
           onPointerLeave={(e) => (e.currentTarget.style.transform = "")}
-          key={category}
           aria-live="polite"
         >
-          <svg aria-hidden="true" viewBox="0 0 100 100">
-            <circle cx="50" cy="50" r="36" fill="none" opacity=".6" />
-            <circle cx="50" cy="50" r="23" fill="none" opacity=".35" />
-            {nodes.map((n, i) => (
-              <line
-                key={n}
-                x1="50"
-                y1="50"
-                x2={50 + 36 * Math.cos((i * 2 * Math.PI) / nodes.length)}
-                y2={50 + 36 * Math.sin((i * 2 * Math.PI) / nodes.length)}
-              />
-            ))}
-          </svg>
-          <a href={"#" + project.replace(" ", "-")}>
-            Related project
-            <br />
-            {project}
-          </a>
-          {nodes.map((n, i) => (
-            <span
-              key={n}
-              style={{
-                left:
-                  50 + 36 * Math.cos((i * 2 * Math.PI) / nodes.length) + "%",
-                top: 50 + 36 * Math.sin((i * 2 * Math.PI) / nodes.length) + "%",
-                animationDelay: -i + "s",
-              }}
+          {previous !== null && (
+            <Constellation
+              key={previous}
+              index={previous}
+              leaving
+              onExit={() => setPrevious(null)}
+            />
+          )}
+          <Constellation key={idx} index={idx} />
+        </div>
+      </div>
+      <button
+        className="toolsToggle"
+        aria-controls="toolList"
+        aria-expanded={expanded}
+        onClick={() => setExpanded(!expanded)}
+      >
+        View all tools
+      </button>
+      <div id="toolList" inert={!expanded}>
+        <div>
+          {skills.map(([label, , ...items], i) => (
+            <p
+              key={label}
+              style={{ transitionDelay: expanded ? 50 + i * 22 + "ms" : "0ms" }}
             >
-              {n}
-            </span>
+              <b>{label}</b> — {items.join(", ")}
+            </p>
           ))}
         </div>
       </div>
-      <details>
-        <summary>View all tools</summary>
-        {skills.map(([label, , ...items]) => (
-          <p key={label}>
-            <b>{label}</b> — {items.join(", ")}
-          </p>
-        ))}
-      </details>
     </section>
   );
 }
@@ -556,7 +620,9 @@ function Portfolio() {
             Cardiovascular Disease Risk Assessment
           </p>
           <div className="actions">
-            <Out url="/Research_Paper.pdf">View Research Paper</Out>
+            <Out className="pill" url="/Research_Paper.pdf">
+              View Research Paper
+            </Out>
           </div>
         </div>
       </section>
@@ -580,10 +646,7 @@ function Portfolio() {
       <section id="contact">
         <ContactTree />
         <div className="wrap">
-          <h2>
-            <SectionTitle section="contact" />
-          </h2>
-          <p>Let's work together.</p>
+          <h2>Let's work together.</h2>
           <a className="email" href={"mailto:" + person.email}>
             {person.email}
           </a>

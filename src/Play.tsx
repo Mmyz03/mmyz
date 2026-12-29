@@ -75,6 +75,7 @@ function Board() {
       </p>
       <div className="actions">
         <a
+          className="pill"
           href="https://github.com/Mmyz03/tic-tac-toe-ai"
           target="_blank"
           rel="noopener noreferrer"
@@ -82,6 +83,7 @@ function Board() {
           GitHub
         </a>
         <a
+          className="pill"
           target="_blank"
           rel="noopener noreferrer"
           href="https://ttt-ai-ten.vercel.app/"

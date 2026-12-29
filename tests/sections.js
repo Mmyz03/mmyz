@@ -51,7 +51,7 @@ try {
         ) < 2,
     );
     assert.equal(
-      await p.locator("#contact .wrap > p").textContent(),
+      await p.locator("#contact .wrap > h2").textContent(),
       "Let's work together.",
     );
     const shot = (label) =>
@@ -180,7 +180,11 @@ try {
           .locator("#" + id + " h2")
           .first()
           .textContent(),
-        id === "tree" ? "The Whisper Tree" : labels[id],
+        {
+          tree: "The Whisper Tree",
+          projects: "Selected Work",
+          contact: "Let's work together.",
+        }[id] ?? labels[id],
       );
       assert.deepEqual(await metrics(), baseline);
       const bounds = await p

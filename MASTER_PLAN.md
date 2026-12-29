@@ -2023,3 +2023,7 @@ Keep Experience, Leadership Activities, Education and Certifications together in
 ## Task 25 — Book spines and opening motion
 
 Keep the Experience shelf in one row at every width. Use the measured spine position for reversible 3D opening. Retain all 11 entries, with both certifications on the first right page on desktop. Number each displayed spread once.
+
+## Task 26 — Interaction and visual refinements
+
+Keep the Work and Contact navigation labels independent from the on-page headings. In all four books, the right side advances and the left side returns. For Certifications, pair each course with its issuer on its own desktop spread. Preserve sequential numbering, keyboard arrows and swipes. This supersedes Task 25’s combined certificate spread.

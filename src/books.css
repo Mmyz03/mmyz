@@ -217,6 +217,7 @@ html:has(.reader[open]) nav {
   color: var(--hide);
 }
 .spread {
+  isolation: isolate;
   position: relative;
   height: 100%;
   border-radius: 2% / 1%;
@@ -295,43 +296,105 @@ html:has(.reader[open]) nav {
   display: flex;
   perspective: 1800px;
 }
+.current.canNext .leaf:last-child,
+.current.canBack .leaf:first-child {
+  cursor: pointer;
+}
+.current .leaf {
+  position: relative;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .current.canNext .leaf:last-child:after,
+  .current.canBack .leaf:first-child:before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 38px;
+    height: 38px;
+    transform-origin: bottom right;
+    transform: scale(0);
+    transition: transform 0.32s;
+    pointer-events: none;
+    background: linear-gradient(
+      135deg,
+      transparent 40%,
+      #63482355 49%,
+      #fffcf1 50%,
+      #dbcca9 68%,
+      #947957 78%,
+      var(--hide) 80%
+    );
+    border-radius: 6px 0 0 0;
+  }
+  .current.canBack .leaf:first-child:before {
+    left: 0;
+    right: auto;
+    transform-origin: bottom left;
+    scale: -1 1;
+    translate: 100% 0;
+  }
+  .current.canNext .leaf:last-child:hover:after,
+  .current.canBack .leaf:first-child:hover:before {
+    transform: scale(1);
+  }
+}
 .turning {
   pointer-events: none;
+  animation: turnDuration 0.58s both;
+}
+@keyframes turnDuration {
+  0%,
+  49% {
+    z-index: 1;
+  }
+  50%,
+  100% {
+    z-index: -1;
+  }
 }
 .turning.forward .leaf:last-child,
 .turning.backward .leaf:first-child {
   transform-origin: left;
-  animation: foldPage 480ms ease-in-out both;
+  animation: foldPage 0.29s ease-in forwards;
 }
 .turning.backward .leaf:first-child {
   transform-origin: right;
-  --fold: 100deg;
+  --fold: 90deg;
 }
 @keyframes foldPage {
+  from {
+    transform: rotateY(0);
+  }
   to {
-    transform: rotateY(var(--fold, -100deg));
-    opacity: 0;
+    transform: rotateY(var(--fold, -90deg));
+    box-shadow:
+      inset 0 0 75px #62431f55,
+      0 14px 40px #36220f55;
+    border-radius: 4% 12% 12% 4%;
   }
 }
 @media (min-width: 721px) {
-  .turning.forward .leaf:last-child,
-  .turning.backward .leaf:first-child {
-    animation-duration: 420ms;
-    animation-timing-function: ease-in;
+  .current:has(+ .forward) .leaf:first-child,
+  .current:has(+ .backward) .leaf:last-child {
+    transform-origin: right;
+    --fold: 90deg;
+    animation: foldPage 0.29s 0.29s ease-in reverse both;
   }
-  .turning.forward .leaf:first-child,
-  .turning.backward .leaf:last-child {
-    animation: fadePage 420ms ease-in both;
+  .current:has(+ .backward) .leaf:last-child {
+    transform-origin: left;
+    --fold: -90deg;
   }
-
-  @keyframes fadePage {
-    0%,
-    60% {
-      opacity: 1;
-    }
-    100% {
-      opacity: 0;
-    }
+}
+@media (max-width: 720px) {
+  .turning {
+    animation-delay: 0.29s;
+    animation-duration: 0.29s;
+    animation-timing-function: step-end;
+  }
+  .turning .leaf:only-child {
+    animation-duration: 0.58s;
+    animation-timing-function: ease-in-out;
   }
 }
 .pagination {

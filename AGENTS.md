@@ -76,3 +76,7 @@ Keep the 11 original entries in src/data.ts and the #experience navigation targe
 ## Task 25 — Book spines and opening motion
 
 Keep all four titles vertical on one shelf. Open each book directly to its first entry. Display only one sequential number between the arrows, starting at 1.
+
+## Task 26 — Interaction and visual refinements
+
+Keep Work and Contact in navigation and curtains. The visible headings are Selected Work and Let's work together. Keep the external project, research and game actions as magnetic pills. Verify book page clicks, swipes, reduced motion, category transitions and the tool disclosure.

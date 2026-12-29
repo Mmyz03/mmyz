@@ -101,3 +101,7 @@ Experience uses four embossed hardcovers on walnut shelves. Forest, burgundy, na
 ## Task 25 — Book spines and opening motion
 
 Task 25 supersedes the front-facing covers. Four closely spaced leather spines vary in height and thickness on one walnut shelf. Gold rules cross the raised bands. Move the selected spine and front board around a shared hinge, then swing the cover open. Reverse that motion on close. Center the title on the first left page opposite the first entry. At 720px and below, put the title above the first entry on a single page.
+
+## Task 26 — Interaction and visual refinements
+
+Use the résumé pill for research, Tic-Tac-Toe and project actions. Keep the fill off-white through hover and press. The book turns from the outer edge across the binding in 580 ms. Show a small fold on hover where a turn is available. The constellation rotates gently with a 640 ms entrance and staggered tool names. The tool list expands and collapses in 400 ms.

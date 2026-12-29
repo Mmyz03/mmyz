@@ -234,3 +234,9 @@ TypeScript, ESLint, unit tests, isolated integration, production build, all seve
 Four textured spines share one shelf. The measured spine and front board rotate around a common hinge before the book opens. Closing reverses the sequence. The first spread pairs the title with content, and phones show the title above the first entry. Each visible spread has one sequential number. Preserved all 11 entries.
 
 TypeScript build, ESLint, unit tests, isolated integration and all eight Chrome suites passed after rerunning timing-sensitive tests sequentially. Chrome measured CLS 0 and the automated accessibility scan returned no violations. Reviewed checks/task25-desktop-shelf.png, task25-mobile-shelf.png, opening frames and the first and subsequent spreads.
+
+## Task 26 — Interaction and visual refinements
+
+Added click and tap page turns to all four books, a desktop corner curl and shaded two-sided turns. Split the two certifications into separate desktop spreads. Preserved mobile swipes, arrow controls and the 11 entries. Styled the research, game, eight repository and three existing live-demo actions as magnetic pills. Set the visible headings to Selected Work and Let's work together. Kept the navigation and curtain titles unchanged. Added mobile footer clearance for the Whisper privacy note, animated tool switches and a reversible disclosure.
+
+TypeScript production build, lint, unit tests, isolated integration and all eight Chrome suites passed, including 17 responsive sizes. Inspected the desktop curl, tools, research and mobile Contact screenshots. The final mobile Lighthouse run measured 87 performance and 100 each for accessibility, best practices and SEO. LCP was 2.6 s, blocking time 340 ms and CLS zero.

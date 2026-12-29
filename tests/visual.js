@@ -80,6 +80,65 @@ try {
     assert.notEqual(still === (await pixels()), true);
     await p.waitForTimeout(1650);
     await shot("petals2");
+    if (device === "mobile") {
+      const note = await p.locator("#tree .privacy").boundingBox();
+      const menu = await p.locator(".menuBtn").boundingBox();
+      assert.ok(note.y + note.height <= menu.y);
+    }
+    assert.equal(
+      await p.locator("#contact h2").innerText(),
+      "Let's work together.",
+    );
+    assert.equal(
+      await p.getByText("Let's work together.", { exact: true }).count(),
+      1,
+    );
+    const actions = p.locator("#research .actions a,#play .actions a");
+    assert.equal(await actions.count(), 3);
+    for (const link of await actions.all()) {
+      if (device === "desktop") await link.hover();
+      assert.deepEqual(
+        await link.evaluate((a) => {
+          const s = getComputedStyle(a);
+          return [
+            s.backgroundColor,
+            s.color,
+            s.borderRadius,
+            s.textDecorationLine,
+            s.opacity,
+          ];
+        }),
+        ["rgb(243, 242, 237)", "rgb(16, 17, 18)", "50px", "none", "1"],
+      );
+    }
+    const toggle = p.locator(".toolsToggle");
+    const list = p.locator("#toolList");
+    const orbit = p.locator(".orbit");
+    await p.locator(".network button").nth(2).click();
+    await p.waitForFunction(
+      () => document.querySelectorAll(".wheel").length === 1,
+    );
+    assert.equal(await orbit.locator("line").count(), 5);
+    assert.equal(await orbit.locator("span").count(), 5);
+    await p.waitForTimeout(680);
+    await shot("tools");
+    await toggle.click();
+    await p.waitForTimeout(460);
+    assert.ok((await list.boundingBox()).height > 100);
+    assert.equal(await list.locator("p").count(), 8);
+    await toggle.click();
+    await p.waitForTimeout(460);
+    assert.equal((await list.boundingBox()).height, 0);
+    await p.emulateMedia({ reducedMotion: "reduce" });
+    await p.locator(".network button").last().click();
+    assert.equal(await orbit.locator(".wheel").count(), 1);
+    assert.equal(await orbit.locator("a").getAttribute("href"), "#BLACKOUT");
+    await toggle.click();
+    assert.ok((await list.boundingBox()).height > 100);
+    await toggle.click();
+    assert.equal((await list.boundingBox()).height, 0);
+    await p.emulateMedia({ reducedMotion: "no-preference" });
+
     await p
       .locator("#projects")
       .evaluate((n) => n.scrollIntoView({ behavior: "instant" }));

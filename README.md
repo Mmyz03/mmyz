@@ -173,3 +173,7 @@ Under Experience, select a cover to read its entries. Turn pages with the contro
 ## Task 25 — Book spines and opening motion
 
 Select a vertical book spine to start reading immediately. The number between the arrows identifies the current spread. Narrow screens display one page at a time.
+
+## Task 26 — Interaction and visual refinements
+
+Click or tap the right side of the open book to advance and the left side to go back. Swipe or use the arrow controls as before. In Tools, choose a category for its related project or expand View all tools for the full list.

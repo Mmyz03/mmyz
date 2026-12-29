@@ -14,10 +14,11 @@ function Volume({ index }: { index: number }) {
   const [page, setPage] = useState(0);
   const [single, setSingle] = useState(false);
   const step = single ? 1 : 2;
-  const rows = entries.map((item) => [item]);
   const pages = single
-    ? rows
-    : [null, ...(entries.length === 2 ? [entries] : rows)];
+    ? entries
+    : entries.length === 2
+      ? [title, entries[0], entries[1][0], entries[1]]
+      : [title, ...entries];
   useLayoutEffect(() => {
     const small = matchMedia("(max-width:720px)");
     function resize() {
@@ -26,8 +27,14 @@ function Volume({ index }: { index: number }) {
       setPage(0);
     }
     resize();
+    const motion = matchMedia("(prefers-reduced-motion:reduce)");
+    const finishTurn = () => setPrevious(null);
     small.addEventListener("change", resize);
-    return () => small.removeEventListener("change", resize);
+    motion.addEventListener("change", finishTurn);
+    return () => {
+      small.removeEventListener("change", resize);
+      motion.removeEventListener("change", finishTurn);
+    };
   }, []);
   async function move(closing = false) {
     const dialog = reader.current!,
@@ -154,25 +161,25 @@ function Volume({ index }: { index: number }) {
     setPage(next);
   }
   function renderPages(start: number) {
-    return pages.slice(start, start + step).map((items, i) => (
+    return pages.slice(start, start + step).map((item, i) => (
       <div className="leaf" key={i}>
-        {items ? (
+        {typeof item === "string" ? (
+          <div className="frontispiece">{item}</div>
+        ) : (
           <>
             {single && start === 0 ? (
               <div className="mobileTitle">{title}</div>
             ) : (
               <small>{title}</small>
             )}
-            {items.map((item) => (
-              <div className="entry" key={item[1]}>
+            <div className="entry">
+              {(single || entries.length !== 2 || start === 0) && (
                 <em>{item[0]}</em>
-                <h3>{item[1]}</h3>
-                {item[2] && <p>{item[2]}</p>}
-              </div>
-            ))}
+              )}
+              <h3>{item[1]}</h3>
+              {item[2] && <p>{item[2]}</p>}
+            </div>
           </>
-        ) : (
-          <div className="frontispiece">{title}</div>
         )}
       </div>
     ));
@@ -213,7 +220,10 @@ function Volume({ index }: { index: number }) {
         <div
           className="bookStage"
           ref={stage}
-          onTouchStart={(e) => (touch.current = e.touches[0])}
+          onTouchStart={(e) =>
+            (touch.current = e.touches.length === 1 ? e.touches[0] : null)
+          }
+          onTouchCancel={() => (touch.current = null)}
           onTouchEnd={(e) => {
             const from = touch.current,
               to = e.changedTouches[0];
@@ -227,7 +237,19 @@ function Volume({ index }: { index: number }) {
           }}
         >
           <div aria-live="polite" className="spread">
-            <div className="sheets" key={page}>
+            <div
+              className={
+                "sheets current" +
+                (page > 0 ? " canBack" : "") +
+                (page + step < pages.length ? " canNext" : "")
+              }
+              key={page}
+              onClick={(e) => {
+                if (window.getSelection()?.toString()) return;
+                const box = e.currentTarget.getBoundingClientRect();
+                turn(e.clientX < box.left + box.width / 2 ? -1 : 1);
+              }}
+            >
               {renderPages(page)}
             </div>
             {previous !== null && (
@@ -236,7 +258,9 @@ function Volume({ index }: { index: number }) {
                 className={
                   "sheets turning " + (previous < page ? "forward" : "backward")
                 }
-                onAnimationEnd={() => setPrevious(null)}
+                onAnimationEnd={(e) => {
+                  if (e.target === e.currentTarget) setPrevious(null);
+                }}
               >
                 {renderPages(previous)}
               </div>

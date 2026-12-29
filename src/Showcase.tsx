@@ -57,6 +57,7 @@ export default function Showcase({ name }: { name: ProjectName }) {
         <h3>Project links</h3>
         <div className="actions">
           <a
+            className="pill"
             href={"https://github.com/" + project.repo}
             target="_blank"
             rel="noopener noreferrer"
@@ -64,7 +65,12 @@ export default function Showcase({ name }: { name: ProjectName }) {
             GitHub Repository
           </a>
           {project.live && (
-            <a href={project.live} target="_blank" rel="noopener noreferrer">
+            <a
+              className="pill"
+              href={project.live}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               Live Demo
             </a>
           )}
