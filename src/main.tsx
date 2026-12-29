@@ -75,6 +75,27 @@ function Resume() {
     </a>
   );
 }
+const greetings = [
+  ["en", "Hello"],
+  ["ar", "السلام عليكم"],
+  ["hi", "नमस्कार"],
+  ["es", "Hola"],
+  ["pt", "Olá"],
+  ["fr", "Bonjour"],
+  ["it", "Ciao"],
+  ["de", "Hallo"],
+] as const;
+const helloDuration = 500,
+  greetingDuration = 120;
+
+function MenuIcon() {
+  return (
+    <span className="menuDisc" aria-hidden="true">
+      <i />
+    </span>
+  );
+}
+
 function Hero() {
   useEffect(installMagnetism, []);
   const [field] = useState(() => {
@@ -107,17 +128,17 @@ function Hero() {
     let requested = false;
     let skipping = false;
     let lift: Animation | undefined;
-    const greetings = Array.from(curtain.querySelectorAll("span"));
-    const sequence = greetings.map((word, i) =>
+    const words = Array.from(curtain.querySelectorAll("span"));
+    const sequence = words.map((word, i) =>
       word.animate(
         [
           { opacity: 1 },
           { opacity: 1, offset: 0.92 },
-          { opacity: i === greetings.length - 1 ? 1 : 0 },
+          { opacity: i === words.length - 1 ? 1 : 0 },
         ],
         {
-          duration: i === 0 ? 500 : 130,
-          delay: i === 0 ? 0 : 500 + (i - 1) * 130,
+          duration: i === 0 ? helloDuration : greetingDuration,
+          delay: i === 0 ? 0 : helloDuration + (i - 1) * greetingDuration,
           fill: "forwards",
         },
       ),
@@ -268,8 +289,10 @@ function Hero() {
           aria-label="Greetings"
         >
           <div aria-hidden="true">
-            {["Hello", "ನಮಸ್ಕಾರ", "السلام عليكم", "नमस्ते"].map((g) => (
-              <span key={g}>{g}</span>
+            {greetings.map(([lang, text]) => (
+              <span key={lang} lang={lang} dir={lang === "ar" ? "rtl" : "ltr"}>
+                {text}
+              </span>
             ))}
           </div>
         </dialog>
@@ -302,8 +325,7 @@ function Hero() {
           aria-controls="siteMenu"
           onClick={openMenu}
         >
-          {" "}
-          <i />
+          <MenuIcon />
         </button>
       </nav>
       <button
@@ -367,7 +389,7 @@ function Hero() {
         }}
       >
         <button className="menuClose" aria-label="Close menu" onClick={close}>
-          <i />
+          <MenuIcon />
         </button>
         <div className="panelBody">
           <div className="panelLinks">

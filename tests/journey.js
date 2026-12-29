@@ -44,6 +44,15 @@ try {
       return r.fulfill({ json: { messages: [], page: 1, pages: 1 } });
     });
     await p.addInitScript(() => {
+      window.gameFades = [];
+      document.addEventListener("transitionrun", (e) => {
+        if (e.propertyName === "opacity" && e.target.matches(".gameLayer"))
+          window.gameFades.push([
+            e.target.classList.contains("regions") ? "regions" : "detail",
+            e.target.classList.contains("leaving") ? "exit" : "enter",
+            e.pseudoElement,
+          ]);
+      });
       Object.defineProperty(navigator, "clipboard", {
         value: {
           async writeText(value) {
@@ -60,7 +69,7 @@ try {
     const card = p.locator(".journeyCard");
     const panel = p.locator(".journeyDialog");
     const shot = (label) =>
-      p.screenshot({ path: "checks/task20-" + device + "-" + label + ".png" });
+      p.screenshot({ path: "checks/task22-" + device + "-" + label + ".png" });
     await p.locator("#play").evaluate((n) => n.scrollIntoView());
     await card.locator("img").evaluate((n) => n.decode());
     assert.equal(loaded, false);
@@ -143,7 +152,7 @@ try {
     await p.mouse.move(1, 1);
     await p.waitForTimeout(400);
     await p.locator("#play").screenshot({
-      path: "checks/task20-" + device + "-play.png",
+      path: "checks/task22-" + device + "-play.png",
       style: "nav,.backTop{visibility:hidden!important}",
     });
     await card.evaluate((n) => n.scrollIntoView({ block: "center" }));
@@ -169,6 +178,7 @@ try {
           .evaluate((n) => parseFloat(n.style.getPropertyValue("--dx")) < 0),
       );
     }
+    if (mobile) await p.emulateMedia({ reducedMotion: "no-preference" });
     const y = await p.evaluate(() => scrollY);
     if (mobile) await card.tap();
     else await card.press("Enter");
@@ -296,7 +306,7 @@ try {
       );
       assert.equal(await detail.locator("h2").innerText(), title);
       if (label) {
-        await p.waitForTimeout(330);
+        await p.waitForTimeout(450);
         await shot(label);
         await audit(".detail");
       }
@@ -470,7 +480,7 @@ try {
     const regions = p.locator(".regions");
     await regions.waitFor();
     assert.deepEqual(await dimensions(main.nth(26)), folderSize);
-    await p.waitForTimeout(310);
+    await p.waitForTimeout(450);
     assert.ok(regionsLoaded);
     await checkImages(regional, 27);
     await shot("intro");
@@ -515,6 +525,19 @@ try {
     await panel
       .locator(".gameArt img")
       .evaluateAll((nodes) => Promise.all(nodes.map((n) => n.decode())));
+    const fades = await p.evaluate(() => window.gameFades);
+    if (device === "tablet") assert.deepEqual(fades, []);
+    else
+      for (const layer of ["regions", "detail"])
+        for (const phase of ["enter", "exit"])
+          for (const pseudo of ["", "::backdrop"])
+            assert.ok(
+              fades.some(
+                ([name, step, part]) =>
+                  name === layer && step === phase && part === pseudo,
+              ),
+              [device, layer, phase, pseudo].join(" "),
+            );
     assert.equal(covers.size, 52);
     await panel.evaluate((n) => (n.scrollTop = 0));
     await shot("collection");

@@ -5,7 +5,7 @@ import {
   type Region,
   type Game,
 } from "./games";
-import { Shelf, Layer, Detail, useJourneyState } from "./Library";
+import { Shelf, Layer, Detail } from "./Library";
 const details: Record<
   (typeof indexByRegion)[number]["titles"][number],
   Omit<Extract<Game, { region: string }>, "title" | "region">
@@ -224,8 +224,7 @@ const regions: Region[] = indexByRegion.map(({ name, accent, titles }) => ({
   accent,
   games: titles.map((title) => ({ title, region: name, ...details[title] })),
 }));
-export default function Regions() {
-  const game = useJourneyState()?.game;
+export default function Regions({ game }: { game?: string }) {
   const selected = regions
     .flatMap((r) => r.games)
     .find((g) => g.title === game);

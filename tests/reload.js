@@ -37,7 +37,7 @@ try {
       r.fulfill({ json: { messages: [], page: 1, pages: 1 } }),
     );
     const shot = (label) =>
-      p.screenshot({ path: "checks/task21-" + device + "-" + label + ".png" });
+      p.screenshot({ path: "checks/task22-" + device + "-" + label + ".png" });
     const curtain = p.locator(".sectionCurtain[open]");
     const intro = p.locator(".intro");
     const jump = async (id) =>
@@ -57,9 +57,13 @@ try {
         ),
       [
         ["Hello", 500],
-        ["ನಮಸ್ಕಾರ", 130],
-        ["السلام عليكم", 130],
-        ["नमस्ते", 130],
+        ["السلام عليكم", 120],
+        ["नमस्कार", 120],
+        ["Hola", 120],
+        ["Olá", 120],
+        ["Bonjour", 120],
+        ["Ciao", 120],
+        ["Hallo", 120],
       ],
     );
     assert.equal(await intro.locator("button").count(), 0);
@@ -69,13 +73,35 @@ try {
     await p.waitForTimeout(800);
     const button = p.locator(".menuBtn");
     const rect = await button.boundingBox();
-    assert.equal(rect.width, 56);
+    assert.equal(rect.width, 63);
     assert.equal(rect.y, 34);
+    async function checkPull(control) {
+      const bounds = await control.boundingBox();
+      await p.mouse.move(bounds.x - 12, bounds.y - 12);
+      await p.mouse.move(bounds.x + 15, bounds.y + 16);
+      await p.waitForTimeout(470);
+      const center = (n) =>
+        n.evaluate((el) => {
+          const r = el.getBoundingClientRect();
+          return [r.left + r.width / 2, r.top + r.height / 2];
+        });
+      const disc = await center(control.locator(".menuDisc"));
+      const icon = await center(control.locator("i"));
+      const fixed = await center(control);
+      assert.deepEqual(await control.boundingBox(), bounds);
+      assert.ok(icon.every((v, i) => v < disc[i] && disc[i] < fixed[i]));
+      await p.mouse.move(1, 1);
+      await p.waitForTimeout(460);
+      assert.deepEqual(await center(control.locator("i")), fixed);
+    }
+    if (device === "desktop") await checkPull(button);
     await shot("floating");
     if (device === "mobile") await button.tap();
     else await button.click();
     await p.waitForTimeout(800);
     await shot("panel");
+    if (device === "desktop") await checkPull(p.locator(".menuClose"));
+    else assert.equal(await p.locator(".magneticFill").count(), 0);
     await p.keyboard.press("Escape");
     await p.locator(".menu").waitFor({ state: "hidden" });
     assert.ok(await button.evaluate((n) => n === document.activeElement));
@@ -98,6 +124,12 @@ try {
         await shot("reload");
       }
       await curtain.waitFor({ state: "hidden" });
+      assert.equal(
+        await p
+          .locator("#" + id)
+          .evaluate((el) => getComputedStyle(el).outlineStyle),
+        "none",
+      );
       const after = await offset();
       console.log(device, id, before, after);
       assert.ok(Math.abs(after - before) < 2, id);

@@ -7,6 +7,9 @@ export function installMagnetism() {
   function reset() {
     if (!current) return;
     current.style.translate = "";
+    current.classList.remove("magneticFill");
+    current.style.removeProperty("--pull-x");
+    current.style.removeProperty("--pull-y");
     current.removeEventListener("pointerleave", reset);
     current.removeEventListener("pointermove", move);
     current = null;
@@ -26,18 +29,33 @@ export function installMagnetism() {
       current = target;
       current.addEventListener("pointerleave", reset);
       current.addEventListener("pointermove", move);
+      if (current.matches(".menuBtn,.menuClose")) {
+        const rect = target.getBoundingClientRect();
+        const angle = Math.atan2(
+          event.clientY - rect.top - rect.height / 2,
+          event.clientX - rect.left - rect.width / 2,
+        );
+        target.style.setProperty("--entry-x", 50 + 50 * Math.cos(angle) + "%");
+        target.style.setProperty("--entry-y", 50 + 50 * Math.sin(angle) + "%");
+        move(event);
+        target.classList.add("magneticFill");
+      }
     }
   }
   function move(event: PointerEvent) {
     const target = current;
     if (!target || event.pointerType !== "mouse") return;
     const rect = target.getBoundingClientRect();
+    const x = event.clientX - rect.left - rect.width / 2,
+      y = event.clientY - rect.top - rect.height / 2;
+    if (target.matches(".menuBtn,.menuClose")) {
+      target.style.setProperty("--pull-x", x * 0.24 + "px");
+      target.style.setProperty("--pull-y", y * 0.24 + "px");
+      return;
+    }
     const offset = (distance: number) =>
       Math.max(-4, Math.min(4, distance * 0.13)) + "px";
-    target.style.translate =
-      offset(event.clientX - rect.left - rect.width / 2) +
-      " " +
-      offset(event.clientY - rect.top - rect.height / 2);
+    target.style.translate = offset(x) + " " + offset(y);
   }
   document.addEventListener("pointerover", track);
   window.addEventListener("blur", reset);

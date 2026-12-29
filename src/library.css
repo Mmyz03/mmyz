@@ -175,14 +175,28 @@ dialog.detail {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .gameLayer[open] {
-    animation: openGame 0.26s ease-out;
+  .gameLayer[open],
+  .gameLayer[open]::backdrop {
+    transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   }
-
-  @keyframes openGame {
-    from {
+  .gameLayer[open] {
+    transition-property: opacity, transform;
+  }
+  .gameLayer.leaving,
+  .gameLayer.leaving::backdrop {
+    opacity: 0;
+  }
+  .gameLayer.leaving {
+    transform: translateY(18px);
+    pointer-events: none;
+  }
+  @starting-style {
+    .gameLayer[open],
+    .gameLayer[open]::backdrop {
       opacity: 0;
-      transform: translateY(14px);
+    }
+    .gameLayer[open] {
+      transform: translateY(18px);
     }
   }
 }

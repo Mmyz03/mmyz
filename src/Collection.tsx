@@ -14,7 +14,7 @@ export default function Collection() {
       <Shelf title="Where It All Began" entries={favourites} />
       {state?.regions ? (
         <Suspense fallback={<p role="status">Opening Pokémon…</p>}>
-          <Regions />
+          <Regions game={state.game} />
         </Suspense>
       ) : game ? (
         <Detail game={game} />

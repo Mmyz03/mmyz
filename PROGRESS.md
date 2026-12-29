@@ -206,3 +206,13 @@ The desktop navigation now converges on a 56px floating control and reverses on 
 A tab-local snapshot identifies the section independently of stale URL fragments. Reloads open its curtain before paint, restore the measured offset and retain the 800 ms title hold. Rechecking the offset when the scrollbar unlocks corrected a 22px drift at Contact. All eight section offsets matched on both desktop and mobile. Chrome measured a constant 1351px body width in a 1366px viewport during collapse, panel entry, exit and return.
 
 TypeScript, lint, unit and isolated integration tests, production build and browser, refinements, sections, reload, work, visual and journey checks passed. Reviewed screenshots in checks/task21-*. Three local mobile Lighthouse runs scored 91, 92 and 91 for performance, with 100 for accessibility, best practices and SEO. Median blocking time was 260 ms, LCP was 2.6 s and CLS was zero. Local port 5174 returned HTTP 200.
+
+## Task 22 — Animation and UI refinements
+
+Scoped the focus-ring exception to programmatic section targets and entrance curtains. Verified keyboard focus remains visible on controls. The eight language-tagged greetings run for 1.34 seconds before the prepared hero reveal. Inspected Arabic and Devanagari rendering. All 16 desktop and mobile section offsets were restored.
+
+The game collection now keeps nested dialogs mounted while their 400 ms fade, slide and backdrop transitions finish. Tests checked both phases, reduced motion, history, parent scroll, focus and width. The fixed 63px menu hit area contains a separately moving disc and icon. Chrome verified directional fill origins from all four edges for both icons, independent displacement and touch behavior.
+
+TypeScript, ESLint, automated and isolated integration tests, build, browser, reload, sections, refinements, journey, visual, work and axe passed. Checked 17 viewport sizes. Screenshots are in checks/task22-*. The local website returned HTTP 200 on port 5174.
+
+Initial mobile Lighthouse scores varied from 74 to 88. Three alternating runs per build returned 83, 81 and 84 on 82ec71f and 88, 88 and 88 on Task 22. Median blocking time was 530 ms and 320 ms respectively. Both measured 2.6 s LCP, zero CLS and 100 each for accessibility, best practices and SEO.

@@ -4,7 +4,6 @@ import {
   useEffect,
   useLayoutEffect,
   useRef,
-  useSyncExternalStore,
   type ReactNode,
 } from "react";
 import {
@@ -16,17 +15,46 @@ import {
 } from "./games";
 
 type State = { journey: number; regions?: boolean; game?: string };
-const read = (): State => history.state;
-function subscribe(update: () => void) {
-  window.addEventListener("popstate", update);
-  window.addEventListener("journeychange", update);
-  return () => {
-    window.removeEventListener("popstate", update);
-    window.removeEventListener("journeychange", update);
-  };
-}
+const read = (): State | null => history.state;
+// Keep the current modal mounted and its parent locked until both the
+// panel and backdrop finish leaving, including on browser Back.
 export function useJourneyState() {
-  return useSyncExternalStore(subscribe, read);
+  const [visible, setVisible] = useState(read);
+  useLayoutEffect(() => {
+    let revision = 0;
+    async function update() {
+      const next = read();
+      const ticket = ++revision;
+      const layers =
+        document.querySelectorAll<HTMLDialogElement>(".gameLayer[open]");
+      const pending: Promise<Animation>[] = [];
+      for (const layer of layers) {
+        const leaving = layer.classList.contains("detail")
+          ? !next?.game
+          : !next?.regions;
+        layer.classList.toggle("leaving", leaving);
+        if (leaving) {
+          for (const animation of layer.getAnimations({ subtree: true })) {
+            if (
+              animation instanceof CSSTransition &&
+              animation.transitionProperty === "opacity"
+            )
+              pending.push(animation.finished);
+          }
+        }
+      }
+      if (pending.length) await Promise.allSettled(pending);
+      if (revision === ticket) setVisible(next);
+    }
+    window.addEventListener("popstate", update);
+    window.addEventListener("journeychange", update);
+    return () => {
+      revision++;
+      window.removeEventListener("popstate", update);
+      window.removeEventListener("journeychange", update);
+    };
+  }, []);
+  return visible;
 }
 function select(entry: Game | typeof special, button: HTMLButtonElement) {
   positions.delete("collection" in entry ? "regions" : entry.title);
@@ -147,19 +175,7 @@ export function Layer({
     };
   }, []);
   function back() {
-    const d = ref.current!;
-    if (d.dataset.leaving) return;
-    d.dataset.leaving = "true";
-    const state = read();
-    const finish = () => {
-      if (d.open && read() === state) history.back();
-    };
-    if (matchMedia("(prefers-reduced-motion:reduce)").matches) finish();
-    else
-      d.animate(
-        [{ opacity: 1 }, { opacity: 0, transform: "translateY(10px)" }],
-        { duration: 150, fill: "forwards" },
-      ).onfinish = finish;
+    if (!ref.current?.classList.contains("leaving")) history.back();
   }
   return (
     <dialog

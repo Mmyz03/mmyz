@@ -2007,3 +2007,7 @@ This supersedes the persistent desktop menu and the one-second hold from Task 19
 ## Task 21 — Navigation smoothness and entrance refinement
 
 Task 21 supersedes Task 03’s unconditional return to the hero. Fresh visits and hero reloads play four greetings. On a section reload, restore the visible section and offset beneath its dotted curtain, including after manual scrolling. Keep the 800 ms hold, Escape and the reduced-motion bypass. Omit Welcome and the Skip Intro button. Keep the desktop navigation collapse reversible, the mobile menu available at all times and the hamburger and close controls aligned. Preserve gallery and project history.
+
+## Task 22 — Animation and UI refinements
+
+Task 22 uses Hello for 500 ms, followed by السلام عليكم, नमस्कार, Hola, Olá, Bonjour, Ciao and Hallo for 120 ms each. Preserve the 1.34 s sequence, section-aware reloads and keyboard focus on interactive controls. This supersedes the four-word entrance and 56px menu button. Use a 63px magnetic control with directional blue fill and reversible transitions for game panels and overlays.

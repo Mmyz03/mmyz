@@ -321,7 +321,7 @@ try {
       if (
         items.some(
           (r, i) =>
-            r.height > 56 ||
+            r.height > (innerWidth < 980 ? 63 : 56) ||
             r.left < 0 ||
             r.right > innerWidth ||
             (i && items[i - 1].right >= r.left),
