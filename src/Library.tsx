@@ -7,7 +7,13 @@ import {
   useSyncExternalStore,
   type ReactNode,
 } from "react";
-import { special, summary, type Game, type Profile } from "./games";
+import {
+  special,
+  pokemonSubtitle,
+  summary,
+  type Game,
+  type Profile,
+} from "./games";
 
 type State = { journey: number; regions?: boolean; game?: string };
 const read = (): State => history.state;
@@ -45,7 +51,7 @@ function Status({ entry }: { entry: Game | typeof special }) {
   if ("collection" in entry)
     return (
       <small>
-        A Journey Through Generations
+        {pokemonSubtitle}
         <br />
         {summary}
       </small>
@@ -112,7 +118,7 @@ export const Shelf = memo(function Shelf({
                     {entry.year} · {entry.genre}
                   </span>
                 )}
-                <Status entry={entry} />
+                {!("genre" in entry) && <Status entry={entry} />}
               </span>
             </button>
           </li>
@@ -177,7 +183,7 @@ export function Layer({
       <div className="caseBar">
         <div className="wrap">
           <small>
-            {name === "regions" ? "My Gaming Journey" : "Game details"}
+            {name === "regions" ? "Beyond Code & Reality" : "Game details"}
           </small>
           <button onClick={back}>
             {name === "regions" ? "← Back" : "Close ×"}

@@ -75,3 +75,7 @@ The gallery uses square frames with object-fit contain to align icons and covers
 ## Task 17 — Gaming collection
 
 Keep the four active covers in one desktop row and two columns on smaller screens. Use a compact profile with a copy icon and inline status, a champagne accent for the historical PUBG Mobile rank and italics for the Getting Over It note. Give the single Pokémon card a horizontal image and caption. Center the play and recommendation invitations in sequence.
+
+## Task 18 — Beyond Code & Reality
+
+Use the full gaming setup in the compact button and collection banner. Pulse the controller and monitor light gently. Limit pointer movement to lighting and dust. Keep the plants and desk still. Game cards show titles without status labels. Regional cards retain platform and year.

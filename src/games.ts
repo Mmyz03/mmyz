@@ -27,6 +27,8 @@ export type Game = Entry & { year: number; description: string } & (
       }
   );
 export type Region = { name: string; accent: string; games: Game[] };
+export const pokemonSubtitle =
+  "A journey that began in my childhood and never truly ended.";
 export const special: Entry & { collection: true } = {
   title: "Pokémon",
   art: { file: "/games/pokemon.webp" },

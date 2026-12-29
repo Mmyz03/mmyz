@@ -1991,3 +1991,7 @@ The supplied images cover all 27 main entries and 26 regional editions. Show Vio
 ## Task 17 — Gaming collection
 
 This supersedes the Task 15 shelf order. Currently Playing has four profiles including BGMI, Completed Games has 22 titles ending with Bully and Getting Over It, and Personal Favourite holds Pokémon. The 26 editions across nine regions bring the total to 52 titles and 53 clickable entries. GAMES.md records the exact order, IDs and image provenance. End with “Hop on, let's play together.” then “Have a game in mind?” and the existing recommendation link to the empty Whisper Tree form.
+
+## Task 18 — Beyond Code & Reality
+
+Task 18 supersedes the previous collection and shelf names. Keep “A collection of worlds I have explored.” under Beyond Code & Reality. Current Rotation holds the four public profiles, Past Adventures the 22 completed titles and Where It All Began the Pokémon collection. The closing invitation points to Current Rotation. Both Pokémon views use “A journey that began in my childhood and never truly ended.”

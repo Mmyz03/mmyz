@@ -60,7 +60,7 @@ try {
     const card = p.locator(".journeyCard");
     const panel = p.locator(".journeyDialog");
     const shot = (label) =>
-      p.screenshot({ path: "checks/task17-" + device + "-" + label + ".png" });
+      p.screenshot({ path: "checks/task18-" + device + "-" + label + ".png" });
     await p.locator("#play").evaluate((n) => n.scrollIntoView());
     await card.locator("img").evaluate((n) => n.decode());
     assert.equal(loaded, false);
@@ -143,10 +143,12 @@ try {
     await p.mouse.move(1, 1);
     await p.waitForTimeout(400);
     await p.locator("#play").screenshot({
-      path: "checks/task17-" + device + "-play.png",
+      path: "checks/task18-" + device + "-play.png",
       style: "nav,.backTop{visibility:hidden!important}",
     });
     await card.evaluate((n) => n.scrollIntoView({ block: "center" }));
+    await shot("dashboard");
+    assert.equal(await card.locator(".lit").count(), 0);
     if (device === "desktop") {
       await p.emulateMedia({ reducedMotion: "no-preference" });
       await card.hover();
@@ -155,10 +157,17 @@ try {
         await card.evaluate(
           (n) =>
             getComputedStyle(n).opacity === "1" &&
-            getComputedStyle(n.querySelector("img")).transform !== "none",
+            getComputedStyle(n.querySelector("img")).transform === "none" &&
+            n.querySelector(".setupScene.lit") !== null,
         ),
       );
       await shot("hover");
+      await card.hover({ position: { x: 25, y: 35 } });
+      assert.ok(
+        await card
+          .locator(".setupScene")
+          .evaluate((n) => parseFloat(n.style.getPropertyValue("--dx")) < 0),
+      );
     }
     const y = await p.evaluate(() => scrollY);
     if (mobile) await card.tap();
@@ -166,7 +175,12 @@ try {
     await panel.locator(".invitation").waitFor();
     await p.waitForTimeout(650);
     assert.equal(loaded, true);
-    assert.equal(await panel.locator("h2").innerText(), "My Gaming Journey");
+    assert.equal(await card.locator(".lit").count(), 0);
+    await shot("banner");
+    assert.equal(
+      await panel.locator("h2").innerText(),
+      "Beyond Code & Reality",
+    );
     const expected = [
       "Genshin Impact",
       "VALORANT",
@@ -398,16 +412,25 @@ try {
     assert.deepEqual(
       await panel.locator(".collectionHeading h3").allTextContents(),
       [
-        "01 / Currently Playing",
-        "02 / Completed Games",
-        "03 / Personal Favourite",
+        "01 / Current Rotation",
+        "02 / Past Adventures",
+        "03 / Where It All Began",
       ],
     );
     assert.equal(
-      await main.filter({ hasText: "Currently Playing" }).count(),
-      4,
+      await main
+        .filter({ hasText: /Currently Playing|Completed|Personal Favourite/ })
+        .count(),
+      0,
     );
-    assert.equal(await main.filter({ hasText: "Completed" }).count(), 22);
+    assert.match(
+      await main.last().innerText(),
+      /A journey that began in my childhood and never truly ended\./,
+    );
+    assert.match(
+      await panel.locator(".invitation").innerText(),
+      /Current Rotation/,
+    );
     await checkImages(main, 0);
     if (device !== "desktop") assert.ok(covers.size < 27);
     await center(main.nth(1));
@@ -499,6 +522,7 @@ try {
       "Have a game in mind?",
     ]);
     await shot("invitation");
+    assert.equal(await panel.locator(".setupScene.lit").count(), 0);
     assert.equal(await p.evaluate(() => scrollY), y);
     assert.equal((await panel.locator(".caseBar").boundingBox()).y, 0);
     if (device === "desktop") {

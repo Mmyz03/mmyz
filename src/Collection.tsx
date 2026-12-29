@@ -9,9 +9,9 @@ export default function Collection() {
   const game = mainGames.find((g) => g.title === state?.game);
   return (
     <div className="wrap journeyBody">
-      <Shelf number={1} title="Currently Playing" entries={playing} />
-      <Shelf number={2} title="Completed Games" entries={completedGames} />
-      <Shelf number={3} title="Personal Favourite" entries={favourites} />
+      <Shelf number={1} title="Current Rotation" entries={playing} />
+      <Shelf number={2} title="Past Adventures" entries={completedGames} />
+      <Shelf number={3} title="Where It All Began" entries={favourites} />
       {state?.regions ? (
         <Suspense fallback={<p role="status">Opening Pokémon…</p>}>
           <Regions />
@@ -22,9 +22,9 @@ export default function Collection() {
       <details className="credits">
         <summary>Artwork credits</summary>
         <p>
-          My Gaming Journey was created under Riot Games’ “Legal Jibber Jabber”
-          policy using assets owned by Riot Games. Riot Games does not endorse
-          or sponsor this project.
+          Beyond Code &amp; Reality was created under Riot Games’ “Legal Jibber
+          Jabber” policy using assets owned by Riot Games. Riot Games does not
+          endorse or sponsor this project.
         </p>
         <p>
           Clash of Clans — This material is unofficial and is not endorsed by
@@ -40,7 +40,7 @@ export default function Collection() {
         <div>
           <h3>Hop on, let's play together.</h3>
           <p>
-            Find my gaming IDs in the Currently Playing collection. See you
+            Find my gaming IDs in the Current Rotation collection. See you
             in-game!
           </p>
         </div>

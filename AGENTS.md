@@ -44,3 +44,7 @@ Use the owner-supplied archive in GAMES.md in place of the former five-image set
 ## Task 17 — Gaming collection
 
 Preserve the three shelves and order in GAMES.md. Show public IDs only in active game details. Copy only the identifier after a visitor clicks. Attribute Season 14 Conqueror to PUBG Mobile. Keep Pokémon separate and preserve both lazy imports.
+
+## Task 18 — Beyond Code & Reality
+
+Use the supplied setup for Beyond Code & Reality. Keep ambient effects local to visible scenes and disable them with reduced motion. Preserve the shelf order in GAMES.md and keep status labels off gallery cards.

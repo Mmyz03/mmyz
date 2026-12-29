@@ -1,4 +1,10 @@
-import { indexByRegion, summary, type Region, type Game } from "./games";
+import {
+  indexByRegion,
+  pokemonSubtitle,
+  summary,
+  type Region,
+  type Game,
+} from "./games";
 import { Shelf, Layer, Detail, useJourneyState } from "./Library";
 const details: Record<
   (typeof indexByRegion)[number]["titles"][number],
@@ -227,9 +233,13 @@ export default function Regions() {
     <Layer name="regions" label="regionTitle">
       <div className="wrap journeyBody">
         <div className="personal">
-          <small>Personal Favourite</small>
+          <small>Where It All Began</small>
           <h2 id="regionTitle">Pokémon</h2>
-          <p>A Journey Through Generations · {summary}</p>
+          <p>
+            {pokemonSubtitle}
+            <br />
+            {summary}
+          </p>
           <p>
             Pokémon holds a special place in my gaming journey. From exploring
             Kanto in Pokémon FireRed to experiencing the open world of Paldea, I

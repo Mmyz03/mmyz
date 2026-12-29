@@ -2,8 +2,6 @@
   position: relative;
   align-self: center;
   width: 100%;
-  aspect-ratio: 1.83;
-  min-height: 210px;
   overflow: hidden;
   border: 1px solid #e6bb826b;
   border-radius: 14px;
@@ -14,18 +12,20 @@
     border-color 0.4s,
     box-shadow 0.4s;
 }
-.journeyCard img {
-  position: absolute;
-  inset: 0;
+.setupScene,
+.setupScene img {
+  display: block;
   width: 100%;
   height: auto;
-  mask-image: linear-gradient(black 66%, transparent);
+}
+.setupScene {
+  position: relative;
+  overflow: hidden;
+  pointer-events: none;
 }
 .journeyCopy {
-  position: absolute;
-  inset: auto 0 0;
-  padding: 45px clamp(14px, 2vw, 32px) clamp(16px, 2vw, 32px);
-  background: linear-gradient(transparent, #0c0d0cdb 55%);
+  display: block;
+  padding: clamp(14px, 1.6vw, 24px);
   font-size: clamp(15px, 1.2vw, 18px);
   line-height: 1.5;
 }
@@ -54,13 +54,14 @@
   box-shadow: 0 12px 30px #0005;
 }
 .journeyBanner {
-  display: flex;
-  align-items: end;
-  min-height: clamp(330px, 39vw, 640px);
-  padding-block: 32px;
-  background:
-    linear-gradient(transparent 50%, #141312 99%),
-    url(/journey.webp) center top/100% auto no-repeat;
+  position: relative;
+}
+.journeyBanner .wrap {
+  position: relative;
+  margin-top: clamp(-75px, -5vw, -16px);
+}
+.journeyBanner .setupScene {
+  mask-image: linear-gradient(black 78%, transparent);
 }
 .journeyBanner h2 {
   font-size: clamp(32px, 3.3vw, 48px);
@@ -118,12 +119,6 @@
   font-size: 0.93rem;
 }
 @media (max-width: 760px) {
-  .journeyBanner {
-    min-height: calc(40vw + 130px);
-    padding-bottom: 16px;
-    background-image:
-      linear-gradient(transparent 22vw, #141312 45vw), url(/journey.webp);
-  }
   .journeyDialog .caseBar small {
     font-size: 12px;
     letter-spacing: 0;
@@ -134,18 +129,79 @@
   }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .journeyCard img,
   .journeyArrow,
   .covers img {
     transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
   }
-  .journeyCard:hover img {
-    transform: scale(1.035);
-  }
+
   .journeyCard:hover .journeyArrow {
     transform: translate(3px, -3px);
   }
   .covers li:hover img {
     transform: translateY(-5px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Align a second exposure of just the controller with the source pixels. */
+  .setupScene.lit::after {
+    content: "";
+    position: absolute;
+    left: 46.1%;
+    top: 41%;
+    width: 14%;
+    height: 14%;
+    background: url(/journey.webp) 53.60465% 47.67442% / 714.28571% 714.28571%;
+    mask-image: radial-gradient(ellipse 50% 50%, black 83%, transparent);
+    filter: brightness(1.85);
+    animation: controllerPulse 5s ease-in-out infinite alternate;
+  }
+  .lit .monitorLight,
+  .lit .setupDust {
+    position: absolute;
+    translate: var(--dx, 0px) var(--dy, 0px);
+    transition: translate 650ms ease-out;
+  }
+  .lit .monitorLight {
+    inset: 29% 26% 34% 32%;
+    background: radial-gradient(ellipse, #f5e1bf23, transparent 70%);
+    animation: controllerPulse 6.5s ease-in-out infinite alternate;
+  }
+  .lit .setupDust {
+    inset: 0;
+    background:
+      radial-gradient(circle at 7% 29%, #ffe6bf 1px, transparent 1.5px),
+      radial-gradient(circle at 16% 63%, #fff9 1px, transparent 2px),
+      radial-gradient(circle at 27% 48%, #ffe6bf 1px, transparent 1.6px),
+      radial-gradient(circle at 34% 20%, #fff9 1px, transparent 2px),
+      radial-gradient(circle at 39% 59%, #ffdaaa 1px, transparent 1.6px),
+      radial-gradient(circle at 48% 38%, #fff9 1px, transparent 2px),
+      radial-gradient(circle at 57% 68%, #ffe6bf 1px, transparent 1.6px),
+      radial-gradient(circle at 68% 44%, #fffa 1px, transparent 1.8px),
+      radial-gradient(circle at 75% 19%, #ffe6bf 1px, transparent 1.6px),
+      radial-gradient(circle at 86% 55%, #fff9 1px, transparent 2px),
+      radial-gradient(circle at 94% 72%, #ffe6bf 1px, transparent 1.6px);
+    animation: setupDrift 13s ease-in-out infinite alternate;
+  }
+  @keyframes controllerPulse {
+    from {
+      opacity: 0.08;
+    }
+    to {
+      opacity: 0.65;
+    }
+  }
+  @keyframes setupDrift {
+    from {
+      opacity: 0.12;
+      transform: translate(-0.4%, 2%);
+    }
+    55% {
+      opacity: 0.5;
+    }
+    to {
+      opacity: 0.18;
+      transform: translate(0.6%, -4%);
+    }
   }
 }

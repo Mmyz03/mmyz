@@ -178,3 +178,9 @@ Built on ea9803d to retain the Johto covers and Violet-first order. Four active 
 TypeScript, ESLint, automated and HTTP tests, production build, browser, refinements, sections, visual, work and journey suites passed. Chrome checked 17 sizes, all 53 entries, nested navigation, axe and the empty recommendation form. Tests simulated clipboard writes and denial, touch and Whisper data. See checks/task17.html for 109 screenshots. Local port 5174 served the portfolio and both replacements.
 
 Three local mobile Lighthouse performance scores were 88, 94 and 95. Accessibility, best practices and SEO were 100. FCP was 1.2 s, LCP 2.6 s, CLS zero and median TBT 180 ms. Chrome at 1440 × 900 requested zero game images initially and ten upon opening. Regional code loaded on selection. Scripted gallery scroll intervals measured 16.7 ms median and 16.8 ms p95.
+
+## Task 18 — Beyond Code & Reality
+
+Renamed all three shelves, removed status labels from gallery cards and updated the Pokémon subtitle and invitation. The original dashboard subtitle remains. The user-supplied setup is a full-resolution lossless WebP with identical decoded RGB pixels. Both views animate the logo, monitor light and dust only while visible and motion is allowed. The plants remain fixed to avoid distorting the image.
+
+Typecheck, ESLint, automated and HTTP tests, production build, browser, journey, refinements, sections, visual and work passed. Verified 17 viewport dimensions, axe, reduced motion and offscreen behavior. Review checks/task18.html. Local Chrome measured 16.7 ms median and 16.9 ms p95 intervals with dashboard effects active at 1440 × 900. Zero initial game cover requests. One mobile Lighthouse run scored 97 performance and 100 each for accessibility, best practices and SEO. LCP 2.6 s, TBT 90 ms, CLS 0. Port 5174 returned HTTP 200.

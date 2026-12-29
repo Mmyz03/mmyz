@@ -321,3 +321,11 @@ dialog.detail {
     padding: 10px;
   }
 }
+
+.journeyBody > .shelf .gameChoice:not(.favourite) .gameInfo {
+  min-height: 0;
+  padding-block: clamp(15px, 1.6vw, 24px);
+}
+.favourite .gameInfo small {
+  text-wrap: pretty;
+}

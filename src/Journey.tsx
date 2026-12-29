@@ -2,9 +2,76 @@ import { lazy, Suspense, useLayoutEffect, useRef, useState } from "react";
 import "./journey.css";
 
 const Collection = lazy(() => import("./Collection"));
-const title = "My Gaming Journey";
+const title = "Beyond Code & Reality";
 const subtitle = "A collection of worlds I have explored.";
 const motion = () => !matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function Setup({ covered = false }: { covered?: boolean }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  useLayoutEffect(() => {
+    const scene = ref.current!;
+    if (covered) return;
+    let visible = false;
+    const preference = matchMedia("(prefers-reduced-motion: reduce)");
+    function move(e: PointerEvent) {
+      if (e.pointerType !== "mouse") return;
+      const box = scene.getBoundingClientRect();
+      scene.style.setProperty(
+        "--dx",
+        ((e.clientX - box.left) / box.width - 0.5) * 14 + "px",
+      );
+      scene.style.setProperty(
+        "--dy",
+        ((e.clientY - box.top) / box.height - 0.5) * 10 + "px",
+      );
+    }
+    function reset() {
+      scene.style.removeProperty("--dx");
+      scene.style.removeProperty("--dy");
+    }
+    const parent = scene.parentElement!;
+    function update() {
+      const active = visible && !document.hidden && !preference.matches;
+      scene.classList.toggle("lit", active);
+      if (active) {
+        parent.addEventListener("pointermove", move);
+        parent.addEventListener("pointerleave", reset);
+      } else {
+        parent.removeEventListener("pointermove", move);
+        parent.removeEventListener("pointerleave", reset);
+        reset();
+      }
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      update();
+    });
+    observer.observe(scene);
+    document.addEventListener("visibilitychange", update);
+    preference.addEventListener("change", update);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", update);
+      preference.removeEventListener("change", update);
+      visible = false;
+      update();
+    };
+  }, [covered]);
+  return (
+    <span className="setupScene" ref={ref} aria-hidden="true">
+      <img
+        src="/journey.webp"
+        width="1671"
+        height="941"
+        alt=""
+        loading="lazy"
+        decoding="async"
+      />
+      <span className="monitorLight" />
+      <span className="setupDust" />
+    </span>
+  );
+}
 
 export default function Journey() {
   const [open, setOpen] = useState(false);
@@ -78,14 +145,7 @@ export default function Journey() {
         onClick={show}
         aria-haspopup="dialog"
       >
-        <img
-          src="/journey.webp"
-          width="1860"
-          height="846"
-          alt=""
-          loading="lazy"
-          decoding="async"
-        />
+        <Setup covered={open} />
         <span className="journeyCopy">
           <span>{title}</span>
           {subtitle}
@@ -116,6 +176,7 @@ export default function Journey() {
             </div>
           </div>
           <div className="journeyBanner">
+            <Setup />
             <div className="wrap">
               <h2 id="journeyTitle">{title}</h2>
               <p>{subtitle}</p>

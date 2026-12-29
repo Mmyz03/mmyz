@@ -1,4 +1,4 @@
-# My Gaming Journey · Source register
+# Beyond Code & Reality · Source register
 
 The owner supplied the order, status, introduction and rank. Years refer to the first full release anywhere, including Japan for early Pokémon games. Early access and prototypes are excluded. The two Uncharted entries use their standalone dates. The Last of Us Part I uses the remake date.
 
@@ -25,37 +25,39 @@ The owner supplied both Task 17 replacements. BGMI (512 × 512, 45,868 bytes) re
 
 Only the ID value is copied. The owner’s personal note for Getting Over It reads “My most hated game, but somehow, I made it through.” Keep it separate from the description.
 
+The Pokémon card and regional introduction share the subtitle “A journey that began in my childhood and never truly ended.”
+
 ## Display order
 
 | Shelf or region | Title | WebP | Upload |
 |---|---|---|---|
-| Currently Playing | [Genshin Impact](https://www.playstation.com/en-us/games/genshin-impact/) | genshin.webp | f6d4d0ce |
-| Currently Playing | [VALORANT](https://www.riotgames.com/en/news/starting-the-valorant-journey) | valorant.webp | ddb3eaf3 |
-| Currently Playing | [Clash of Clans](https://supercell.com/en/about-us/) | clans.webp | 423ae184 |
-| Currently Playing | Battlegrounds Mobile India (BGMI) | bgmi.webp | 949ba57b |
-| Completed Games | [Red Dead Redemption 2](https://www.rockstargames.com/newswire/article/4k412883895ka4/Red-Dead-Redemption-2-Now-Available) | reddeadredemption2.webp | edbae672 |
-| Completed Games | [Sekiro: Shadows Die Twice](https://store.steampowered.com/app/814380/Sekiro_Shadows_Die_Twice/) | sekiro.webp | d66b452f |
-| Completed Games | [Elden Ring](https://store.steampowered.com/app/1245620/ELDEN_RING//) | elden-ring.webp | 1fc87c54 |
-| Completed Games | [Elden Ring Nightreign](https://store.steampowered.com/app/2622380/ELDEN_RING/) | nightreign.webp | e1d3c17c |
-| Completed Games | [Grand Theft Auto V](https://www.rockstargames.com/newswire/article/o349k552518949/grand-theft-auto-v-now-available.html) | V.webp | 3d9d2274 |
-| Completed Games | [Detroit: Become Human](https://blog.playstation.com/?p=198746) | detroit.webp | ed47f00f |
-| Completed Games | [The Last of Us Part I](https://www.playstation.com/en-us/games/the-last-of-us-part-i/) | last-of-us-i.webp | e9123e36 |
-| Completed Games | [The Last of Us Part II](https://www.playstation.com/en-us/games/the-last-of-us-part-ii/) | last-of-us-ii.webp | ce4690f9 |
-| Completed Games | [Ghost of Tsushima](https://www.playstation.com/en-us/games/ghost-of-tsushima/) | tsushima.webp | 690be8b6 |
-| Completed Games | [Uncharted 4: A Thief's End](https://blog.playstation.com/archive/2016/05/10/uncharted-4-a-thiefs-end-is-out-today) | uncharted-4.webp | 9a6900aa |
-| Completed Games | [Uncharted: The Lost Legacy](https://store.playstation.com/en-us/product/UP9000-CUSA07737_00-UNCHD4LOSTLEGACY/) | lost-legacy.webp | 67db18f8 |
-| Completed Games | [Dishonored](https://store.steampowered.com/app/205100/Dishonored/) | dishonored.webp | da11009b |
-| Completed Games | [Dishonored 2](https://store.steampowered.com/app/403640/Dishonored_2/) | dishonored-2.webp | 14d33942 |
-| Completed Games | [Dishonored: Death of the Outsider](https://store.steampowered.com/app/614570/Dishonored_Death_of_the_Outsider/) | outsider.webp | 3f5554ac |
-| Completed Games | [Tomb Raider (2013)](https://www.tombraider.com/products/games) | tomb-raider.webp | 6ab6431c |
-| Completed Games | [Rise of the Tomb Raider](https://www.tombraider.com/products/games) | rise.webp | 160377c9 |
-| Completed Games | [Shadow of the Tomb Raider](https://www.tombraider.com/products/games) | shadow.webp | 44ce4bc8 |
-| Completed Games | [The Forest](https://store.steampowered.com/app/242760/The_Forest/) | forest.webp | 966a6efa |
-| Completed Games | [Sons of the Forest](https://store.steampowered.com/app/1326470/Sons_of_The_Forest/) | sons.webp | e70a3023 |
-| Completed Games | [Raft](https://store.steampowered.com/app/648800/Raft/) | raft.webp | bdd81588 |
-| Completed Games | [Bully](https://www.rockstargames.com/bully) | bully.webp | 8f8ce1bd |
-| Completed Games | [Getting Over It with Bennett Foddy](https://store.steampowered.com/app/240720/getting_over_it_with_bennett_foddy/) | getting-over-it.webp | d848b5e9 |
-| Personal Favourite | Pokémon | pokemon.webp | 37c6e3a6 |
+| Current Rotation | [Genshin Impact](https://www.playstation.com/en-us/games/genshin-impact/) | genshin.webp | f6d4d0ce |
+| Current Rotation | [VALORANT](https://www.riotgames.com/en/news/starting-the-valorant-journey) | valorant.webp | ddb3eaf3 |
+| Current Rotation | [Clash of Clans](https://supercell.com/en/about-us/) | clans.webp | 423ae184 |
+| Current Rotation | Battlegrounds Mobile India (BGMI) | bgmi.webp | 949ba57b |
+| Past Adventures | [Red Dead Redemption 2](https://www.rockstargames.com/newswire/article/4k412883895ka4/Red-Dead-Redemption-2-Now-Available) | reddeadredemption2.webp | edbae672 |
+| Past Adventures | [Sekiro: Shadows Die Twice](https://store.steampowered.com/app/814380/Sekiro_Shadows_Die_Twice/) | sekiro.webp | d66b452f |
+| Past Adventures | [Elden Ring](https://store.steampowered.com/app/1245620/ELDEN_RING//) | elden-ring.webp | 1fc87c54 |
+| Past Adventures | [Elden Ring Nightreign](https://store.steampowered.com/app/2622380/ELDEN_RING/) | nightreign.webp | e1d3c17c |
+| Past Adventures | [Grand Theft Auto V](https://www.rockstargames.com/newswire/article/o349k552518949/grand-theft-auto-v-now-available.html) | V.webp | 3d9d2274 |
+| Past Adventures | [Detroit: Become Human](https://blog.playstation.com/?p=198746) | detroit.webp | ed47f00f |
+| Past Adventures | [The Last of Us Part I](https://www.playstation.com/en-us/games/the-last-of-us-part-i/) | last-of-us-i.webp | e9123e36 |
+| Past Adventures | [The Last of Us Part II](https://www.playstation.com/en-us/games/the-last-of-us-part-ii/) | last-of-us-ii.webp | ce4690f9 |
+| Past Adventures | [Ghost of Tsushima](https://www.playstation.com/en-us/games/ghost-of-tsushima/) | tsushima.webp | 690be8b6 |
+| Past Adventures | [Uncharted 4: A Thief's End](https://blog.playstation.com/archive/2016/05/10/uncharted-4-a-thiefs-end-is-out-today) | uncharted-4.webp | 9a6900aa |
+| Past Adventures | [Uncharted: The Lost Legacy](https://store.playstation.com/en-us/product/UP9000-CUSA07737_00-UNCHD4LOSTLEGACY/) | lost-legacy.webp | 67db18f8 |
+| Past Adventures | [Dishonored](https://store.steampowered.com/app/205100/Dishonored/) | dishonored.webp | da11009b |
+| Past Adventures | [Dishonored 2](https://store.steampowered.com/app/403640/Dishonored_2/) | dishonored-2.webp | 14d33942 |
+| Past Adventures | [Dishonored: Death of the Outsider](https://store.steampowered.com/app/614570/Dishonored_Death_of_the_Outsider/) | outsider.webp | 3f5554ac |
+| Past Adventures | [Tomb Raider (2013)](https://www.tombraider.com/products/games) | tomb-raider.webp | 6ab6431c |
+| Past Adventures | [Rise of the Tomb Raider](https://www.tombraider.com/products/games) | rise.webp | 160377c9 |
+| Past Adventures | [Shadow of the Tomb Raider](https://www.tombraider.com/products/games) | shadow.webp | 44ce4bc8 |
+| Past Adventures | [The Forest](https://store.steampowered.com/app/242760/The_Forest/) | forest.webp | 966a6efa |
+| Past Adventures | [Sons of the Forest](https://store.steampowered.com/app/1326470/Sons_of_The_Forest/) | sons.webp | e70a3023 |
+| Past Adventures | [Raft](https://store.steampowered.com/app/648800/Raft/) | raft.webp | bdd81588 |
+| Past Adventures | [Bully](https://www.rockstargames.com/bully) | bully.webp | 8f8ce1bd |
+| Past Adventures | [Getting Over It with Bennett Foddy](https://store.steampowered.com/app/240720/getting_over_it_with_bennett_foddy/) | getting-over-it.webp | d848b5e9 |
+| Where It All Began | Pokémon | pokemon.webp | 37c6e3a6 |
 | Kanto | Pokémon FireRed Version | firered.webp | 8a22d0f3 |
 | Kanto | Pokémon LeafGreen Version | leafgreen.webp | 0c9e4a0f |
 | Johto | Pokémon HeartGold Version | heartgold.webp | dc7a5681 |
