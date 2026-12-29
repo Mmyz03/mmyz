@@ -44,7 +44,7 @@ export const skills = [
     "Multiplayer networking",
   ],
 ] as const;
-export const history = [
+export const volumes = [
   [
     "Experience",
     [
@@ -61,6 +61,20 @@ export const history = [
       "Project role",
       "Full-stack development",
       "I-HEART · Model integration, API and patient interface",
+    ],
+  ],
+  [
+    "Leadership Activities",
+    [
+      "Nexathon 2026",
+      "College-Level Hackathon Participant",
+      "Collaborated on HisabKitab, a voice billing and inventory app.",
+    ],
+    ["NOVA Forum", "Additional General Secretary", "Student forum leadership"],
+    [
+      "ArenaX · STEM’25",
+      "Organizer",
+      "Part of the organizing team for ArenaX.",
     ],
   ],
   [
@@ -85,19 +99,5 @@ export const history = [
     "Certifications",
     ["Cisco Networking Academy", "Networking Basics"],
     ["NPTEL", "Discrete Mathematics"],
-  ],
-  [
-    "Achievements & Leadership",
-    [
-      "Nexathon 2026",
-      "College-Level Hackathon Participant",
-      "Collaborated on HisabKitab, a voice billing and inventory app.",
-    ],
-    ["NOVA Forum", "Additional General Secretary", "Student forum leadership"],
-    [
-      "ArenaX · STEM’25",
-      "Organizer",
-      "Part of the organizing team for ArenaX.",
-    ],
   ],
 ] as const;

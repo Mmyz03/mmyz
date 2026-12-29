@@ -93,3 +93,7 @@ Keep the floating control dark with a white icon at rest. On mouse entry, expand
 ## Task 23 — Link and form interactions
 
 Project, game, research and social actions keep their typography and ease back over 320 ms on mouse exit. The return arrow shares the menu’s directional blue fill and two-axis movement. Reserve 6px beyond its resting edge for nearby controls. Retain the public Whisper Tree form’s fine rules and add a warm brown inset focus outline to the active field. The rounded submit button stays black with white text during magnetic movement, press and submission.
+
+## Task 24 — Experience bookshelf and layout stability
+
+Experience uses four embossed hardcovers on walnut shelves. Forest, burgundy, navy and brown covers pair gilt rules with line emblems. Open from the selected cover into a dimmed, cream spread. Single pages replace spreads at 720px and below. Keep the page stack scrollable on short displays. Reserve the root gutter through dialog transitions and let only the curtain extend across the track.

@@ -222,3 +222,9 @@ Initial mobile Lighthouse scores varied from 74 to 88. Three alternating runs pe
 Removed the permanent action link border and refined magnetic return easing. Shared the menu’s independent disc, icon and directional blue fill with the 50px Back to top button. Adjusted clearance for the larger button. Limited warm inset focus indicators to Name and Write a note. Send Whisper stays black with white text on hover and press.
 
 TypeScript, ESLint, automated tests, isolated integration, build and all seven Chrome suites passed. Verified all eight project showcases on desktop and touch, 17 responsive sizes, all four arrow entry directions, reduced motion, focus, the return curtain, form validation and submission with isolated data. Inspected checks/task23-1366-form.png and checks/task23-390-form.png. A mobile Lighthouse run measured 94 performance and 100 each for accessibility, best practices and SEO. LCP was 2.6 s, total blocking time 130 ms and CLS zero.
+
+## Task 24 — Experience bookshelf and layout stability
+
+Reused all 11 entries in four hardcover books. Added reversible opening, page turns, touch swipes, keyboard navigation, focus return and reduced motion. Replaced per-dialog root padding and the intro height override with a measured stable gutter and a legacy fallback. The curtain covers the reserved strip. The Contact canvas and navigation kept their widths throughout the tested menu and curtain phases.
+
+TypeScript, ESLint, unit tests, isolated integration, production build, all seven existing Chrome suites and tests/books.js passed. Reviewed checks/task24-desktop-shelf.png, checks/task24-desktop-entries.png, checks/task24-mobile-shelf.png and checks/task24-mobile-open.png. Mobile Lighthouse measured 90 performance, 100 accessibility, 100 best practices and 100 SEO. LCP was 2.6 s, total blocking time 260 ms and CLS zero.

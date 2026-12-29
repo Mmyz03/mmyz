@@ -204,25 +204,26 @@ dialog {
   color: white;
   overflow: auto;
 }
+html {
+  scrollbar-gutter: var(--gallery-gutter, auto);
+}
+/* The reserved classic scrollbar track sits outside the top layer. */
+html:has(.sectionCurtain[open]) {
+  background-color: #141312;
+}
+html:has(.sectionCurtain[open]) body {
+  background-color: #101112;
+}
 html:has(dialog[open]) {
   overflow: hidden;
-  --locked-gap: var(--scrollbar-width, 0px);
-  padding-right: var(--locked-gap);
 }
-html:has(dialog[open]) nav {
-  right: var(--locked-gap);
-  padding-inline: max(
-    calc(6.5% - var(--locked-gap) * 0.065),
-    calc((100% - var(--locked-gap) - 1440px) / 2)
-  );
-}
-html:has(.intro[open]:not(.anchored)) {
-  --locked-gap: 0px;
-  overflow-y: scroll;
-}
-html:has(.intro[open]:not(.anchored)) body {
-  height: 100dvh;
-  overflow: hidden;
+@supports not (scrollbar-gutter: stable) {
+  html:has(dialog[open]) {
+    padding-right: var(--scrollbar-width, 0px);
+  }
+  html:has(dialog[open]) nav {
+    right: var(--scrollbar-width, 0px);
+  }
 }
 .intro {
   overflow: hidden;
@@ -404,7 +405,7 @@ nav.pastHero a:not(.logo) {
   transform: scale(1);
 }
 .menuClose {
-  right: calc(var(--locked-gap, 0px) + clamp(16px, 4vw, 64px));
+  right: clamp(16px, 4vw, 64px);
   z-index: 1;
 }
 .menuClose i::before,
@@ -548,9 +549,6 @@ h3 {
     color 0.25s,
     opacity 0.25s;
 }
-.records h3 {
-  font-size: clamp(19px, 1.55vw, 23px);
-}
 #research {
   align-items: center;
 }
@@ -632,20 +630,6 @@ details {
 }
 details p {
   margin-top: 12px;
-}
-.records section {
-  padding-block: 5vw;
-}
-.records h2 {
-  font-size: clamp(32px, 3vw, 44px);
-}
-.records h3 {
-  margin: 0.3em 0;
-}
-.records section > div > div + div {
-  margin-top: 24px;
-  padding-top: 24px;
-  border-top: 1px solid #8885;
 }
 .games {
   grid-template-columns: minmax(300px, 32%) minmax(0, 1fr);
@@ -887,9 +871,6 @@ nav .logo {
   .games {
     grid-template-columns: 38% minmax(0, 1fr);
   }
-  .records section {
-    padding-block: 52px;
-  }
 }
 @media (max-width: 979px) {
   nav a:not(.logo) {
@@ -1100,6 +1081,7 @@ nav .logo {
   }
 }
 .sectionCurtain {
+  width: calc(100% + var(--scrollbar-width, 0px));
   position: fixed;
   inset: 0;
   overflow: hidden;

@@ -80,6 +80,8 @@ try {
       p.evaluate(() => [
         document.body.getBoundingClientRect().width,
         document.querySelector("#about").getBoundingClientRect().width,
+        document.querySelector("nav").getBoundingClientRect().width,
+        document.querySelector(".canopy canvas").getBoundingClientRect().width,
         visualViewport.scale,
       ]);
     const baseline = await metrics();
@@ -91,6 +93,7 @@ try {
           .evaluate((n) => n.scrollIntoView({ behavior: "instant" }));
         await p.locator(".menuBtn").click();
         await p.waitForTimeout(800);
+        assert.deepEqual(await metrics(), baseline);
         if (id === "research") await shot("menu");
       }
       const capture = ["projects", "research", "play", "tree"].includes(id);

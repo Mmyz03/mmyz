@@ -2015,3 +2015,7 @@ Task 22 uses Hello for 500 ms, followed by السلام عليكم, नमस्
 ## Task 23 — Magnetic links and button consistency
 
 Use plain external action links with mouse-only attraction. Share the magnetic menu treatment with Back to top while preserving the return curtain. Retain warm keyboard focus on Whisper Tree fields and black-and-white Send Whisper styling across all states.
+
+## Task 24 — Experience bookshelf and layout stability
+
+Keep Experience, Leadership Activities, Education and Certifications together in the bookshelf. Preserve the existing content and navigation. Support a reversible cover animation, keyboard and swipe page turns, and immediate reduced-motion operation. Verify stable page, navigation and Contact canvas dimensions during modal and curtain transitions.

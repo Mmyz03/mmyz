@@ -23,7 +23,10 @@ export function installMagnetism() {
     )
       return;
     const target = event.target.closest<HTMLElement>("a[href],button:enabled");
-    if (!target || target.matches(".gameChoice,.journeyCard,.board button"))
+    if (
+      !target ||
+      target.matches(".volume,.gameChoice,.journeyCard,.board button")
+    )
       return;
     if (current !== target) {
       reset();

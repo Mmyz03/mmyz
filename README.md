@@ -165,3 +165,7 @@ GAMES.md maps 52 supplied WebPs to all 53 entries. Keep artwork optional and use
 ## Interaction checks
 
 After building, run node tests/work.js to check the destinations and styling of all eight project showcases. Run node tests/browser.js for research and game links, Whisper Tree focus and submit button colors. Run node tests/reload.js for independent motion of the floating controls, node tests/refinements.js for small-screen clearance and node tests/sections.js for the return curtain.
+
+## Task 24 — Experience bookshelf and layout stability
+
+Under Experience, select a cover to read its entries. Turn pages with the controls, horizontal swipes or Left and Right. Close with Escape, the × button or the dimmed background. After npm run build, run node tests/books.js for desktop, touch and reduced-motion checks and node tests/sections.js for navigation and scrollbar stability.

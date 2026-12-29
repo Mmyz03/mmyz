@@ -68,3 +68,7 @@ Task 22 uses Hello for 500 ms, followed by السلام عليكم, नमस्
 ## Task 23 — Magnetic links and buttons
 
 Keep external action links free of underlines, borders and decorative arrows. Reuse the magnetic disc and independent icon movement for the menu and the 50px Back to top button. Keep Send Whisper black with white text in every state. Scope warm focus indicators to the public name and note fields. Verify keyboard focus, touch, reduced motion and arrow clearance.
+
+## Task 24 — Experience bookshelf and layout stability
+
+Keep the 11 original entries in src/data.ts and the #experience navigation target. Use native modal book readers with focus return, touch, arrow keys and reduced motion. Reserve the measured root scrollbar gutter across all dialogs. Run node tests/books.js and node tests/sections.js after building.

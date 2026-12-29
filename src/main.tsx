@@ -21,7 +21,8 @@ import ContactTree from "./ContactTree";
 import "./style.css";
 import Field from "./Field";
 import { installMagnetism } from "./magnetic";
-import { person, skills, history } from "./data";
+import { person, skills } from "./data";
+import Bookshelf from "./Bookshelf";
 import SelectedWork from "./SelectedWork";
 const Play = lazy(() => import("./Play"));
 const Tree = lazy(() => import("./Tree"));
@@ -561,22 +562,7 @@ function Portfolio() {
       </section>
       <Skills />
       <div className="paper">
-        <div className="wrap records" id="experience">
-          {history.map(([title, ...items]) => (
-            <section className="split" key={title}>
-              <h2>{title}</h2>
-              <div>
-                {items.map((item) => (
-                  <div key={item[1]}>
-                    <small>{item[0]}</small>
-                    <h3>{item[1]}</h3>
-                    {item.length > 2 && <p>{item[2]}</p>}
-                  </div>
-                ))}
-              </div>
-            </section>
-          ))}
-        </div>
+        <Bookshelf />
       </div>
       <section className="wrap" id="play">
         <h2>
@@ -696,7 +682,7 @@ function App() {
       }),
     );
     document
-      .querySelectorAll("section h2,.workList li,.records section")
+      .querySelectorAll("section h2,.workList li")
       .forEach((el) => io.observe(el));
     document
       .querySelectorAll<HTMLElement>("section[id],#experience")
