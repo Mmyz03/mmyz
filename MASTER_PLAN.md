@@ -1986,4 +1986,4 @@ Keep the Task 14 panorama and compact dashboard intact. The on-demand library ha
 
 ## Task 16 — Supplied artwork
 
-The supplied images cover all 27 main entries and 24 regional editions. HeartGold and SoulSilver await uploads. Retain their text cards until then.
+The supplied images cover all 27 main entries and 26 regional editions. Show Violet before Scarlet in Paldea.

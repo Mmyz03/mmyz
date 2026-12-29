@@ -160,4 +160,4 @@ Artwork provenance — public/journey.webp is a 1860 × 846 WebP encoded from an
 
 ## Task 16 — Supplied artwork
 
-GAMES.md maps 50 supplied WebPs to 51 entries. Keep artwork optional and use the same file in gallery and details. Credit only known sources. No HeartGold or SoulSilver image was supplied.
+GAMES.md maps 52 supplied WebPs to all 53 entries. Keep artwork optional and use the same file in gallery and details. Credit only known sources.

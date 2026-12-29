@@ -21,6 +21,7 @@ const details: Record<
       "Green’s Kanto adventure returns with updated battles and graphics. Trade with FireRed to find species absent from LeafGreen.",
   },
   "Pokémon HeartGold Version": {
+    art: { file: "/games/heartgold.webp" },
     year: 2009,
     generation: 4,
     platform: "Nintendo DS",
@@ -28,6 +29,7 @@ const details: Record<
       "Gold’s journey through Johto returns with a partner walking behind you. Challenge Gyms and try the events at the Pokéathlon Dome.",
   },
   "Pokémon SoulSilver Version": {
+    art: { file: "/games/soulsilver.webp" },
     year: 2009,
     generation: 4,
     platform: "Nintendo DS",

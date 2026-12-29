@@ -166,3 +166,7 @@ The visual suite timed out looking for a project image during overlapping work. 
 Matched 50 distinct owner uploads to 51 entries. Added 45 WebPs and replaced five. Pikachu represents the collection. Both Sinnoh remakes share one combined file. No HeartGold or SoulSilver images were supplied. See GAMES.md for the mapping and watermark note. The dashboard and existing game content remain unchanged.
 
 Typecheck, lint, automated and HTTP tests, production build, Chrome regression, axe and journey checks passed. Verified the card and detail sources, all 50 files, 17 viewport sizes, navigation and simulated recommendations. Review 99 screenshots at checks/task16.html. Local Chrome at 1440 × 900 recorded six initial requests, 374,122 transferred image bytes and zero game images. Nine game images loaded on gallery open. The regional module loaded only on selection. A scripted scroll sampled 16.7 ms median and 16.9 ms p95 frame intervals. No physical-device FPS claim. Local port 5174 returned HTTP 200.
+
+## Task 16 follow-up
+
+Added the supplied HeartGold and SoulSilver covers and placed Violet to the left of Scarlet. All 53 entries now use 52 local WebPs. Type checking, lint, unit and integration tests, production build and desktop, tablet and mobile journey checks passed.

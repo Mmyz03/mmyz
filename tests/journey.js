@@ -204,8 +204,8 @@ try {
       "Pokémon Ultra Moon",
       "Pokémon Sword",
       "Pokémon Shield",
-      "Pokémon Scarlet",
       "Pokémon Violet",
+      "Pokémon Scarlet",
     ];
     const main = p.locator(".journeyBody > .shelf .gameChoice");
     const regional = p.locator(".regions .gameChoice");
@@ -314,8 +314,8 @@ try {
       "bully",
       "firered",
       "leafgreen",
-      null,
-      null,
+      "heartgold",
+      "soulsilver",
       "emerald",
       "ruby",
       "omega-ruby",
@@ -336,8 +336,8 @@ try {
       "ultra-moon",
       "sword",
       "shield",
-      "scarlet",
       "violet",
+      "scarlet",
     ];
     const checkImages = async (items, start) => {
       const actual = await items.evaluateAll((ns) =>
@@ -430,7 +430,7 @@ try {
     await panel
       .locator(".gameArt img")
       .evaluateAll((nodes) => Promise.all(nodes.map((n) => n.decode())));
-    assert.equal(covers.size, 50);
+    assert.equal(covers.size, 52);
     await panel.evaluate((n) => (n.scrollTop = 0));
     await shot("collection");
     await panel.evaluate((n) => (n.scrollTop = n.scrollHeight));

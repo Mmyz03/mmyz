@@ -4,11 +4,11 @@ The owner supplied the order, status, introduction and rank. Years refer to the 
 
 ## User-provided artwork · Task 16
 
-The owner supplied 50 distinct images for 51 entries. All are stored under public/games. The table lists the first eight characters of each clipboard UUID for tracing the original upload. The links in the title column document game information only.
+The owner supplied 52 distinct images for all 53 entries. All are stored under public/games. The table lists the first eight characters of each clipboard UUID for tracing the original upload. The links in the title column document game information only.
 
-The supplied files supersede the five earlier images. Pikachu represents the collection. Brilliant Diamond and Shining Pearl intentionally share bdsp.webp. HeartGold and SoulSilver had no supplied art. Shadow of the Tomb Raider and Dishonored use the supplied Definitive Edition covers.
+The supplied files supersede the five earlier images. Pikachu represents the collection. Brilliant Diamond and Shining Pearl intentionally share bdsp.webp. Shadow of the Tomb Raider and Dishonored use the supplied Definitive Edition covers.
 
-WebP encoding preserved the full frame with proportional downscaling only, up to 600 × 720 pixels. Total storage is 2,378,392 bytes. The gallery and details reuse the same files. No external image requests or generated replacements are involved.
+WebP encoding preserved the full frame with proportional downscaling only, up to 600 × 720 pixels. Total storage is 2,506,382 bytes. The gallery and details reuse the same files. No external image requests or generated replacements are involved.
 
 Rights remain with the respective owners. The VALORANT upload carries a VectorStock watermark, retained in full. No publication licenses were verified. Check permissions before public distribution.
 
@@ -45,8 +45,8 @@ Rights remain with the respective owners. The VALORANT upload carries a VectorSt
 | Completed Games | [Bully](https://www.rockstargames.com/bully) | bully.webp | 8f8ce1bd |
 | Kanto | Pokémon FireRed Version | firered.webp | 8a22d0f3 |
 | Kanto | Pokémon LeafGreen Version | leafgreen.webp | 0c9e4a0f |
-| Johto | Pokémon HeartGold Version | — | Missing |
-| Johto | Pokémon SoulSilver Version | — | Missing |
+| Johto | Pokémon HeartGold Version | heartgold.webp | dc7a5681 |
+| Johto | Pokémon SoulSilver Version | soulsilver.webp | 875d5c00 |
 | Hoenn | Pokémon Emerald Version | emerald.webp | 49ff7758 |
 | Hoenn | Pokémon Ruby Version | ruby.webp | 9677d5a2 |
 | Hoenn | Pokémon Omega Ruby | omega-ruby.webp | f112a579 |
@@ -67,7 +67,7 @@ Rights remain with the respective owners. The VALORANT upload carries a VectorSt
 | Alola | Pokémon Ultra Moon | ultra-moon.webp | f5f88866 |
 | Galar | Pokémon Sword | sword.webp | a8474b80 |
 | Galar | Pokémon Shield | shield.webp | 641df041 |
-| Paldea | Pokémon Scarlet | scarlet.webp | e032bb73 |
 | Paldea | Pokémon Violet | violet.webp | c0cf310f |
+| Paldea | Pokémon Scarlet | scarlet.webp | e032bb73 |
 
 [Regional dates and platforms](https://bulbapedia.bulbagarden.net/wiki/Game) refer to the original editions. Paired versions represent regional history without individual completion claims.

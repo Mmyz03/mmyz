@@ -324,7 +324,7 @@ export const indexByRegion = [
   {
     name: "Paldea",
     accent: "#c3a0f5",
-    titles: ["Pokémon Scarlet", "Pokémon Violet"],
+    titles: ["Pokémon Violet", "Pokémon Scarlet"],
   },
 ] as const;
 export const summary =
