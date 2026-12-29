@@ -71,3 +71,7 @@ Use numbered champagne headings with computed counts and a two-column phone grid
 ## Task 16 — Supplied artwork
 
 The gallery uses square frames with object-fit contain to align icons and covers while preserving logos and original proportions. Use the full combined illustration for both Sinnoh remakes.
+
+## Task 17 — Gaming collection
+
+Keep the four active covers in one desktop row and two columns on smaller screens. Use a compact profile with a copy icon and inline status, a champagne accent for the historical PUBG Mobile rank and italics for the Getting Over It note. Give the single Pokémon card a horizontal image and caption. Center the play and recommendation invitations in sequence.

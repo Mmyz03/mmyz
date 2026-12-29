@@ -212,3 +212,112 @@ dialog.detail {
 .gameInfo {
   width: 100%;
 }
+
+@media (min-width: 1051px) {
+  .journeyBody > .shelf:first-child .covers {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.covers li:has(.favourite) {
+  grid-column: 1 / -1;
+  max-width: 640px;
+}
+.favourite {
+  flex-direction: row;
+  align-items: center;
+  border-color: #dfbc8766;
+}
+.favourite .gameArt {
+  width: 40%;
+  flex: none;
+}
+.favourite .gameTitle {
+  font-size: clamp(24px, 2.5vw, 36px);
+}
+.favourite .gameInfo,
+.detailBody > div {
+  min-width: 0;
+}
+.gamingProfile {
+  border-top: 1px solid #dfbc8738;
+  padding-top: 16px;
+  font-size: 16px;
+}
+.gamingProfile h3,
+.invitation h3 {
+  font-size: 1.25em;
+  font-weight: 400;
+}
+.gamingProfile dl {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 16px;
+  align-items: center;
+  margin: 10px 0 0;
+}
+.gamingProfile dt,
+.gamingProfile button,
+.gameRemark {
+  color: #e7caab;
+}
+.gamingProfile dd {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.gamingProfile dd span {
+  user-select: all;
+}
+.gamingProfile button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+}
+.gamingProfile small {
+  display: block;
+  min-height: 22px;
+}
+.rank {
+  padding-left: 12px;
+  border-left: 2px solid #debc83;
+}
+.rank span {
+  display: block;
+  font-size: 18px;
+  color: #f3d39f;
+}
+.gameRemark {
+  font-style: italic;
+}
+.journeyBody .invitation {
+  flex-direction: column;
+  text-align: center;
+  gap: 0;
+}
+.invitation div {
+  max-width: 46ch;
+  text-wrap: balance;
+}
+.invitation div + div {
+  margin-top: clamp(38px, 5vw, 74px);
+}
+.invitation .pill {
+  margin-top: 22px;
+}
+@media (max-width: 600px) {
+  .detailBody:has(.gamingProfile) .gameArt {
+    height: 18dvh;
+  }
+  .detailBody:has(.gamingProfile) img {
+    height: 100%;
+  }
+  .gamingProfile dl {
+    column-gap: 10px;
+  }
+  .favourite .gameInfo {
+    padding: 10px;
+  }
+}

@@ -170,3 +170,11 @@ Typecheck, lint, automated and HTTP tests, production build, Chrome regression, 
 ## Task 16 follow-up
 
 Added the supplied HeartGold and SoulSilver covers and placed Violet to the left of Scarlet. All 53 entries now use 52 local WebPs. Type checking, lint, unit and integration tests, production build and desktop, tablet and mobile journey checks passed.
+
+## Task 17 — Gaming collection refinement
+
+Built on ea9803d to retain the Johto covers and Violet-first order. Four active games now have public profiles. BGMI replaces PUBG Mobile and credits the earlier Season 14 rank. The 22 completed titles end with Bully and Getting Over It, with a separate italic remark. Pokémon has a dedicated Personal Favourite shelf. GAMES.md lists both supplied replacements, identifiers and order. The play invitation precedes the existing Whisper Tree route.
+
+TypeScript, ESLint, automated and HTTP tests, production build, browser, refinements, sections, visual, work and journey suites passed. Chrome checked 17 sizes, all 53 entries, nested navigation, axe and the empty recommendation form. Tests simulated clipboard writes and denial, touch and Whisper data. See checks/task17.html for 109 screenshots. Local port 5174 served the portfolio and both replacements.
+
+Three local mobile Lighthouse performance scores were 88, 94 and 95. Accessibility, best practices and SEO were 100. FCP was 1.2 s, LCP 2.6 s, CLS zero and median TBT 180 ms. Chrome at 1440 × 900 requested zero game images initially and ten upon opening. Regional code loaded on selection. Scripted gallery scroll intervals measured 16.7 ms median and 16.8 ms p95.

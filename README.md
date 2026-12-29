@@ -147,7 +147,7 @@ The five unnumbered primary links in the fixed header and menu open numbered des
 
 ### My Gaming Journey
 
-The compact Playground card loads a separate full-screen collection when opened. The two shelves use owner-confirmed data and calculate their own counts. See GAMES.md for the order and artwork permissions. Recommend a Game ↗ uses #tree and the existing moderated form. Run node tests/journey.js against the production build on port 4194. It intercepts all Whisper requests.
+The compact Playground card loads a separate full-screen collection when opened. The three shelves use owner-confirmed data and calculate their own counts. See GAMES.md for display order, public gaming profiles and artwork permissions. Profile copying requires a supported secure context such as localhost or HTTPS. Visitors can also select the identifier manually. Recommend a Game ↗ uses #tree and the existing moderated form. Run node tests/journey.js against the production build on port 4194. It intercepts all Whisper requests.
 
 Artwork provenance — public/journey.webp is a 1860 × 846 WebP encoded from an original OpenAI image generation made for this portfolio. The four visual references are Sekiro: Shadows Die Twice, Elden Ring, Red Dead Redemption 2 and Grand Theft Auto V. No publisher artwork, logos or game covers were imported into this panorama. Use of the generated composition is subject to the applicable OpenAI terms. The references imply neither publisher endorsement nor completion. Track source and usage permission for each future cover separately.
 

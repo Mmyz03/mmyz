@@ -1,11 +1,13 @@
 import {
   memo,
+  useState,
+  useEffect,
   useLayoutEffect,
   useRef,
   useSyncExternalStore,
   type ReactNode,
 } from "react";
-import { special, summary, type Game } from "./games";
+import { special, summary, type Game, type Profile } from "./games";
 
 type State = { journey: number; regions?: boolean; game?: string };
 const read = (): State => history.state;
@@ -56,11 +58,7 @@ function Status({ entry }: { entry: Game | typeof special }) {
     );
   return (
     <small>
-      {entry.status === "Currently Playing"
-        ? "● "
-        : entry.achievement
-          ? "✧ "
-          : "✓ "}
+      {entry.status === "Currently Playing" ? "● " : "✓ "}
       {entry.status}
     </small>
   );
@@ -86,14 +84,17 @@ export const Shelf = memo(function Shelf({
           {title}
         </h3>
         <span>
-          {entries.length} {accent ? "titles" : "entries"}
+          {entries.length}{" "}
+          {accent ? "titles" : entries.length === 1 ? "collection" : "games"}
         </span>
       </div>
       <ul className="covers">
         {entries.map((entry, i) => (
           <li key={entry.title}>
             <button
-              className="gameChoice"
+              className={
+                "collection" in entry ? "gameChoice favourite" : "gameChoice"
+              }
               aria-haspopup="dialog"
               onClick={(e) => select(entry, e.currentTarget)}
             >
@@ -187,6 +188,67 @@ export function Layer({
     </dialog>
   );
 }
+function GamingProfile({ profile }: { profile: Profile }) {
+  const [feedback, setFeedback] = useState("");
+  useEffect(() => {
+    if (!feedback) return;
+    const timer = window.setTimeout(() => setFeedback(""), 3000);
+    return () => window.clearTimeout(timer);
+  }, [feedback]);
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(profile.id);
+      setFeedback("Copied");
+    } catch {
+      setFeedback("Select the ID to copy it manually.");
+    }
+  }
+  return (
+    <div className="gamingProfile">
+      <h3>My Gaming Profile</h3>
+      <dl>
+        <dt>Name</dt>
+        <dd>{profile.name}</dd>
+        <dt>{profile.label}</dt>
+        <dd>
+          <span>{profile.id}</span>
+          <button
+            type="button"
+            onClick={copy}
+            aria-label={"Copy " + profile.label}
+            title={"Copy " + profile.label}
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              aria-hidden="true"
+            >
+              <rect x="8" y="8" width="13" height="13" rx="2" />
+              <path d="M16 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1" />
+            </svg>
+          </button>
+        </dd>
+        {profile.server && (
+          <>
+            <dt>Server</dt>
+            <dd>{profile.server}</dd>
+          </>
+        )}
+      </dl>
+      <small role="status">{feedback}</small>
+      {profile.achievement && (
+        <div className="rank">
+          <span>{profile.achievement.title}</span>{" "}
+          {profile.achievement.description}
+        </div>
+      )}
+    </div>
+  );
+}
 export function Detail({ game }: { game: Game }) {
   return (
     <Layer name="detail" label="gameName">
@@ -207,7 +269,12 @@ export function Detail({ game }: { game: Game }) {
             </small>
           )}
           <p>{game.description}</p>
-          {"achievement" in game && <p className="rank">{game.achievement}</p>}
+          {"profile" in game && game.profile && (
+            <GamingProfile profile={game.profile} />
+          )}
+          {"remark" in game && game.remark && (
+            <p className="gameRemark">{game.remark}</p>
+          )}
           {game.art?.credit && <small>Artwork © {game.art.credit}</small>}
         </div>
       </div>

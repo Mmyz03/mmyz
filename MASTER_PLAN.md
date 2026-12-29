@@ -1987,3 +1987,7 @@ Keep the Task 14 panorama and compact dashboard intact. The on-demand library ha
 ## Task 16 — Supplied artwork
 
 The supplied images cover all 27 main entries and 26 regional editions. Show Violet before Scarlet in Paldea.
+
+## Task 17 — Gaming collection
+
+This supersedes the Task 15 shelf order. Currently Playing has four profiles including BGMI, Completed Games has 22 titles ending with Bully and Getting Over It, and Personal Favourite holds Pokémon. The 26 editions across nine regions bring the total to 52 titles and 53 clickable entries. GAMES.md records the exact order, IDs and image provenance. End with “Hop on, let's play together.” then “Have a game in mind?” and the existing recommendation link to the empty Whisper Tree form.

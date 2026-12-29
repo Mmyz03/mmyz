@@ -43,6 +43,16 @@ try {
       if (r.request().postDataJSON().action === "submit") submissions++;
       return r.fulfill({ json: { messages: [], page: 1, pages: 1 } });
     });
+    await p.addInitScript(() => {
+      Object.defineProperty(navigator, "clipboard", {
+        value: {
+          async writeText(value) {
+            if (window.denyCopy) throw new Error("Denied");
+            window.copied = value;
+          },
+        },
+      });
+    });
     await p.goto(url);
     assert.equal(covers.size, 0);
     assert.equal(regionsLoaded, false);
@@ -50,7 +60,7 @@ try {
     const card = p.locator(".journeyCard");
     const panel = p.locator(".journeyDialog");
     const shot = (label) =>
-      p.screenshot({ path: "checks/task16-" + device + "-" + label + ".png" });
+      p.screenshot({ path: "checks/task17-" + device + "-" + label + ".png" });
     await p.locator("#play").evaluate((n) => n.scrollIntoView());
     await card.locator("img").evaluate((n) => n.decode());
     assert.equal(loaded, false);
@@ -112,7 +122,12 @@ try {
             w + " " + selector,
           );
         const choices = p.locator(".gameChoice");
-        await choices.nth(25).click();
+        await choices.nth(3).click();
+        await checkWidth(".detail");
+        await checkWidth(".gamingProfile");
+        await p.locator(".detail .caseBar button").click();
+        await p.locator(".detail").waitFor({ state: "detached" });
+        await choices.nth(26).click();
         await checkWidth(".regions");
         await p.locator(".regions .gameChoice").last().click();
         await checkWidth(".detail");
@@ -128,7 +143,7 @@ try {
     await p.mouse.move(1, 1);
     await p.waitForTimeout(400);
     await p.locator("#play").screenshot({
-      path: "checks/task16-" + device + "-play.png",
+      path: "checks/task17-" + device + "-play.png",
       style: "nav,.backTop{visibility:hidden!important}",
     });
     await card.evaluate((n) => n.scrollIntoView({ block: "center" }));
@@ -156,30 +171,30 @@ try {
       "Genshin Impact",
       "VALORANT",
       "Clash of Clans",
+      "Battlegrounds Mobile India (BGMI)",
       "Red Dead Redemption 2",
       "Sekiro: Shadows Die Twice",
       "Elden Ring",
       "Elden Ring Nightreign",
       "Grand Theft Auto V",
+      "Detroit: Become Human",
       "The Last of Us Part I",
       "The Last of Us Part II",
       "Ghost of Tsushima",
-      "PUBG Mobile",
-      "Tomb Raider (2013)",
-      "Rise of the Tomb Raider",
-      "Shadow of the Tomb Raider",
+      "Uncharted 4: A Thief's End",
+      "Uncharted: The Lost Legacy",
       "Dishonored",
       "Dishonored 2",
       "Dishonored: Death of the Outsider",
-      "Detroit: Become Human",
+      "Tomb Raider (2013)",
+      "Rise of the Tomb Raider",
+      "Shadow of the Tomb Raider",
       "The Forest",
       "Sons of the Forest",
       "Raft",
-      "Uncharted 4: A Thief's End",
-      "Uncharted: The Lost Legacy",
-      "Getting Over It with Bennett Foddy",
-      "Pokémon — Special Collection",
       "Bully",
+      "Getting Over It with Bennett Foddy",
+      "Pokémon",
       "Pokémon FireRed Version",
       "Pokémon LeafGreen Version",
       "Pokémon HeartGold Version",
@@ -216,7 +231,7 @@ try {
     );
     assert.deepEqual(
       await panel.locator(".collectionHeading > span").allTextContents(),
-      ["3 entries", "24 entries"],
+      ["4 games", "22 games", "1 collection"],
     );
     if (device !== "desktop") assert.equal(regionsLoaded, false);
     const center = async (item) => {
@@ -263,12 +278,42 @@ try {
         await shot(label);
         await audit(".detail");
       }
-      if (title === "PUBG Mobile") {
-        assert.match(
-          await detail.innerText(),
-          /Highest rank achieved: Conqueror\./,
+      if (label === "bgmi") {
+        assert.equal(
+          await detail.locator(".rank").textContent(),
+          "Season 14 Conqueror Achieved in PUBG Mobile.",
         );
-        assert.match(await item.innerText(), /Conqueror Achieved/);
+      }
+      if (label === "remark")
+        assert.equal(
+          await detail.locator(".gameRemark").innerText(),
+          "My most hated game, but somehow, I made it through.",
+        );
+      const profiles = {
+        genshin: ["Name", "Muzansama", "UID", "840242766", "Server", "Asia"],
+        valorant: ["Name", "Muzansama", "Riot ID", "Muzansama#911"],
+        clans: ["Name", "MMYZ", "Player Tag", "#9YJY2PLLP"],
+        bgmi: ["Name", "Mmyzzi", "Player ID", "5163558516"],
+      };
+      if (profiles[label]) {
+        assert.deepEqual(
+          await detail.locator("dt,dd").allTextContents(),
+          profiles[label],
+        );
+        const copy = detail.getByRole("button", {
+          name: "Copy " + profiles[label][2],
+        });
+        if (mobile) await copy.tap();
+        else await copy.click();
+        await detail.getByText("Copied", { exact: true }).waitFor();
+        assert.equal(await p.evaluate(() => window.copied), profiles[label][3]);
+        if (label === "bgmi") {
+          await p.evaluate(() => (window.denyCopy = true));
+          await copy.click();
+          await detail
+            .getByText("Select the ID to copy it manually.")
+            .waitFor();
+        }
       }
       if (title === "Pokémon FireRed Version") {
         await p.goBack();
@@ -288,30 +333,30 @@ try {
       "genshin",
       "valorant",
       "clans",
+      "bgmi",
       "reddeadredemption2",
       "sekiro",
       "elden-ring",
       "nightreign",
       "V",
+      "detroit",
       "last-of-us-i",
       "last-of-us-ii",
       "tsushima",
-      "pubg",
-      "tomb-raider",
-      "rise",
-      "shadow",
+      "uncharted-4",
+      "lost-legacy",
       "dishonored",
       "dishonored-2",
       "outsider",
-      "detroit",
+      "tomb-raider",
+      "rise",
+      "shadow",
       "forest",
       "sons",
       "raft",
-      "uncharted-4",
-      "lost-legacy",
+      "bully",
       "getting-over-it",
       "pokemon",
-      "bully",
       "firered",
       "leafgreen",
       "heartgold",
@@ -350,36 +395,50 @@ try {
           .map((id) => (id ? "/games/" + id + ".webp" : null)),
       );
     };
+    assert.deepEqual(
+      await panel.locator(".collectionHeading h3").allTextContents(),
+      [
+        "01 / Currently Playing",
+        "02 / Completed Games",
+        "03 / Personal Favourite",
+      ],
+    );
+    assert.equal(
+      await main.filter({ hasText: "Currently Playing" }).count(),
+      4,
+    );
+    assert.equal(await main.filter({ hasText: "Completed" }).count(), 22);
     await checkImages(main, 0);
     if (device !== "desktop") assert.ok(covers.size < 27);
     await center(main.nth(1));
     await shot("playing");
-    for (let i = 3; i < 27; i += device === "desktop" ? 3 : 2) {
+    for (let i = 4; i < 26; i += device === "desktop" ? 3 : 2) {
       await center(main.nth(i));
       await shot("row" + i);
     }
     for (const [i, label] of [
-      [3, "completed"],
-      [5, "elden"],
-      [8, "last"],
-      [25, "special"],
+      [4, "completed"],
+      [6, "elden"],
+      [10, "last"],
+      [26, "special"],
     ]) {
       await center(main.nth(i));
       await shot(label);
     }
     for (let i = 0; i < 27; i++) {
-      if (i === 25) continue;
-      if (device === "desktop" || i === 3 || i === 11)
+      if (i === 26) continue;
+      if (device === "desktop" || i <= 4 || i === 25)
         await inspect(
           main.nth(i),
           expected[i],
           panel,
-          i === 3 ? "red" : i === 11 ? "pubg" : null,
+          ["genshin", "valorant", "clans", "bgmi", "red"][i] ??
+            (i === 25 ? "remark" : null),
         );
     }
-    await center(main.nth(25));
+    await center(main.nth(26));
     const mainY = await panel.evaluate((n) => n.scrollTop);
-    await main.nth(25).press("Enter");
+    await main.nth(26).press("Enter");
     const regions = p.locator(".regions");
     await regions.waitFor();
     await p.waitForTimeout(310);
@@ -426,7 +485,7 @@ try {
     await p.keyboard.press("Escape");
     await regions.waitFor({ state: "detached" });
     assert.equal(await panel.evaluate((n) => n.scrollTop), mainY);
-    assert.ok(await main.nth(25).evaluate((n) => n === document.activeElement));
+    assert.ok(await main.nth(26).evaluate((n) => n === document.activeElement));
     await panel
       .locator(".gameArt img")
       .evaluateAll((nodes) => Promise.all(nodes.map((n) => n.decode())));
@@ -435,6 +494,10 @@ try {
     await shot("collection");
     await panel.evaluate((n) => (n.scrollTop = n.scrollHeight));
     await p.waitForTimeout(300);
+    assert.deepEqual(await panel.locator(".invitation h3").allTextContents(), [
+      "Hop on, let's play together.",
+      "Have a game in mind?",
+    ]);
     await shot("invitation");
     assert.equal(await p.evaluate(() => scrollY), y);
     assert.equal((await panel.locator(".caseBar").boundingBox()).y, 0);

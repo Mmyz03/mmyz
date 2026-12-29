@@ -1,3 +1,10 @@
+export type Profile = {
+  name: string;
+  label: string;
+  id: string;
+  server?: string;
+  achievement?: { title: string; description: string };
+};
 export type Entry = {
   title: string;
   art?: { file: `/games/${string}.webp`; credit?: string };
@@ -5,8 +12,9 @@ export type Entry = {
 export type Game = Entry & { year: number; description: string } & (
     | {
         genre: string;
-        status: "Currently Playing" | "Completed" | "Conqueror Achieved";
-        achievement?: string;
+        status: "Currently Playing" | "Completed";
+        profile?: Profile;
+        remark?: string;
       }
     | {
         region: string;
@@ -20,7 +28,7 @@ export type Game = Entry & { year: number; description: string } & (
   );
 export type Region = { name: string; accent: string; games: Game[] };
 export const special: Entry & { collection: true } = {
-  title: "Pokémon — Special Collection",
+  title: "Pokémon",
   art: { file: "/games/pokemon.webp" },
   collection: true,
 };
@@ -32,6 +40,12 @@ export const playing: Game[] = [
     genre: "Open-world action RPG",
     description:
       "A traveler searches for a missing twin across Teyvat. Switching companions lets you combine elements to solve puzzles and turn battles in your favor.",
+    profile: {
+      name: "Muzansama",
+      label: "UID",
+      id: "840242766",
+      server: "Asia",
+    },
     status: "Currently Playing",
   },
   {
@@ -40,6 +54,7 @@ export const playing: Game[] = [
     genre: "Tactical shooter",
     description:
       "Two teams of five take turns attacking and defending sites. Each agent brings a different way to gather information, block sightlines or open a route for teammates.",
+    profile: { name: "Muzansama", label: "Riot ID", id: "Muzansama#911" },
     status: "Currently Playing",
     art: { file: "/games/valorant.webp", credit: "Riot Games" },
   },
@@ -49,11 +64,30 @@ export const playing: Game[] = [
     genre: "Strategy",
     description:
       "Build a village, protect its resources and train an army. Join a clan to coordinate attacks against rival villages.",
+    profile: { name: "MMYZ", label: "Player Tag", id: "#9YJY2PLLP" },
     status: "Currently Playing",
     art: { file: "/games/clans.webp", credit: "Supercell" },
   },
+  {
+    title: "Battlegrounds Mobile India (BGMI)",
+    art: { file: "/games/bgmi.webp" },
+    year: 2021,
+    genre: "Mobile battle royale",
+    description:
+      "Drop into a match solo or with your squad in this battle royale for India. Gather supplies, choose a route into the shrinking safe zone and fight to be the last team standing.",
+    profile: {
+      name: "Mmyzzi",
+      label: "Player ID",
+      id: "5163558516",
+      achievement: {
+        title: "Season 14 Conqueror",
+        description: "Achieved in PUBG Mobile.",
+      },
+    },
+    status: "Currently Playing",
+  },
 ];
-export const completedGames: (Game | typeof special)[] = [
+export const completedGames: Game[] = [
   {
     title: "Red Dead Redemption 2",
     year: 2018,
@@ -100,6 +134,15 @@ export const completedGames: (Game | typeof special)[] = [
     art: { file: "/games/V.webp", credit: "Rockstar Games" },
   },
   {
+    title: "Detroit: Become Human",
+    art: { file: "/games/detroit.webp" },
+    year: 2018,
+    genre: "Interactive drama",
+    description:
+      "Three androids confront questions of freedom in a near-future Detroit. Decisions made in one story can alter the paths available in another.",
+    status: "Completed",
+  },
+  {
     title: "The Last of Us Part I",
     art: { file: "/games/last-of-us-i.webp" },
     year: 2022,
@@ -127,40 +170,21 @@ export const completedGames: (Game | typeof special)[] = [
     status: "Completed",
   },
   {
-    title: "PUBG Mobile",
-    art: { file: "/games/pubg.webp" },
-    year: 2018,
-    genre: "Battle royale",
-    description:
-      "Parachute onto a map and look for supplies as the safe zone contracts. Positioning and timing matter as much as aim in the fight to be the last player or squad standing.",
-    status: "Conqueror Achieved",
-    achievement: "Highest rank achieved: Conqueror.",
-  },
-  {
-    title: "Tomb Raider (2013)",
-    art: { file: "/games/tomb-raider.webp" },
-    year: 2013,
+    title: "Uncharted 4: A Thief's End",
+    art: { file: "/games/uncharted-4.webp" },
+    year: 2016,
     genre: "Action adventure",
     description:
-      "A shipwreck strands Lara Croft on Yamatai. She learns to survive, navigate crumbling ruins and search for the rest of her expedition.",
+      "Nathan Drake rejoins his brother Sam on the trail of a pirate fortune. Their search leads through hidden settlements, climbing routes and elaborate puzzles.",
     status: "Completed",
   },
   {
-    title: "Rise of the Tomb Raider",
-    art: { file: "/games/rise.webp" },
-    year: 2015,
+    title: "Uncharted: The Lost Legacy",
+    art: { file: "/games/lost-legacy.webp" },
+    year: 2017,
     genre: "Action adventure",
     description:
-      "Lara follows clues to the lost city of Kitezh in Siberia. Ice climbing and environmental puzzles take her deeper into the mountains.",
-    status: "Completed",
-  },
-  {
-    title: "Shadow of the Tomb Raider",
-    art: { file: "/games/shadow.webp" },
-    year: 2018,
-    genre: "Action adventure",
-    description:
-      "Lara races to prevent a catastrophe in the jungles of Peru. Underwater passages and elaborate tombs test her climbing and puzzle-solving skills.",
+      "Chloe Frazer and Nadine Ross search for the Tusk of Ganesh in India’s Western Ghats. They explore ancient temples and piece together clues to the artifact’s location.",
     status: "Completed",
   },
   {
@@ -191,12 +215,30 @@ export const completedGames: (Game | typeof special)[] = [
     status: "Completed",
   },
   {
-    title: "Detroit: Become Human",
-    art: { file: "/games/detroit.webp" },
-    year: 2018,
-    genre: "Interactive drama",
+    title: "Tomb Raider (2013)",
+    art: { file: "/games/tomb-raider.webp" },
+    year: 2013,
+    genre: "Action adventure",
     description:
-      "Three androids confront questions of freedom in a near-future Detroit. Decisions made in one story can alter the paths available in another.",
+      "A shipwreck strands Lara Croft on Yamatai. She learns to survive, navigate crumbling ruins and search for the rest of her expedition.",
+    status: "Completed",
+  },
+  {
+    title: "Rise of the Tomb Raider",
+    art: { file: "/games/rise.webp" },
+    year: 2015,
+    genre: "Action adventure",
+    description:
+      "Lara follows clues to the lost city of Kitezh in Siberia. Ice climbing and environmental puzzles take her deeper into the mountains.",
+    status: "Completed",
+  },
+  {
+    title: "Shadow of the Tomb Raider",
+    art: { file: "/games/shadow.webp" },
+    year: 2018,
+    genre: "Action adventure",
+    description:
+      "Lara races to prevent a catastrophe in the jungles of Peru. Underwater passages and elaborate tombs test her climbing and puzzle-solving skills.",
     status: "Completed",
   },
   {
@@ -227,34 +269,6 @@ export const completedGames: (Game | typeof special)[] = [
     status: "Completed",
   },
   {
-    title: "Uncharted 4: A Thief's End",
-    art: { file: "/games/uncharted-4.webp" },
-    year: 2016,
-    genre: "Action adventure",
-    description:
-      "Nathan Drake rejoins his brother Sam on the trail of a pirate fortune. Their search leads through hidden settlements, climbing routes and elaborate puzzles.",
-    status: "Completed",
-  },
-  {
-    title: "Uncharted: The Lost Legacy",
-    art: { file: "/games/lost-legacy.webp" },
-    year: 2017,
-    genre: "Action adventure",
-    description:
-      "Chloe Frazer and Nadine Ross search for the Tusk of Ganesh in India’s Western Ghats. They explore ancient temples and piece together clues to the artifact’s location.",
-    status: "Completed",
-  },
-  {
-    title: "Getting Over It with Bennett Foddy",
-    art: { file: "/games/getting-over-it.webp" },
-    year: 2017,
-    genre: "Physics platformer",
-    description:
-      "A man in a cauldron climbs a mountain of discarded objects using a hammer. A small slip can undo a long ascent as Bennett Foddy reflects on frustration.",
-    status: "Completed",
-  },
-  special,
-  {
     title: "Bully",
     year: 2006,
     genre: "Action adventure",
@@ -263,7 +277,19 @@ export const completedGames: (Game | typeof special)[] = [
     status: "Completed",
     art: { file: "/games/bully.webp", credit: "Rockstar Games" },
   },
+  {
+    title: "Getting Over It with Bennett Foddy",
+    art: { file: "/games/getting-over-it.webp" },
+    year: 2017,
+    genre: "Physics platformer",
+    description:
+      "A man in a cauldron climbs a mountain of discarded objects using a hammer. A small slip can undo a long ascent as Bennett Foddy reflects on frustration.",
+    remark: "My most hated game, but somehow, I made it through.",
+    status: "Completed",
+  },
 ];
+export const favourites = [special];
+export const mainGames = [...playing, ...completedGames];
 export const indexByRegion = [
   {
     name: "Kanto",
@@ -327,8 +353,8 @@ export const indexByRegion = [
     titles: ["Pokémon Violet", "Pokémon Scarlet"],
   },
 ] as const;
+const regionalTitles = indexByRegion.reduce((n, r) => n + r.titles.length, 0);
+export const totalTitles = mainGames.length + regionalTitles;
+export const totalEntries = totalTitles + favourites.length;
 export const summary =
-  indexByRegion.reduce((n, r) => n + r.titles.length, 0) +
-  " Game Titles · " +
-  indexByRegion.length +
-  " Regions";
+  regionalTitles + " Game Titles · " + indexByRegion.length + " Regions";

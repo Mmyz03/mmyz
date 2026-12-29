@@ -40,3 +40,7 @@ Preserve the confirmed order and current local images in GAMES.md. Use only auth
 ## Task 16 — Supplied artwork
 
 Use the owner-supplied archive in GAMES.md in place of the former five-image set. Keep the Pikachu card and shared Sinnoh remake file. Do not guess at missing editions.
+
+## Task 17 — Gaming collection
+
+Preserve the three shelves and order in GAMES.md. Show public IDs only in active game details. Copy only the identifier after a visitor clicks. Attribute Season 14 Conqueror to PUBG Mobile. Keep Pokémon separate and preserve both lazy imports.
