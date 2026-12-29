@@ -8,7 +8,7 @@ The owner supplied 52 distinct images for all 53 entries. All are stored under p
 
 The supplied files supersede the five earlier images. Pikachu represents the collection. Brilliant Diamond and Shining Pearl intentionally share bdsp.webp. Shadow of the Tomb Raider and Dishonored use the supplied Definitive Edition covers.
 
-WebP encoding preserved the full frame with proportional downscaling only, up to 600 × 720 pixels. Total storage is 2,540,600 bytes. The gallery and details reuse the same files. No external image requests or generated replacements are involved.
+WebP encoding preserved the full frame with proportional downscaling only, up to 600 × 720 pixels. Total storage is 2,554,784 bytes. The gallery and details reuse the same files. No external image requests or generated replacements are involved.
 
 Rights remain with the respective owners. The VALORANT upload carries a VectorStock watermark, retained in full. No publication licenses were verified. Check permissions before public distribution.
 
@@ -50,7 +50,7 @@ Only the ID value is copied. The owner’s personal note for Getting Over It rea
 | Completed Games | [Tomb Raider (2013)](https://www.tombraider.com/products/games) | tomb-raider.webp | 6ab6431c |
 | Completed Games | [Rise of the Tomb Raider](https://www.tombraider.com/products/games) | rise.webp | 160377c9 |
 | Completed Games | [Shadow of the Tomb Raider](https://www.tombraider.com/products/games) | shadow.webp | 44ce4bc8 |
-| Completed Games | [The Forest](https://store.steampowered.com/app/242760/The_Forest/) | forest.webp | 0d49d0c7 |
+| Completed Games | [The Forest](https://store.steampowered.com/app/242760/The_Forest/) | forest.webp | 966a6efa |
 | Completed Games | [Sons of the Forest](https://store.steampowered.com/app/1326470/Sons_of_The_Forest/) | sons.webp | e70a3023 |
 | Completed Games | [Raft](https://store.steampowered.com/app/648800/Raft/) | raft.webp | bdd81588 |
 | Completed Games | [Bully](https://www.rockstargames.com/bully) | bully.webp | 8f8ce1bd |
