@@ -198,3 +198,11 @@ Replaced the full-screen menu with a right-side dialog. Desktop switches from li
 Chrome showed a 15 px gallery expansion on nested dialog open. Reserving the gutter and removing poster hover transforms kept both galleries at 1351 px in a 1366 px window, with unchanged card widths and viewport scale. TypeScript, lint, automated tests, isolated HTTP integration, production build, browser, refinements, sections, journey, visual and work passed. Verified touch, Escape, keyboard focus, reduced motion, 17 layout sizes and the menu breakpoint. Axe reported no violations in the menu checks. See checks/task20-*.png. The preview remains local on port 5174.
 
 Three mobile Lighthouse runs scored 93, 95 and 86 for performance versus 95, 92 and 94 on a local rebuild of 2b54e74. Both had 2.6 s LCP, zero CLS and 100 for accessibility, best practices and SEO. Median total blocking time was 180 ms versus 170 ms. At 1440 × 900, dashboard and scrolling gallery frame intervals had a 16.7 ms median and 17.5 and 16.9 ms p95 respectively. Initial game artwork requests remained zero.
+
+## Task 21 — Navigation smoothness and entrance refinement
+
+The desktop navigation now converges on a 56px floating control and reverses on return to the hero. The button moved down 30px. The panel slides with staggered links and a rotating two-line icon. The entrance uses Hello for 500 ms and three further greetings for 130 ms each. Removed Welcome and Skip Intro while retaining Escape and reduced motion.
+
+A tab-local snapshot identifies the section independently of stale URL fragments. Reloads open its curtain before paint, restore the measured offset and retain the 800 ms title hold. Rechecking the offset when the scrollbar unlocks corrected a 22px drift at Contact. All eight section offsets matched on both desktop and mobile. Chrome measured a constant 1351px body width in a 1366px viewport during collapse, panel entry, exit and return.
+
+TypeScript, lint, unit and isolated integration tests, production build and browser, refinements, sections, reload, work, visual and journey checks passed. Reviewed screenshots in checks/task21-*. Three local mobile Lighthouse runs scored 91, 92 and 91 for performance, with 100 for accessibility, best practices and SEO. Median blocking time was 260 ms, LCP was 2.6 s and CLS was zero. Local port 5174 returned HTTP 200.

@@ -2003,3 +2003,7 @@ Supersede the numbered sections and the previous dashboard sizing. Use About, Wo
 ## Task 20 — Navigation and interaction polish
 
 This supersedes the persistent desktop menu and the one-second hold from Task 19. Switch the desktop links to a circular menu after the hero. Keep the menu on smaller screens and preserve every destination in the right-side panel. Use dotted curtain titles with an 800 ms hold. Remove decorative arrows, preserve functional controls and support reduced motion. Keep gallery dimensions stable across nested dialogs.
+
+## Task 21 — Navigation smoothness and entrance refinement
+
+Task 21 supersedes Task 03’s unconditional return to the hero. Fresh visits and hero reloads play four greetings. On a section reload, restore the visible section and offset beneath its dotted curtain, including after manual scrolling. Keep the 800 ms hold, Escape and the reduced-motion bypass. Omit Welcome and the Skip Intro button. Keep the desktop navigation collapse reversible, the mobile menu available at all times and the hamburger and close controls aligned. Preserve gallery and project history.

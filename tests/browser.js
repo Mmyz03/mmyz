@@ -225,20 +225,19 @@ try {
     await page.locator(".intro").waitFor({ state: "detached" });
     await checkHero(page);
   }
-  // Retain the hash from About navigation and the same tab across reloads.
   assert.equal(new URL(p.url()).hash, "#about");
-  assert.ok(await p.evaluate(() => scrollY > 0));
-  await replayFromCurrentPosition(p);
-  await replayFromCurrentPosition(p);
-  await p.evaluate(() =>
-    scrollTo({ top: document.body.scrollHeight, behavior: "instant" }),
-  );
-  assert.ok(await p.evaluate(() => scrollY > innerHeight));
-  await replayFromCurrentPosition(p);
+  // A manually reached section wins over the old fragment.
+  await p
+    .locator("#projects")
+    .evaluate((el) => el.scrollIntoView({ behavior: "instant" }));
   await p.reload();
-  await p.getByText("Skip intro").click();
-  await p.locator(".intro").waitFor({ state: "detached" });
-  await checkHero(p);
+  await p.locator(".sectionCurtain[open]").waitFor();
+  assert.equal(await p.locator(".sectionCurtain p").textContent(), "Work");
+  assert.equal(await p.locator(".intro").count(), 0);
+  await p.locator(".sectionCurtain").waitFor({ state: "hidden" });
+  await p.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+  await replayFromCurrentPosition(p);
+  await replayFromCurrentPosition(p);
   await p.reload();
   await p.locator(".intro").waitFor();
   await p.keyboard.press("Escape");

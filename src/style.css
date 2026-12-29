@@ -236,19 +236,12 @@ html:has(.intro[open]:not(.anchored)) body {
   opacity: 0;
   font-size: clamp(32px, 4vw, 52px);
 }
-.intro button {
-  position: absolute;
-  right: 5vw;
-  bottom: 6vh;
-  border: 1px solid #fff8;
-  border-radius: 40px;
-  background: #111b;
-  padding: 12px 22px;
-}
 .menuBtn,
 .menuClose {
-  width: 48px;
-  height: 48px;
+  position: absolute;
+  top: max(34px, env(safe-area-inset-top));
+  width: 56px;
+  height: 56px;
   display: grid;
   place-items: center;
   border-radius: 50%;
@@ -257,27 +250,47 @@ html:has(.intro[open]:not(.anchored)) body {
   border: 1px solid #e7caab66;
 }
 .menuBtn {
-  display: none;
-  margin-left: auto;
+  right: clamp(16px, 4vw, 64px);
   pointer-events: auto;
+  transition:
+    opacity 0.32s,
+    transform 0.48s cubic-bezier(0.2, 0.8, 0.25, 1),
+    visibility 0.48s,
+    translate 0.25s,
+    background 0.25s,
+    color 0.25s;
 }
-html:has(dialog[open]) nav.pastHero,
 nav.pastHero {
-  padding-right: clamp(16px, 4vw, 64px);
   pointer-events: none;
 }
-nav.pastHero a {
-  display: none;
+nav a:not(.logo) {
+  transition:
+    transform 0.55s cubic-bezier(0.52, 0, 0.23, 1),
+    opacity 0.38s,
+    visibility 0.55s,
+    color 0.25s,
+    translate 0.25s;
 }
-nav.pastHero .menuBtn {
-  display: grid;
+nav.pastHero a:not(.logo) {
+  transform: translate(var(--merge-x), 34px) scale(0.12);
+  opacity: 0;
+  visibility: hidden;
+  transition-delay: 0s, 0.08s, 0s, 0s, 0s;
+}
+@media (min-width: 980px) {
+  nav:not(.pastHero) .menuBtn {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: scale(0.45);
+  }
+  nav.pastHero .menuBtn {
+    transition-delay: 0.19s, 0.14s, 0s, 0s, 0s, 0s;
+  }
 }
 @media (max-width: 979px) {
   nav:not(.compact) {
     transform: none;
-  }
-  .menuBtn {
-    display: grid;
   }
 }
 .menuBtn i,
@@ -304,22 +317,24 @@ nav.pastHero .menuBtn {
 }
 .menu::backdrop {
   background: #09080785;
-  animation: veil 0.36s both;
+  transition: opacity 0.45s;
 }
 .panelBody {
   height: 100%;
   overflow: auto;
   background: #191816;
   color: #fffaf1;
-  padding: 76px 14% 44px;
+  padding: 110px 14% 44px;
   display: flex;
   flex-direction: column;
-  animation: panelIn 0.36s cubic-bezier(0.25, 0.75, 0.25, 1) both;
+  transition: transform 0.58s cubic-bezier(0.22, 0.82, 0.2, 1);
 }
 .panelLinks {
   margin-block: auto;
 }
 .menu a {
+  animation: panelLink 0.4s cubic-bezier(0.2, 0.8, 0.25, 1) var(--delay)
+    backwards;
   display: flex;
   width: fit-content;
   align-items: center;
@@ -346,66 +361,50 @@ nav.pastHero .menuBtn {
   transform: scale(1);
 }
 .menuClose {
-  position: absolute;
-  top: 4px;
   right: calc(var(--locked-gap, 0px) + clamp(16px, 4vw, 64px));
   z-index: 1;
 }
-.menuClose i::before {
-  transform: rotate(45deg);
-  animation: cross 0.36s both;
-}
+.menuClose i::before,
 .menuClose i::after {
-  transform: rotate(-45deg);
-  animation: cross 0.36s both;
-  --start: 4px;
+  transition: transform 0.42s cubic-bezier(0.4, 0, 0.2, 1);
 }
-nav:not(.pastHero) ~ .menu .menuClose {
-  right: calc(
-    var(--locked-gap, 0px) + (100vw - var(--locked-gap, 0px)) * 0.065
-  );
+.menu[open]:not(.closing) .menuClose i::before {
+  transform: rotate(45deg);
+}
+.menu[open]:not(.closing) .menuClose i::after {
+  transform: rotate(-45deg);
 }
 html:has(.menu[open]) .menuBtn {
-  opacity: 0;
+  clip-path: inset(100%);
 }
 .menu.closing .panelBody {
-  animation: panelOut 0.36s cubic-bezier(0.55, 0, 0.75, 0.35) both;
+  transition: transform 0.48s cubic-bezier(0.54, 0, 0.25, 1);
+  transform: translateX(100%);
 }
 .menu.closing::backdrop {
-  animation: veilOut 0.36s both;
+  opacity: 0;
 }
-.menu.closing .menuClose i::before,
-.menu.closing .menuClose i::after {
-  animation: uncross 0.36s both;
+.menu.closing a {
+  pointer-events: none;
 }
-@keyframes cross {
-  from {
-    transform: translateY(var(--start, -4px));
-  }
-}
-@keyframes uncross {
-  to {
-    transform: translateY(var(--start, -4px));
-  }
-}
-@keyframes panelIn {
-  from {
+@starting-style {
+  .menu[open] .panelBody {
     transform: translateX(100%);
   }
-}
-@keyframes panelOut {
-  to {
-    transform: translateX(100%);
+  .menu[open]::backdrop {
+    opacity: 0;
+  }
+  .menu[open]:not(.closing) .menuClose i::before {
+    transform: translateY(-4px);
+  }
+  .menu[open]:not(.closing) .menuClose i::after {
+    transform: translateY(4px);
   }
 }
-@keyframes veil {
+@keyframes panelLink {
   from {
     opacity: 0;
-  }
-}
-@keyframes veilOut {
-  to {
-    opacity: 0;
+    transform: translateX(24px);
   }
 }
 @media (max-width: 760px) {
@@ -795,6 +794,8 @@ nav.compact:not(.pastHero) {
   backdrop-filter: blur(14px);
 }
 nav.pastHero .logo {
+  opacity: 0;
+  transition-delay: 0s, 0s, 0.25s;
   visibility: hidden;
 }
 nav .logo {
@@ -970,7 +971,8 @@ nav .logo {
 @media (prefers-reduced-motion: reduce) {
   *,
   *:before,
-  *:after {
+  *:after,
+  dialog::backdrop {
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;

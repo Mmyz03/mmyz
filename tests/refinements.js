@@ -313,7 +313,10 @@ try {
       if (Boolean(tools.offsetWidth) !== innerWidth >= 980)
         failures.push("tools visibility");
       const items = [...bar.children]
-        .filter((el) => el.offsetWidth)
+        .filter(
+          (el) =>
+            el.offsetWidth && getComputedStyle(el).visibility === "visible",
+        )
         .map((el) => el.getBoundingClientRect());
       if (
         items.some(
@@ -329,7 +332,11 @@ try {
         Math.abs(
           items.at(-1).right -
             innerWidth +
-            parseFloat(getComputedStyle(bar).paddingRight),
+            (innerWidth >= 980
+              ? parseFloat(getComputedStyle(bar).paddingRight)
+              : parseFloat(
+                  getComputedStyle(bar.querySelector(".menuBtn")).right,
+                )),
         ) > 1
       )
         failures.push("right alignment");
@@ -361,8 +368,10 @@ try {
         await settle();
         if (
           getComputedStyle(greeting).visibility !== "hidden" ||
-          tools.offsetWidth ||
-          !bar.querySelector(".menuBtn").offsetWidth
+          (tools.offsetWidth &&
+            getComputedStyle(tools).visibility !== "hidden") ||
+          getComputedStyle(bar.querySelector(".menuBtn")).visibility !==
+            "visible"
         )
           failures.push("greeting or alignment " + el.id);
         const a = arrow.getBoundingClientRect();

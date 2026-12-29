@@ -55,7 +55,7 @@ try {
       "Let's work together.",
     );
     const shot = (label) =>
-      p.screenshot({ path: "checks/task20-" + device + "-" + label + ".png" });
+      p.screenshot({ path: "checks/task21-" + device + "-" + label + ".png" });
     const dialog = p.locator(".sectionCurtain");
     await p.evaluate(() => scrollTo(0, 0));
     await p.waitForTimeout(320);
@@ -90,7 +90,7 @@ try {
           .locator("#about")
           .evaluate((n) => n.scrollIntoView({ behavior: "instant" }));
         await p.locator(".menuBtn").click();
-        await p.waitForTimeout(440);
+        await p.waitForTimeout(800);
         if (id === "research") await shot("menu");
       }
       const capture = ["projects", "research", "play", "tree"].includes(id);

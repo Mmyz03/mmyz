@@ -9,7 +9,14 @@ import {
   type ReactNode,
 } from "react";
 import { createRoot } from "react-dom/client";
-import { SectionTitle, navigateSection, alignSection } from "./sections";
+import {
+  SectionTitle,
+  navigateSection,
+  alignSection,
+  resumePosition,
+  restoreSection,
+  currentSection,
+} from "./sections";
 import ContactTree from "./ContactTree";
 import "./style.css";
 import Field from "./Field";
@@ -81,7 +88,9 @@ function Hero() {
   const portrait = useRef<HTMLImageElement>(null);
   const skip = useRef<() => void>(() => {});
   const [show, set] = useState(
-    () => !matchMedia("(prefers-reduced-motion: reduce)").matches,
+    () =>
+      !resumePosition &&
+      !matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
   useLayoutEffect(() => {
     // Reserve only an actual scrollbar. Overlay scrollbars need no extra space.
@@ -102,14 +111,15 @@ function Hero() {
     const sequence = greetings.map((word, i) =>
       word.animate(
         [
-          { opacity: 0, transform: "translateY(8px)" },
-          { opacity: 1, transform: "translateY(0)", offset: 0.24 },
-          { opacity: 1, transform: "translateY(0)", offset: 0.78 },
-          i === greetings.length - 1
-            ? { opacity: 1 }
-            : { opacity: 0, transform: "translateY(-7px)" },
+          { opacity: 1 },
+          { opacity: 1, offset: 0.92 },
+          { opacity: i === greetings.length - 1 ? 1 : 0 },
         ],
-        { duration: 440, delay: i * 367, fill: "both", easing: "ease-in-out" },
+        {
+          duration: i === 0 ? 500 : 130,
+          delay: i === 0 ? 0 : 500 + (i - 1) * 130,
+          fill: "forwards",
+        },
       ),
     );
     // Keep the final word in place until the actual responsive image is ready.
@@ -182,6 +192,19 @@ function Hero() {
   const navigationBar = useRef<HTMLElement>(null);
   useEffect(() => {
     const bar = navigationBar.current!;
+    const trigger = bar.querySelector<HTMLButtonElement>(".menuBtn")!;
+    const items = bar.querySelectorAll<HTMLElement>("a:not(.logo)");
+    // Measure untransformed centers only on resize, never on scroll.
+    const resize = new ResizeObserver(() => {
+      const center = trigger.offsetLeft + trigger.offsetWidth / 2;
+      items.forEach((link) =>
+        link.style.setProperty(
+          "--merge-x",
+          center - link.offsetLeft - link.offsetWidth / 2 + "px",
+        ),
+      );
+    });
+    resize.observe(bar);
     const observer = new IntersectionObserver(
       ([entry]) => {
         bar.classList.toggle(
@@ -195,29 +218,24 @@ function Hero() {
       { rootMargin: "0px 0px 360px", threshold: [0.00001, 0.98] },
     );
     observer.observe(document.getElementById("top")!);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      resize.disconnect();
+    };
   }, []);
   const menu = useRef<HTMLDialogElement>(null);
   const [expanded, setExpanded] = useState(false);
   function openMenu() {
     const d = menu.current!;
-    const atEnd =
-      scrollY + innerHeight >= document.documentElement.scrollHeight - 1;
-    const active = atEnd
-      ? links.at(-1)
-      : links
-          .filter(
-            ([, id]) =>
-              document.getElementById(id)!.getBoundingClientRect().top <=
-              Math.min(100, innerHeight * 0.2),
-          )
-          .at(-1);
+    const active = currentSection();
     d.querySelector("[aria-current]")?.removeAttribute("aria-current");
-    if (active)
-      d.querySelector('a[href="#' + active[1] + '"]')?.setAttribute(
-        "aria-current",
-        "location",
-      );
+    d.querySelector('a[href="#' + active + '"]')?.setAttribute(
+      "aria-current",
+      "location",
+    );
+    d.querySelectorAll<HTMLElement>(".panelLinks a").forEach((link, i) =>
+      link.style.setProperty("--delay", 90 + 32 * i + "ms"),
+    );
     setExpanded(true);
     d.showModal();
     d.querySelector(".panelBody")!.scrollTop = 0;
@@ -230,8 +248,11 @@ function Hero() {
       () => {
         d.close();
         d.classList.remove("closing");
+        navigationBar.current
+          ?.querySelector<HTMLButtonElement>(".menuBtn")
+          ?.focus({ preventScroll: true });
       },
-      matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 360,
+      matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 480,
     );
   }
   return (
@@ -244,14 +265,13 @@ function Hero() {
             e.preventDefault();
             skip.current();
           }}
-          aria-label="Welcome"
+          aria-label="Greetings"
         >
           <div aria-hidden="true">
-            {["Hello", "ನಮಸ್ಕಾರ", "السلام عليكم", "नमस्ते", "Welcome"].map((g) => (
+            {["Hello", "ನಮಸ್ಕಾರ", "السلام عليكم", "नमस्ते"].map((g) => (
               <span key={g}>{g}</span>
             ))}
           </div>
-          <button onClick={() => skip.current()}>Skip intro</button>
         </dialog>
       )}
       <nav ref={navigationBar} aria-label="Main">
@@ -583,7 +603,11 @@ class Optional extends Component<{ children: ReactNode }> {
   }
 }
 function Deferred({ children }: { children: ReactNode }) {
-  const [ready, set] = useState(false),
+  const [ready, set] = useState(
+      () =>
+        !!resumePosition &&
+        ["play", "tree", "contact"].includes(resumePosition.id),
+    ),
     ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const io = new IntersectionObserver(
@@ -635,6 +659,9 @@ function AdminEntry() {
   ) : null;
 }
 function App() {
+  useLayoutEffect(() => {
+    if (resumePosition) restoreSection(resumePosition);
+  }, []);
   useEffect(() => {
     const io = new IntersectionObserver((entries) =>
       entries.forEach((e) => {
@@ -651,7 +678,7 @@ function App() {
       .querySelectorAll<HTMLElement>("section[id],#experience")
       .forEach((el) => (el.tabIndex = -1));
     const destination = document.getElementById(location.hash.slice(1));
-    if (destination) alignSection(destination);
+    if (!resumePosition && destination) alignSection(destination);
     return () => {
       io.disconnect();
     };
@@ -668,28 +695,6 @@ function App() {
         <span className="farewell">bbye-until next time</span>
       </footer>
     </>
-  );
-}
-// A refresh starts a new entrance, even when an in-page link left a hash.
-// Run before mounting so browser restoration cannot move the opening frame.
-const navigation = performance.getEntriesByType("navigation")[0] as
-  PerformanceNavigationTiming | undefined;
-if (navigation?.type === "reload") {
-  window.history.scrollRestoration = "manual";
-  if (location.hash) {
-    window.history.replaceState(
-      window.history.state,
-      "",
-      location.pathname + location.search,
-    );
-  }
-  window.scrollTo({ top: 0, behavior: "instant" });
-  window.addEventListener(
-    "pageshow",
-    () => {
-      window.history.scrollRestoration = "auto";
-    },
-    { once: true },
   );
 }
 createRoot(document.getElementById("root")!).render(<App />);
