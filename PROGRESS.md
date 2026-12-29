@@ -216,3 +216,9 @@ The game collection now keeps nested dialogs mounted while their 400 ms fade, sl
 TypeScript, ESLint, automated and isolated integration tests, build, browser, reload, sections, refinements, journey, visual, work and axe passed. Checked 17 viewport sizes. Screenshots are in checks/task22-*. The local website returned HTTP 200 on port 5174.
 
 Initial mobile Lighthouse scores varied from 74 to 88. Three alternating runs per build returned 83, 81 and 84 on 82ec71f and 88, 88 and 88 on Task 22. Median blocking time was 530 ms and 320 ms respectively. Both measured 2.6 s LCP, zero CLS and 100 each for accessibility, best practices and SEO.
+
+## Task 23 — Magnetic links and button consistency
+
+Removed the permanent action link border and refined magnetic return easing. Shared the menu’s independent disc, icon and directional blue fill with the 50px Back to top button. Adjusted clearance for the larger button. Limited warm inset focus indicators to Name and Write a note. Send Whisper stays black with white text on hover and press.
+
+TypeScript, ESLint, automated tests, isolated integration, build and all seven Chrome suites passed. Verified all eight project showcases on desktop and touch, 17 responsive sizes, all four arrow entry directions, reduced motion, focus, the return curtain, form validation and submission with isolated data. Inspected checks/task23-1366-form.png and checks/task23-390-form.png. A mobile Lighthouse run measured 94 performance and 100 each for accessibility, best practices and SEO. LCP was 2.6 s, total blocking time 130 ms and CLS zero.

@@ -85,16 +85,22 @@ try {
           const r = el.getBoundingClientRect();
           return [r.left + r.width / 2, r.top + r.height / 2];
         });
-      const disc = await center(control.locator(".menuDisc"));
-      const icon = await center(control.locator("i"));
+      const disc = await center(control.locator(".magneticDisc"));
+      const icon = await center(control.locator("i,svg"));
       const fixed = await center(control);
       assert.deepEqual(await control.boundingBox(), bounds);
+      assert.ok(
+        await control.evaluate((n) => n.classList.contains("magneticFill")),
+      );
       assert.ok(icon.every((v, i) => v < disc[i] && disc[i] < fixed[i]));
       await p.mouse.move(1, 1);
       await p.waitForTimeout(460);
-      assert.deepEqual(await center(control.locator("i")), fixed);
+      assert.deepEqual(await center(control.locator("i,svg")), fixed);
     }
-    if (device === "desktop") await checkPull(button);
+    if (device === "desktop") {
+      await checkPull(button);
+      await checkPull(p.locator(".backTop"));
+    }
     await shot("floating");
     if (device === "mobile") await button.tap();
     else await button.click();

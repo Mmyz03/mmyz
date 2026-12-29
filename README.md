@@ -161,3 +161,7 @@ The owner supplied the gaming setup (upload 73466a25). Both dashboard and banner
 ## Task 16 — Supplied artwork
 
 GAMES.md maps 52 supplied WebPs to all 53 entries. Keep artwork optional and use the same file in gallery and details. Credit only known sources.
+
+## Interaction checks
+
+After building, run node tests/work.js to check the destinations and styling of all eight project showcases. Run node tests/browser.js for research and game links, Whisper Tree focus and submit button colors. Run node tests/reload.js for independent motion of the floating controls, node tests/refinements.js for small-screen clearance and node tests/sections.js for the return curtain.

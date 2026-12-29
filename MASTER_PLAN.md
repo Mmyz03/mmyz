@@ -1091,7 +1091,7 @@ Connect Contact visually to the Whisper Tree using a separate charcoal and gold 
 
 Task 10 retains only “bbye-until next time” aligned right in regular Times New Roman. Leave the left empty and omit copyright. Keep GitHub, LinkedIn, Instagram and Discord in the upper Contact row only. Profile links open new tabs with noopener and noreferrer.
 
-Use one fixed circular upward arrow outside the footer. Give it the accessible label “Back to top”, keyboard access and a 44px touch target. Respect safe areas and leave room for controls. Fade the arrow in on scroll and out at the top. Hide it during all modal overlays. Return focus to the hero, follow the motion preference and do not replay the entrance.
+Use one fixed circular upward arrow outside the footer. Give it the accessible label “Back to top”, keyboard access and a 50px touch target. Respect safe areas and leave room for controls. Fade the arrow in on scroll and out at the top. Hide it during all modal overlays. Return focus to the hero, follow the motion preference and do not replay the entrance.
 
 ---
 
@@ -2011,3 +2011,7 @@ Task 21 supersedes Task 03’s unconditional return to the hero. Fresh visits an
 ## Task 22 — Animation and UI refinements
 
 Task 22 uses Hello for 500 ms, followed by السلام عليكم, नमस्कार, Hola, Olá, Bonjour, Ciao and Hallo for 120 ms each. Preserve the 1.34 s sequence, section-aware reloads and keyboard focus on interactive controls. This supersedes the four-word entrance and 56px menu button. Use a 63px magnetic control with directional blue fill and reversible transitions for game panels and overlays.
+
+## Task 23 — Magnetic links and button consistency
+
+Use plain external action links with mouse-only attraction. Share the magnetic menu treatment with Back to top while preserving the return curtain. Retain warm keyboard focus on Whisper Tree fields and black-and-white Send Whisper styling across all states.

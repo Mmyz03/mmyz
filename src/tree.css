@@ -16,6 +16,11 @@
   border-bottom: 1px solid #57473755;
   padding: 12px 10px;
 }
+.grove form :is(.sender, textarea):focus {
+  outline: 2px solid #795b39;
+  outline-offset: -3px;
+  background-color: #fff8dc40;
+}
 .sender::placeholder {
   color: #594c40;
 }

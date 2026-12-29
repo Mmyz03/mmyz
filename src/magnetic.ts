@@ -3,6 +3,7 @@ export function installMagnetism() {
   const motion = matchMedia(
     "(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)",
   );
+  const floating = ".menuBtn,.menuClose,.backTop";
   let current: HTMLElement | null = null;
   function reset() {
     if (!current) return;
@@ -29,7 +30,7 @@ export function installMagnetism() {
       current = target;
       current.addEventListener("pointerleave", reset);
       current.addEventListener("pointermove", move);
-      if (current.matches(".menuBtn,.menuClose")) {
+      if (current.matches(floating)) {
         const rect = target.getBoundingClientRect();
         const angle = Math.atan2(
           event.clientY - rect.top - rect.height / 2,
@@ -48,7 +49,7 @@ export function installMagnetism() {
     const rect = target.getBoundingClientRect();
     const x = event.clientX - rect.left - rect.width / 2,
       y = event.clientY - rect.top - rect.height / 2;
-    if (target.matches(".menuBtn,.menuClose")) {
+    if (target.matches(floating)) {
       target.style.setProperty("--pull-x", x * 0.24 + "px");
       target.style.setProperty("--pull-y", y * 0.24 + "px");
       return;

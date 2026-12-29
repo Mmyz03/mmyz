@@ -160,6 +160,13 @@ try {
         ...(live[i] ? [live[i]] : []),
       ]);
       for (const a of await dialog.locator("a").all()) {
+        assert.deepEqual(
+          await a.evaluate((n) => {
+            const css = getComputedStyle(n);
+            return [css.borderBottomWidth, css.textDecorationLine];
+          }),
+          ["0px", "none"],
+        );
         assert.equal(await a.getAttribute("target"), "_blank");
         assert.equal(await a.getAttribute("rel"), "noopener noreferrer");
       }

@@ -335,6 +335,24 @@ try {
   assert.equal(await p.locator("a[download]").count(), 0);
   assert.equal(await p.getByText("View Résumé", { exact: true }).count(), 1);
   await p.emulateMedia({ reducedMotion: "no-preference" });
+  for (const link of await p
+    .locator("#research .actions a, #play .actions a")
+    .all()) {
+    await link.hover({ position: { x: 8, y: 12 } });
+    assert.deepEqual(
+      await link.evaluate((n) => {
+        const css = getComputedStyle(n);
+        return [
+          css.textDecorationLine,
+          css.borderBottomWidth,
+          parseFloat(n.style.translate) < 0,
+        ];
+      }),
+      ["none", "0px", true],
+    );
+    await p.mouse.move(1, 1);
+    assert.equal(await link.evaluate((n) => n.style.translate), "");
+  }
   await p.locator("#contact .magnet").hover();
   assert.notEqual(
     await p.locator("#contact .magnet").evaluate((e) => e.style.translate),
@@ -361,7 +379,34 @@ try {
   await p.locator(".journeyDialog .caseBar button").click();
   await p.locator(".journeyDialog").waitFor({ state: "hidden" });
   const send = p.getByText("Send Whisper");
-  await send.click();
+  for (const field of await p.locator(".grove .sender,.grove textarea").all()) {
+    await field.focus();
+    assert.deepEqual(
+      await field.evaluate((n) => {
+        const css = getComputedStyle(n);
+        return [css.outlineStyle, css.outlineColor];
+      }),
+      ["solid", "rgb(121, 91, 57)"],
+    );
+  }
+  const checkSend = async () =>
+    assert.deepEqual(
+      await send.evaluate((n) => {
+        const css = getComputedStyle(n);
+        return [css.backgroundColor, css.color, css.opacity];
+      }),
+      ["rgb(0, 0, 0)", "rgb(255, 255, 255)", "1"],
+    );
+  await checkSend();
+  await p.emulateMedia({ reducedMotion: "no-preference" });
+  await send.hover({ position: { x: 12, y: 16 } });
+  await p.waitForTimeout(370);
+  assert.ok(await send.evaluate((n) => parseFloat(n.style.translate) < 0));
+  await checkSend();
+  await p.mouse.down();
+  await checkSend();
+  await p.mouse.up();
+  await p.emulateMedia({ reducedMotion: "reduce" });
   await p.getByText("Write a message before sending.").waitFor();
   await p
     .locator("textarea")

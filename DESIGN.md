@@ -16,7 +16,7 @@ Carbon ink (#101112), warm paper (#f3f2ed) and amber notes. 8px rhythm, 6.5vw gu
 
 ## Task 04 — pointer behavior
 
-Use the native system cursor throughout. No cursor follower or ring. Preserve the browser pointer on links and buttons and the canvas crosshair. Scope magnetic movement to the hovered button on mouse input with motion enabled. Gold WebGL displacement uses independent local pointer and touch listeners.
+Use the native system cursor throughout. No cursor follower or ring. Preserve the browser pointer on links and buttons and the canvas crosshair. Scope magnetic movement to the hovered link or button on mouse input with motion enabled. Gold WebGL displacement uses independent local pointer and touch listeners.
 
 ## Task 05 — public Whisper Tree
 
@@ -26,19 +26,19 @@ Moderated public notes replace private delivery. Preserve the warm radial backgr
 
 Keep the greeting and navigation on the original hero grid. At scroll, use a 56px fixed bar with translucent charcoal and 14px blur. Native dialogs sit above the bar. Preserve the mobile menu and omit scroll progress indicators. Maintain clearance for section anchors.
 
-The first-page preview rests at −4°. Mouse movement adds a 1.06 scale and gentle perspective with a 320ms return. Keep touch and reduced motion static. Keep one underlined View Research Paper ↗ action.
+The first-page preview rests at −4°. Mouse movement adds a 1.06 scale and gentle perspective with a 320ms return. Keep touch and reduced motion static. Keep one plain View Research Paper action.
 
 Align “bbye-until next time” right at 15–17px and weight 400. Omit copyright and reserve clearance for the floating arrow. Keep all four profile links in Contact. Keep all other branding intact.
 
 ## Task 07 — PDF viewing and Contact
 
-View Research Paper ↗, the header and menu Résumé ↗ links and the Contact View Résumé ↗ button open the existing files in new tabs. Leave downloads to the browser PDF viewer. Preserve the magnetic hover in Contact and leave About Me text-only.
+View Research Paper, the header and menu Résumé links and the Contact View Résumé button open the existing files in new tabs. Leave downloads to the browser PDF viewer. Preserve the magnetic hover in Contact and leave About Me text-only.
 
-In Contact, align GitHub, LinkedIn, Instagram, Discord and View Résumé in that order. Wrap between actions on narrow screens. Instagram and Discord appear only here with the same underline and arrow as GitHub. Discord links directly to the profile and replaces the clipboard interface.
+In Contact, align GitHub, LinkedIn, Instagram, Discord and View Résumé in that order. Wrap between actions on narrow screens. Instagram and Discord appear only here with the same plain text treatment as GitHub. Discord links directly to the profile and replaces the clipboard interface.
 
 ## Task 08 — navigation states
 
-Retain the hero greeting and wave while the hero is even partially onscreen. Fade out the entire greeting at the hero boundary and preserve its space so the right-side links remain fixed. Use a 44px charcoal circle with a fine champagne border and upward arrow near the bottom-right safe area. Fade it in with the compact navigation, hide it at the top and while a dialog is open. Keep game and form controls clear of the touch target. Reduced motion uses immediate state changes.
+Retain the hero greeting and wave while the hero is even partially onscreen. Fade out the entire greeting at the hero boundary and preserve its space so the right-side links remain fixed. Use a 50px charcoal circle with a fine champagne border and upward arrow near the bottom-right safe area. Fade it in with the compact navigation, hide it at the top and while a dialog is open. Keep game and form controls clear of the touch target. Reduced motion uses immediate state changes.
 
 ## Task 09 — Selected Work
 
@@ -89,3 +89,7 @@ Center the champagne dot and curtain title as one group. Use a 63px circular men
 ## Task 22 — Motion details
 
 Keep the floating control dark with a white icon at rest. On mouse entry, expand a blue circle from the entry edge. The disc follows 24% of the pointer offset and the icon travels 65% farther. Keep touch and reduced-motion controls still. Use an 18px slide and 400 ms fade for game details and the Pokémon collection, fading the backdrop in sync. Programmatic destination focus stays on sections without a decorative ring. Retain visible keyboard focus on controls.
+
+## Task 23 — Link and form interactions
+
+Project, game, research and social actions keep their typography and ease back over 320 ms on mouse exit. The return arrow shares the menu’s directional blue fill and two-axis movement. Reserve 6px beyond its resting edge for nearby controls. Retain the public Whisper Tree form’s fine rules and add a warm brown inset focus outline to the active field. The rounded submit button stays black with white text during magnetic movement, press and submission.

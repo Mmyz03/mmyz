@@ -258,7 +258,7 @@ html:has(.intro[open]:not(.anchored)) body {
 .menuClose:enabled:hover {
   opacity: 1;
 }
-.menuDisc {
+.magneticDisc {
   display: grid;
   place-items: center;
   width: 100%;
@@ -272,7 +272,7 @@ html:has(.intro[open]:not(.anchored)) body {
   translate: var(--pull-x, 0px) var(--pull-y, 0px);
   transition: translate 0.36s cubic-bezier(0.2, 0.8, 0.25, 1);
 }
-.menuDisc::before {
+.magneticDisc::before {
   content: "";
   position: absolute;
   width: 204%;
@@ -284,10 +284,10 @@ html:has(.intro[open]:not(.anchored)) body {
   transform: translate(-50%, -50%) scale(0);
   transition: transform 0.42s cubic-bezier(0.3, 0.7, 0.24, 1);
 }
-.magneticFill .menuDisc::before {
+.magneticFill .magneticDisc::before {
   transform: translate(-50%, -50%) scale(1);
 }
-.menuDisc i {
+.magneticDisc > :is(i, svg) {
   position: relative;
   translate: calc(var(--pull-x, 0px) * 0.65) calc(var(--pull-y, 0px) * 0.65);
   transition: translate 0.28s cubic-bezier(0.2, 0.8, 0.25, 1);
@@ -467,8 +467,7 @@ html:has(.menu[open]) .menuBtn {
     color: #855122;
     opacity: 1;
   }
-  #contact .pill:hover,
-  form .pill:enabled:hover {
+  #contact .pill:hover {
     background: #e7caab;
     color: #161412;
     opacity: 1;
@@ -541,11 +540,13 @@ h3 {
 }
 #contact .actions a {
   white-space: nowrap;
-  border-bottom: none;
 }
 .actions a:not(.pill) {
-  border-bottom: 1px solid;
   padding: 7px 0;
+  transition:
+    translate 0.32s cubic-bezier(0.2, 0.8, 0.25, 1),
+    color 0.25s,
+    opacity 0.25s;
 }
 .records h3 {
   font-size: clamp(19px, 1.55vw, 23px);
@@ -741,9 +742,11 @@ textarea::placeholder {
 form .tools {
   margin: 0;
 }
-form .pill {
-  background: #33291f;
-  color: white;
+#tree form .pill {
+  background: #000;
+  color: #fff;
+  opacity: 1;
+  -webkit-tap-highlight-color: transparent;
 }
 form [role="status"]:not(:empty) {
   margin-top: 10px;
@@ -766,11 +769,15 @@ footer .farewell {
   white-space: nowrap;
 }
 :root {
+  --arrow-size: 50px;
   --arrow-edge: max(
     env(safe-area-inset-right),
-    clamp(10px, 6.5vw - 50px, 26px)
+    clamp(10px, 6.5vw - var(--arrow-size) - 6px, 26px)
   );
-  --arrow-clearance: max(0px, var(--arrow-edge) + 50px - 6.5vw);
+  --arrow-clearance: max(
+    0px,
+    var(--arrow-edge) + var(--arrow-size) + 6px - 6.5vw
+  );
 }
 /* Keep controls outside the fixed arrow's touch target on narrow screens. */
 .games {
@@ -787,21 +794,16 @@ footer .farewell {
   z-index: 5;
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: var(--arrow-size);
+  height: var(--arrow-size);
   border-radius: 50%;
-  border: 1px solid #eed4b487;
-  color: #fff2dc;
-  background: #201e1bf5;
-  box-shadow: 0 3px 12px #0002;
+  color: white;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
   transition:
     opacity 0.24s,
-    visibility 0s 0.24s,
-    translate 0.24s,
-    background-color 0.24s;
+    visibility 0s 0.24s;
 }
 nav.compact + .backTop {
   opacity: 1;
@@ -809,11 +811,8 @@ nav.compact + .backTop {
   pointer-events: auto;
   transition-delay: 0s;
 }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  nav.compact + .backTop:hover {
-    translate: 0 -3px;
-    background: #44372c;
-  }
+.backTop .magneticDisc {
+  box-shadow: 0 3px 12px #0002;
 }
 html:has(dialog[open]) .backTop {
   display: none;

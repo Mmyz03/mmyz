@@ -64,3 +64,7 @@ Measure link travel on resize. Preserve the reversible merge into the 63px butto
 ## Task 22 — Animation and UI refinements
 
 Task 22 uses Hello for 500 ms, followed by السلام عليكم, नमस्कार, Hola, Olá, Bonjour, Ciao and Hallo for 120 ms each. Preserve the 1.34 s sequence, section-aware reloads and keyboard focus on interactive controls. Keep the menu hit area fixed and move its disc and icon independently for fine pointers. Keep nested game dialogs mounted through the 400 ms panel and backdrop transitions. Verify reduced motion, browser history and parent scroll restoration.
+
+## Task 23 — Magnetic links and buttons
+
+Keep external action links free of underlines, borders and decorative arrows. Reuse the magnetic disc and independent icon movement for the menu and the 50px Back to top button. Keep Send Whisper black with white text in every state. Scope warm focus indicators to the public name and note fields. Verify keyboard focus, touch, reduced motion and arrow clearance.

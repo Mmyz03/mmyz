@@ -90,7 +90,7 @@ const helloDuration = 500,
 
 function MenuIcon() {
   return (
-    <span className="menuDisc" aria-hidden="true">
+    <span className="magneticDisc" aria-hidden="true">
       <i />
     </span>
   );
@@ -334,19 +334,21 @@ function Hero() {
         aria-label="Back to top"
         onClick={(e) => void navigateSection(e, "top")}
       >
-        <svg
-          width="22"
-          height="22"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.7"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M12 20V4m-7 7 7-7 7 7" />
-        </svg>
+        <span className="magneticDisc" aria-hidden="true">
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.7"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M12 20V4m-7 7 7-7 7 7" />
+          </svg>
+        </span>
       </button>
       <header id="top" tabIndex={-1}>
         <Field ready={field.ready} />
