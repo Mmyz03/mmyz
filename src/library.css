@@ -75,7 +75,7 @@
   display: block;
   overflow: hidden;
   background: #100f0e;
-  aspect-ratio: 1.6;
+  aspect-ratio: 1;
 }
 .gameArt img,
 .covers .gameArt img {
@@ -140,9 +140,7 @@ dialog.detail {
 .regions .covers {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
-.regions .gameArt {
-  aspect-ratio: 1;
-}
+
 @media (max-width: 1050px) {
   .regions .covers,
   .covers {

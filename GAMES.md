@@ -2,69 +2,72 @@
 
 The owner supplied the order, status, introduction and rank. Years refer to the first full release anywhere, including Japan for early Pokémon games. Early access and prototypes are excluded. The two Uncharted entries use their standalone dates. The Last of Us Part I uses the remake date.
 
-## Image inventory
+## User-provided artwork · Task 16
 
-Five publisher images occupy 322,308 bytes in public/games. Sharp resized the covers to 480 px wide and the landscape artwork to 800 px, preserving the full frame and encoding WebP at quality 84 or 86. The gallery uses local files only. The existing dashboard is separate. No AI imagery was made for this revision.
+The owner supplied 50 distinct images for 51 entries. All are stored under public/games. The table lists the first eight characters of each clipboard UUID for tracing the original upload. The links in the title column document game information only.
 
-| Entry | Local file | Bytes | Source |
-|---|---|---:|---|
-| VALORANT | valorant.webp | 67290 | [Riot Games](https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/e1ba56c2480992f0e85b03258b12647e03222869-854x484.png) |
-| Clash of Clans | clans.webp | 58328 | [Supercell](https://supercell.com/images/4c0ab0c1fb2958e72103f81632fee096/og_clashofclans.f3149338.jpg) |
-| Red Dead Redemption 2 | reddeadredemption2.webp | 64604 | [Rockstar Games](https://media-rockstargames-com.akamaized.net/rockstargames-newsite/img/global/games/fob/640/reddeadredemption2.jpg) |
-| Grand Theft Auto V | V.webp | 70340 | [Rockstar Games](https://media-rockstargames-com.akamaized.net/rockstargames-newsite/img/global/games/fob/640/V.jpg) |
-| Bully | bully.webp | 61746 | [Rockstar Games](https://media-rockstargames-com.akamaized.net/rockstargames-newsite/img/global/games/fob/640/bully.jpg) |
+The supplied files supersede the five earlier images. Pikachu represents the collection. Brilliant Diamond and Shining Pearl intentionally share bdsp.webp. HeartGold and SoulSilver had no supplied art. Shadow of the Tomb Raider and Dishonored use the supplied Definitive Edition covers.
 
-These are copyrighted assets. Keep this fan archive noncommercial and separate from advertising, sponsorship or promotion of products and services. Review permissions again before release. Remove assets if permissions change.
+WebP encoding preserved the full frame with proportional downscaling only, up to 600 × 720 pixels. Total storage is 2,378,392 bytes. The gallery and details reuse the same files. No external image requests or generated replacements are involved.
 
-- [Rockstar policy](https://support.rockstargames.com/articles/7bNaeoMFTV0iUDGhStTXvz/policy-on-posting-copyrighted-rockstar-games-material) describes general non-objection for noncommercial, spoiler-free fan uses and reserves takedown rights. The three game covers come from Rockstar's catalog.
-- [Riot media](https://playvalorant.com/en-us/media/) supplies the ensemble artwork. [Riot terms](https://www.riotgames.com/en/legal) cover original noncommercial community projects. Use the logo-free image and retain the notice in Artwork credits.
-- [Clash of Clans](https://supercell.com/en/games/clashofclans/) supplies the social artwork. Keep the unofficial notice and limit its use to identifying and discussing the game under [Supercell's policy](https://supercell.com/en/fan-content-policy/).
-- [Raft press kit](https://raft-game.com/presskit.html) was reviewed. Its download options did not establish permission for this portfolio, so the image was excluded.
+Rights remain with the respective owners. The VALORANT upload carries a VectorStock watermark, retained in full. No publication licenses were verified. Check permissions before public distribution.
 
-## Display order and missing images
+## Display order
 
-Each title links to a content reference. A dash indicates missing art. No suitable permission was verified for those covers. Store listings and gameplay video policies alone do not establish redistribution rights. See [PlayStation terms](https://www.playstation.com/en-us/legal/website-terms-of-use/), [ZeniMax terms](https://www.zenimax.com/en/legal/terms-of-service), [PUBG Mobile terms](https://www.pubgmobile.com/terms/en-US.html) and [HoYoverse terms](https://genshin.hoyoverse.com/en-us/company/terms).
+| Shelf or region | Title | WebP | Upload |
+|---|---|---|---|
+| Currently Playing | [Genshin Impact](https://www.playstation.com/en-us/games/genshin-impact/) | genshin.webp | f6d4d0ce |
+| Currently Playing | [VALORANT](https://www.riotgames.com/en/news/starting-the-valorant-journey) | valorant.webp | ddb3eaf3 |
+| Currently Playing | [Clash of Clans](https://supercell.com/en/about-us/) | clans.webp | 423ae184 |
+| Completed Games | [Red Dead Redemption 2](https://www.rockstargames.com/newswire/article/4k412883895ka4/Red-Dead-Redemption-2-Now-Available) | reddeadredemption2.webp | edbae672 |
+| Completed Games | [Sekiro: Shadows Die Twice](https://store.steampowered.com/app/814380/Sekiro_Shadows_Die_Twice/) | sekiro.webp | d66b452f |
+| Completed Games | [Elden Ring](https://store.steampowered.com/app/1245620/ELDEN_RING//) | elden-ring.webp | 1fc87c54 |
+| Completed Games | [Elden Ring Nightreign](https://store.steampowered.com/app/2622380/ELDEN_RING/) | nightreign.webp | e1d3c17c |
+| Completed Games | [Grand Theft Auto V](https://www.rockstargames.com/newswire/article/o349k552518949/grand-theft-auto-v-now-available.html) | V.webp | 3d9d2274 |
+| Completed Games | [The Last of Us Part I](https://www.playstation.com/en-us/games/the-last-of-us-part-i/) | last-of-us-i.webp | e9123e36 |
+| Completed Games | [The Last of Us Part II](https://www.playstation.com/en-us/games/the-last-of-us-part-ii/) | last-of-us-ii.webp | ce4690f9 |
+| Completed Games | [Ghost of Tsushima](https://www.playstation.com/en-us/games/ghost-of-tsushima/) | tsushima.webp | 690be8b6 |
+| Completed Games | [PUBG Mobile](https://www.pubgmobile.com/en-US/m/news_detail/webplat/info/news_version3/35372/35482/35483/35484/35486/m20570/201805/720234.shtml) | pubg.webp | a31121c1 |
+| Completed Games | [Tomb Raider (2013)](https://www.tombraider.com/products/games) | tomb-raider.webp | 6ab6431c |
+| Completed Games | [Rise of the Tomb Raider](https://www.tombraider.com/products/games) | rise.webp | 160377c9 |
+| Completed Games | [Shadow of the Tomb Raider](https://www.tombraider.com/products/games) | shadow.webp | 44ce4bc8 |
+| Completed Games | [Dishonored](https://store.steampowered.com/app/205100/Dishonored/) | dishonored.webp | da11009b |
+| Completed Games | [Dishonored 2](https://store.steampowered.com/app/403640/Dishonored_2/) | dishonored-2.webp | 14d33942 |
+| Completed Games | [Dishonored: Death of the Outsider](https://store.steampowered.com/app/614570/Dishonored_Death_of_the_Outsider/) | outsider.webp | 3f5554ac |
+| Completed Games | [Detroit: Become Human](https://blog.playstation.com/?p=198746) | detroit.webp | ed47f00f |
+| Completed Games | [The Forest](https://store.steampowered.com/app/242760/The_Forest/) | forest.webp | 0d49d0c7 |
+| Completed Games | [Sons of the Forest](https://store.steampowered.com/app/1326470/Sons_of_The_Forest/) | sons.webp | e70a3023 |
+| Completed Games | [Raft](https://store.steampowered.com/app/648800/Raft/) | raft.webp | bdd81588 |
+| Completed Games | [Uncharted 4: A Thief's End](https://blog.playstation.com/archive/2016/05/10/uncharted-4-a-thiefs-end-is-out-today) | uncharted-4.webp | 9a6900aa |
+| Completed Games | [Uncharted: The Lost Legacy](https://store.playstation.com/en-us/product/UP9000-CUSA07737_00-UNCHD4LOSTLEGACY/) | lost-legacy.webp | 67db18f8 |
+| Completed Games | [Getting Over It with Bennett Foddy](https://store.steampowered.com/app/240720/getting_over_it_with_bennett_foddy/) | getting-over-it.webp | d848b5e9 |
+| Completed Games | [Pokémon — Special Collection](https://bulbapedia.bulbagarden.net/wiki/Game) | pokemon.webp | 86fa17e4 |
+| Completed Games | [Bully](https://www.rockstargames.com/bully) | bully.webp | 8f8ce1bd |
+| Kanto | Pokémon FireRed Version | firered.webp | 8a22d0f3 |
+| Kanto | Pokémon LeafGreen Version | leafgreen.webp | 0c9e4a0f |
+| Johto | Pokémon HeartGold Version | — | Missing |
+| Johto | Pokémon SoulSilver Version | — | Missing |
+| Hoenn | Pokémon Emerald Version | emerald.webp | 49ff7758 |
+| Hoenn | Pokémon Ruby Version | ruby.webp | 9677d5a2 |
+| Hoenn | Pokémon Omega Ruby | omega-ruby.webp | f112a579 |
+| Hoenn | Pokémon Alpha Sapphire | alpha-sapphire.webp | b032b999 |
+| Sinnoh | Pokémon Diamond Version | diamond.webp | 815c2524 |
+| Sinnoh | Pokémon Pearl Version | pearl.webp | 33e9b672 |
+| Sinnoh | Pokémon Brilliant Diamond | bdsp.webp | ee752efa |
+| Sinnoh | Pokémon Shining Pearl | bdsp.webp | ee752efa |
+| Unova | Pokémon Black Version | black.webp | d8f36eaa |
+| Unova | Pokémon White Version | white.webp | 8f8ec7a7 |
+| Unova | Pokémon Black Version 2 | black-2.webp | 4801ca59 |
+| Unova | Pokémon White Version 2 | white-2.webp | 96bc1dad |
+| Kalos | Pokémon X | x.webp | d1e9be35 |
+| Kalos | Pokémon Y | y.webp | 3cad7605 |
+| Alola | Pokémon Sun | sun.webp | 689eff5b |
+| Alola | Pokémon Moon | moon.webp | eee334ef |
+| Alola | Pokémon Ultra Sun | ultra-sun.webp | 693da302 |
+| Alola | Pokémon Ultra Moon | ultra-moon.webp | f5f88866 |
+| Galar | Pokémon Sword | sword.webp | a8474b80 |
+| Galar | Pokémon Shield | shield.webp | 641df041 |
+| Paldea | Pokémon Scarlet | scarlet.webp | e032bb73 |
+| Paldea | Pokémon Violet | violet.webp | c0cf310f |
 
-| Shelf | Position | Title | Artwork |
-|---|---:|---|---|
-| Currently Playing | 1 | [Genshin Impact](https://www.playstation.com/en-us/games/genshin-impact/) | — |
-| Currently Playing | 2 | [VALORANT](https://www.riotgames.com/en/news/starting-the-valorant-journey) | valorant.webp |
-| Currently Playing | 3 | [Clash of Clans](https://supercell.com/en/about-us/) | clans.webp |
-| Completed Games | 1 | [Red Dead Redemption 2](https://www.rockstargames.com/newswire/article/4k412883895ka4/Red-Dead-Redemption-2-Now-Available) | reddeadredemption2.webp |
-| Completed Games | 2 | [Sekiro: Shadows Die Twice](https://store.steampowered.com/app/814380/Sekiro_Shadows_Die_Twice/) | — |
-| Completed Games | 3 | [Elden Ring](https://store.steampowered.com/app/1245620/ELDEN_RING//) | — |
-| Completed Games | 4 | [Elden Ring Nightreign](https://store.steampowered.com/app/2622380/ELDEN_RING/) | — |
-| Completed Games | 5 | [Grand Theft Auto V](https://www.rockstargames.com/newswire/article/o349k552518949/grand-theft-auto-v-now-available.html) | V.webp |
-| Completed Games | 6 | [The Last of Us Part I](https://www.playstation.com/en-us/games/the-last-of-us-part-i/) | — |
-| Completed Games | 7 | [The Last of Us Part II](https://www.playstation.com/en-us/games/the-last-of-us-part-ii/) | — |
-| Completed Games | 8 | [Ghost of Tsushima](https://www.playstation.com/en-us/games/ghost-of-tsushima/) | — |
-| Completed Games | 9 | [PUBG Mobile](https://www.pubgmobile.com/en-US/m/news_detail/webplat/info/news_version3/35372/35482/35483/35484/35486/m20570/201805/720234.shtml) | — |
-| Completed Games | 10 | [Tomb Raider (2013)](https://www.tombraider.com/products/games) | — |
-| Completed Games | 11 | [Rise of the Tomb Raider](https://www.tombraider.com/products/games) | — |
-| Completed Games | 12 | [Shadow of the Tomb Raider](https://www.tombraider.com/products/games) | — |
-| Completed Games | 13 | [Dishonored](https://store.steampowered.com/app/205100/Dishonored/) | — |
-| Completed Games | 14 | [Dishonored 2](https://store.steampowered.com/app/403640/Dishonored_2/) | — |
-| Completed Games | 15 | [Dishonored: Death of the Outsider](https://store.steampowered.com/app/614570/Dishonored_Death_of_the_Outsider/) | — |
-| Completed Games | 16 | [Detroit: Become Human](https://blog.playstation.com/?p=198746) | — |
-| Completed Games | 17 | [The Forest](https://store.steampowered.com/app/242760/The_Forest/) | — |
-| Completed Games | 18 | [Sons of the Forest](https://store.steampowered.com/app/1326470/Sons_of_The_Forest/) | — |
-| Completed Games | 19 | [Raft](https://store.steampowered.com/app/648800/Raft/) | — |
-| Completed Games | 20 | [Uncharted 4: A Thief's End](https://blog.playstation.com/archive/2016/05/10/uncharted-4-a-thiefs-end-is-out-today) | — |
-| Completed Games | 21 | [Uncharted: The Lost Legacy](https://store.playstation.com/en-us/product/UP9000-CUSA07737_00-UNCHD4LOSTLEGACY/) | — |
-| Completed Games | 22 | [Getting Over It with Bennett Foddy](https://store.steampowered.com/app/240720/getting_over_it_with_bennett_foddy/) | — |
-| Completed Games | 23 | [Pokémon — Special Collection](https://bulbapedia.bulbagarden.net/wiki/Game) | — |
-| Completed Games | 24 | [Bully](https://www.rockstargames.com/bully) | bully.webp |
-
-## Regional index
-
-[Pokémon Support](https://support.pokemon.com/hc/en-us/articles/360000634094-Can-I-use-Pok%C3%A9mon-images-or-materials) asks that its images stay off other projects. The franchise poster and every edition below remain text-only. Check generations, earliest dates and platforms against [the core series table](https://bulbapedia.bulbagarden.net/wiki/Game). Paired editions describe regional history without separate completion claims.
-
-1. Kanto — Pokémon FireRed Version · Pokémon LeafGreen Version
-2. Johto — Pokémon HeartGold Version · Pokémon SoulSilver Version
-3. Hoenn — Pokémon Emerald Version · Pokémon Ruby Version · Pokémon Omega Ruby · Pokémon Alpha Sapphire
-4. Sinnoh — Pokémon Diamond Version · Pokémon Pearl Version · Pokémon Brilliant Diamond · Pokémon Shining Pearl
-5. Unova — Pokémon Black Version · Pokémon White Version · Pokémon Black Version 2 · Pokémon White Version 2
-6. Kalos — Pokémon X · Pokémon Y
-7. Alola — Pokémon Sun · Pokémon Moon · Pokémon Ultra Sun · Pokémon Ultra Moon
-8. Galar — Pokémon Sword · Pokémon Shield
-9. Paldea — Pokémon Scarlet · Pokémon Violet
+[Regional dates and platforms](https://bulbapedia.bulbagarden.net/wiki/Game) refer to the original editions. Paired versions represent regional history without individual completion claims.

@@ -1983,3 +1983,7 @@ START DEVELOPMENT.
 ## Task 15 — Personal game archive
 
 Keep the Task 14 panorama and compact dashboard intact. The on-demand library has three currently playing games and 24 completed-category entries. The latter contain 23 individual records including PUBG Mobile at Conqueror and one Pokémon collection between Getting Over It and Bully. The regional collection represents 26 editions across nine regions. See GAMES.md for the exact order, source references and missing art. Maintain 52 titles across 53 clickable entries. Preserve the existing recommendation route and moderated storage.
+
+## Task 16 — Supplied artwork
+
+The supplied images cover all 27 main entries and 24 regional editions. HeartGold and SoulSilver await uploads. Retain their text cards until then.

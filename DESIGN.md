@@ -67,3 +67,7 @@ The Playground pairs Tic-Tac-Toe with a compact, rounded panorama. Stack them at
 ## Task 15 — Gallery and regional view
 
 Use numbered champagne headings with computed counts and a two-column phone grid. Show the full publisher image where available. For missing artwork use numbered text entries with year and genre or platform. Preserve the dimensions of the dashboard. Details open in a compact native dialog with a sticky Close control. Pokémon opens a separate scrollable dialog with a personal introduction, nine subtly tinted headings and an always available Back button. Do not imply separate completions for paired editions. Keep reduced-motion navigation immediate.
+
+## Task 16 — Supplied artwork
+
+The gallery uses square frames with object-fit contain to align icons and covers while preserving logos and original proportions. Use the full combined illustration for both Sinnoh remakes.

@@ -35,4 +35,8 @@ The simulator has been permanently removed. Keep Tic-Tac-Toe beside the compact 
 
 ## Task 15 — Archive maintenance
 
-Preserve the confirmed order in GAMES.md and the five local images. Use only authentic authorized publisher assets. Do not generate missing art. Retain fan notices. Treat PUBG Mobile as a rank achievement and paired Pokémon editions as regional history. Keep the two lazy boundaries and verify all layers with node tests/journey.js.
+Preserve the confirmed order and current local images in GAMES.md. Use only authentic authorized publisher assets. Do not generate missing art. Retain fan notices. Treat PUBG Mobile as a rank achievement and paired Pokémon editions as regional history. Keep the two lazy boundaries and verify all layers with node tests/journey.js.
+
+## Task 16 — Supplied artwork
+
+Use the owner-supplied archive in GAMES.md in place of the former five-image set. Keep the Pikachu card and shared Sinnoh remake file. Do not guess at missing editions.

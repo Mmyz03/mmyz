@@ -208,7 +208,7 @@ export function Detail({ game }: { game: Game }) {
           )}
           <p>{game.description}</p>
           {"achievement" in game && <p className="rank">{game.achievement}</p>}
-          {game.art && <small>Artwork © {game.art.credit}</small>}
+          {game.art?.credit && <small>Artwork © {game.art.credit}</small>}
         </div>
       </div>
     </Layer>

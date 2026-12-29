@@ -50,7 +50,7 @@ try {
     const card = p.locator(".journeyCard");
     const panel = p.locator(".journeyDialog");
     const shot = (label) =>
-      p.screenshot({ path: "checks/task15-" + device + "-" + label + ".png" });
+      p.screenshot({ path: "checks/task16-" + device + "-" + label + ".png" });
     await p.locator("#play").evaluate((n) => n.scrollIntoView());
     await card.locator("img").evaluate((n) => n.decode());
     assert.equal(loaded, false);
@@ -128,7 +128,7 @@ try {
     await p.mouse.move(1, 1);
     await p.waitForTimeout(400);
     await p.locator("#play").screenshot({
-      path: "checks/task15-" + device + "-play.png",
+      path: "checks/task16-" + device + "-play.png",
       style: "nav,.backTop{visibility:hidden!important}",
     });
     await card.evaluate((n) => n.scrollIntoView({ block: "center" }));
@@ -239,9 +239,24 @@ try {
     };
     const inspect = async (item, title, container, label) => {
       await center(item);
+      const src = await item
+        .locator("img")
+        .evaluateAll((ns) => ns.map((n) => n.src));
       const top = await container.evaluate((n) => n.scrollTop);
       await item.click();
       await detail.waitFor();
+      assert.deepEqual(
+        await detail.locator("img").evaluateAll((ns) =>
+          Promise.all(
+            ns.map(async (n) => {
+              await n.decode();
+              return n.src;
+            }),
+          ),
+        ),
+        src,
+        title,
+      );
       assert.equal(await detail.locator("h2").innerText(), title);
       if (label) {
         await p.waitForTimeout(330);
@@ -269,8 +284,80 @@ try {
         title,
       );
     };
+    const artIds = [
+      "genshin",
+      "valorant",
+      "clans",
+      "reddeadredemption2",
+      "sekiro",
+      "elden-ring",
+      "nightreign",
+      "V",
+      "last-of-us-i",
+      "last-of-us-ii",
+      "tsushima",
+      "pubg",
+      "tomb-raider",
+      "rise",
+      "shadow",
+      "dishonored",
+      "dishonored-2",
+      "outsider",
+      "detroit",
+      "forest",
+      "sons",
+      "raft",
+      "uncharted-4",
+      "lost-legacy",
+      "getting-over-it",
+      "pokemon",
+      "bully",
+      "firered",
+      "leafgreen",
+      null,
+      null,
+      "emerald",
+      "ruby",
+      "omega-ruby",
+      "alpha-sapphire",
+      "diamond",
+      "pearl",
+      "bdsp",
+      "bdsp",
+      "black",
+      "white",
+      "black-2",
+      "white-2",
+      "x",
+      "y",
+      "sun",
+      "moon",
+      "ultra-sun",
+      "ultra-moon",
+      "sword",
+      "shield",
+      "scarlet",
+      "violet",
+    ];
+    const checkImages = async (items, start) => {
+      const actual = await items.evaluateAll((ns) =>
+        ns.map((n) => n.querySelector("img")?.getAttribute("src") ?? null),
+      );
+      assert.deepEqual(
+        actual,
+        artIds
+          .slice(start, start + actual.length)
+          .map((id) => (id ? "/games/" + id + ".webp" : null)),
+      );
+    };
+    await checkImages(main, 0);
+    if (device !== "desktop") assert.ok(covers.size < 27);
     await center(main.nth(1));
     await shot("playing");
+    for (let i = 3; i < 27; i += device === "desktop" ? 3 : 2) {
+      await center(main.nth(i));
+      await shot("row" + i);
+    }
     for (const [i, label] of [
       [3, "completed"],
       [5, "elden"],
@@ -297,6 +384,7 @@ try {
     await regions.waitFor();
     await p.waitForTimeout(310);
     assert.ok(regionsLoaded);
+    await checkImages(regional, 27);
     await shot("intro");
     await audit(".regions");
     assert.deepEqual(
@@ -322,6 +410,9 @@ try {
         "0" + (i + 1) + " / " + name,
       );
       await center(shelf);
+      await shelf
+        .locator("img")
+        .evaluateAll((ns) => Promise.all(ns.map((n) => n.decode())));
       await shot(name);
     }
     for (let i = 0; i < 26; i++)
@@ -339,7 +430,7 @@ try {
     await panel
       .locator(".gameArt img")
       .evaluateAll((nodes) => Promise.all(nodes.map((n) => n.decode())));
-    assert.equal(covers.size, 5);
+    assert.equal(covers.size, 50);
     await panel.evaluate((n) => (n.scrollTop = 0));
     await shot("collection");
     await panel.evaluate((n) => (n.scrollTop = n.scrollHeight));

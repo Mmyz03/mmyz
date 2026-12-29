@@ -1,6 +1,6 @@
 export type Entry = {
   title: string;
-  art?: { file: `/games/${string}.webp`; credit: string };
+  art?: { file: `/games/${string}.webp`; credit?: string };
 };
 export type Game = Entry & { year: number; description: string } & (
     | {
@@ -21,11 +21,13 @@ export type Game = Entry & { year: number; description: string } & (
 export type Region = { name: string; accent: string; games: Game[] };
 export const special: Entry & { collection: true } = {
   title: "Pokémon — Special Collection",
+  art: { file: "/games/pokemon.webp" },
   collection: true,
 };
 export const playing: Game[] = [
   {
     title: "Genshin Impact",
+    art: { file: "/games/genshin.webp" },
     year: 2020,
     genre: "Open-world action RPG",
     description:
@@ -63,6 +65,7 @@ export const completedGames: (Game | typeof special)[] = [
   },
   {
     title: "Sekiro: Shadows Die Twice",
+    art: { file: "/games/sekiro.webp" },
     year: 2019,
     genre: "Action adventure",
     description:
@@ -71,6 +74,7 @@ export const completedGames: (Game | typeof special)[] = [
   },
   {
     title: "Elden Ring",
+    art: { file: "/games/elden-ring.webp" },
     year: 2022,
     genre: "Open-world action RPG",
     description:
@@ -79,6 +83,7 @@ export const completedGames: (Game | typeof special)[] = [
   },
   {
     title: "Elden Ring Nightreign",
+    art: { file: "/games/nightreign.webp" },
     year: 2025,
     genre: "Cooperative action RPG",
     description:
@@ -96,6 +101,7 @@ export const completedGames: (Game | typeof special)[] = [
   },
   {
     title: "The Last of Us Part I",
+    art: { file: "/games/last-of-us-i.webp" },
     year: 2022,
     genre: "Action adventure",
     description:
@@ -104,6 +110,7 @@ export const completedGames: (Game | typeof special)[] = [
   },
   {
     title: "The Last of Us Part II",
+    art: { file: "/games/last-of-us-ii.webp" },
     year: 2020,
     genre: "Action adventure",
     description:
@@ -112,6 +119,7 @@ export const completedGames: (Game | typeof special)[] = [
   },
   {
     title: "Ghost of Tsushima",
+    art: { file: "/games/tsushima.webp" },
     year: 2020,
     genre: "Open-world action adventure",
     description:
@@ -120,6 +128,7 @@ export const completedGames: (Game | typeof special)[] = [
   },
   {
     title: "PUBG Mobile",
+    art: { file: "/games/pubg.webp" },
     year: 2018,
     genre: "Battle royale",
     description:
@@ -129,6 +138,7 @@ export const completedGames: (Game | typeof special)[] = [
   },
   {
     title: "Tomb Raider (2013)",
+    art: { file: "/games/tomb-raider.webp" },
     year: 2013,
     genre: "Action adventure",
     description:
@@ -137,6 +147,7 @@ export const completedGames: (Game | typeof special)[] = [
   },
   {
     title: "Rise of the Tomb Raider",
+    art: { file: "/games/rise.webp" },
     year: 2015,
     genre: "Action adventure",
     description:
@@ -145,6 +156,7 @@ export const completedGames: (Game | typeof special)[] = [
   },
   {
     title: "Shadow of the Tomb Raider",
+    art: { file: "/games/shadow.webp" },
     year: 2018,
     genre: "Action adventure",
     description:
@@ -153,6 +165,7 @@ export const completedGames: (Game | typeof special)[] = [
   },
   {
     title: "Dishonored",
+    art: { file: "/games/dishonored.webp" },
     year: 2012,
     genre: "Stealth action",
     description:
@@ -161,6 +174,7 @@ export const completedGames: (Game | typeof special)[] = [
   },
   {
     title: "Dishonored 2",
+    art: { file: "/games/dishonored-2.webp" },
     year: 2016,
     genre: "Stealth action",
     description:
@@ -169,6 +183,7 @@ export const completedGames: (Game | typeof special)[] = [
   },
   {
     title: "Dishonored: Death of the Outsider",
+    art: { file: "/games/outsider.webp" },
     year: 2017,
     genre: "Stealth action",
     description:
@@ -177,6 +192,7 @@ export const completedGames: (Game | typeof special)[] = [
   },
   {
     title: "Detroit: Become Human",
+    art: { file: "/games/detroit.webp" },
     year: 2018,
     genre: "Interactive drama",
     description:
@@ -185,6 +201,7 @@ export const completedGames: (Game | typeof special)[] = [
   },
   {
     title: "The Forest",
+    art: { file: "/games/forest.webp" },
     year: 2018,
     genre: "Survival horror",
     description:
@@ -193,6 +210,7 @@ export const completedGames: (Game | typeof special)[] = [
   },
   {
     title: "Sons of the Forest",
+    art: { file: "/games/sons.webp" },
     year: 2024,
     genre: "Survival horror",
     description:
@@ -201,6 +219,7 @@ export const completedGames: (Game | typeof special)[] = [
   },
   {
     title: "Raft",
+    art: { file: "/games/raft.webp" },
     year: 2022,
     genre: "Survival adventure",
     description:
@@ -209,6 +228,7 @@ export const completedGames: (Game | typeof special)[] = [
   },
   {
     title: "Uncharted 4: A Thief's End",
+    art: { file: "/games/uncharted-4.webp" },
     year: 2016,
     genre: "Action adventure",
     description:
@@ -217,6 +237,7 @@ export const completedGames: (Game | typeof special)[] = [
   },
   {
     title: "Uncharted: The Lost Legacy",
+    art: { file: "/games/lost-legacy.webp" },
     year: 2017,
     genre: "Action adventure",
     description:
@@ -225,6 +246,7 @@ export const completedGames: (Game | typeof special)[] = [
   },
   {
     title: "Getting Over It with Bennett Foddy",
+    art: { file: "/games/getting-over-it.webp" },
     year: 2017,
     genre: "Physics platformer",
     description:
