@@ -169,7 +169,7 @@ export default function Journey() {
         >
           <div className="caseBar">
             <div className="wrap">
-              <small>Interactive Playground</small>
+              <small>The Fun Side</small>
               <button onClick={back}>
                 Close <span aria-hidden="true">×</span>
               </button>

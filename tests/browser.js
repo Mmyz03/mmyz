@@ -155,6 +155,7 @@ try {
   await touch.touchscreen.tap(24, 224);
   await touch.waitForFunction(() => window.power > 0);
   await touch.locator("nav .logo").tap();
+  await touch.locator(".sectionCurtain").waitFor({ state: "hidden" });
   await touch.waitForFunction(() => scrollY === 0);
   await checkHero(touch);
   await replayFromCurrentPosition(touch);
@@ -178,7 +179,12 @@ try {
   assert.equal(await p.evaluate(() => window.framesDrawn), paused);
   assert.ok(await p.locator("nav .logo").isHidden());
   await p.locator(".backTop").click();
-  await p.waitForFunction(() => scrollY > 0 && scrollY < innerHeight - 1);
+  await p.locator(".sectionCurtain[open]").waitFor();
+  assert.equal(
+    await p.locator(".sectionCurtain p").textContent(),
+    "Back to the Beginning",
+  );
+  await p.locator(".sectionCurtain").waitFor({ state: "hidden" });
   await p.waitForFunction(() => scrollY === 0);
   await checkHero(p);
   await p.locator(".backTop").waitFor({ state: "hidden" });

@@ -130,13 +130,11 @@ export default function SelectedWork() {
           <>
             <div className="caseBar">
               <div className="wrap">
-                <small>
-                  Selected Work　/　0{projects.indexOf(current) + 1}
-                </small>
+                <small>Work</small>
                 <button
                   type="button"
                   onClick={back}
-                  aria-label="Close and return to Selected Work"
+                  aria-label="Close and return to Work"
                 >
                   Close <span aria-hidden="true">×</span>
                 </button>

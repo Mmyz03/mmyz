@@ -54,11 +54,11 @@ The Whisper Tree returns as a quiet silhouette on charcoal in Contact. Branches 
 
 ## Task 12 — Tools and résumé navigation
 
-Place Tools after Research in the fixed right-aligned links and full-screen menu. Match the constellation heading. Keep a single row with fluid gaps above 760px and the existing menu-only navigation at smaller widths. Give #skills 20px of scroll margin in addition to section padding for the 56px bar.
+Place Tools after Research in the fixed right-aligned links and full-screen menu. Match the constellation heading. Keep a single row with fluid gaps at 980px and above and the existing menu-only navigation at smaller widths. Give #skills 20px of scroll margin in addition to section padding for the 56px bar.
 
-## Task 13 — numbered destinations
+## Task 19 — Section navigation
 
-Use 00 / About Me, 01 / Selected Work, 02 / Research, 03 / Tools and 04 / Contact. Numbers use 72% of the regular serif title size, champagne on charcoal and deeper gold on paper. Leave navigation unnumbered. A shared charcoal sheet with broad elliptical edges rises for 440 ms, holds for a 380 ms title fade and exits upward over 490 ms. Replace the menu behind the sheet at full cover. Reduced motion skips the curtain. Preserve manual scrolling, the entrance, the return arrow and the separate project dialogs.
+Use unnumbered headings and curtains. Ease the sheet in over 560 ms. Fade the title in for 200 ms, hold at full opacity for 1000 ms, then fade out for 200 ms. Ease the sheet out over 600 ms. Change destinations only under full cover. Reserve the actual scrollbar width while locked. Reduced motion bypasses the sheet.
 
 ## Task 14 — My Gaming Journey
 
@@ -66,7 +66,7 @@ The Playground pairs Tic-Tac-Toe with a compact, rounded panorama. Stack them at
 
 ## Task 15 — Gallery and regional view
 
-Use numbered champagne headings with computed counts and a two-column phone grid. Show the full publisher image where available. For missing artwork use numbered text entries with year and genre or platform. Preserve the dimensions of the dashboard. Details open in a compact native dialog with a sticky Close control. Pokémon opens a separate scrollable dialog with a personal introduction, nine subtly tinted headings and an always available Back button. Do not imply separate completions for paired editions. Keep reduced-motion navigation immediate.
+Use unnumbered headings with computed counts and a two-column phone grid. Show the full publisher image where available. For missing artwork use numbered text entries with year and genre or platform. Preserve the dimensions of the dashboard. Details open in a compact native dialog with a sticky Close control. Pokémon opens a separate scrollable dialog with a personal introduction, nine subtly tinted headings and an always available Back button. Do not imply separate completions for paired editions. Keep reduced-motion navigation immediate.
 
 ## Task 16 — Supplied artwork
 
@@ -78,4 +78,6 @@ Keep the four active covers in one desktop row and two columns on smaller screen
 
 ## Task 18 — Beyond Code & Reality
 
-Use the full gaming setup in the compact button and collection banner. Pulse the controller and monitor light gently. Limit pointer movement to lighting and dust. Keep the plants and desk still. Game cards show titles without status labels. Regional cards retain platform and year.
+Use the full gaming setup in the dashboard button and collection banner. Pulse the controller and monitor light gently. Limit pointer movement to lighting and dust. Keep the plants and desk still. Game cards show titles without status labels. Regional cards retain platform and year.
+
+The Fun Side gives the dashboard 64% of the laptop grid when the board has room and the full content width on phones. Keep the original setup proportions, lighting and dust. Contact opens with “Let's work together.”

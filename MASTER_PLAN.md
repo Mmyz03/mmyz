@@ -1995,3 +1995,7 @@ This supersedes the Task 15 shelf order. Currently Playing has four profiles inc
 ## Task 18 — Beyond Code & Reality
 
 Task 18 supersedes the previous collection and shelf names. Keep “A collection of worlds I have explored.” under Beyond Code & Reality. Current Rotation holds the four public profiles, Past Adventures the 22 completed titles and Where It All Began the Pokémon collection. The closing invitation points to Current Rotation. Both Pokémon views use “A journey that began in my childhood and never truly ended.”
+
+## Task 19 — Navigation, layout and transitions
+
+Supersede the numbered sections and the previous dashboard sizing. Use About, Work, Research, Tools, The Fun Side, Whisper Tree, Contact, Résumé ↗ and Menu in the fixed bar. Preserve existing anchors, menu access to Experience and independent project dialogs. Remove numbering from gaming categories and regions. Keep the new Contact invitation short. The shared curtain holds each title for one second, including Back to the Beginning. Preserve focus, history, instant reduced-motion navigation and the separate multilingual entrance.

@@ -70,12 +70,10 @@ function Status({ entry }: { entry: Game | typeof special }) {
   );
 }
 export const Shelf = memo(function Shelf({
-  number,
   title,
   entries,
   accent,
 }: {
-  number: number;
   title: string;
   entries: (Game | typeof special)[];
   accent?: string;
@@ -83,12 +81,7 @@ export const Shelf = memo(function Shelf({
   return (
     <div className="shelf">
       <div className="collectionHeading">
-        <h3>
-          <span style={{ color: accent }}>
-            {String(number).padStart(2, "0")} /{" "}
-          </span>
-          {title}
-        </h3>
+        <h3 style={{ color: accent }}>{title}</h3>
         <span>
           {entries.length}{" "}
           {accent ? "titles" : entries.length === 1 ? "collection" : "games"}

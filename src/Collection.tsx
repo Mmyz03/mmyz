@@ -9,9 +9,9 @@ export default function Collection() {
   const game = mainGames.find((g) => g.title === state?.game);
   return (
     <div className="wrap journeyBody">
-      <Shelf number={1} title="Current Rotation" entries={playing} />
-      <Shelf number={2} title="Past Adventures" entries={completedGames} />
-      <Shelf number={3} title="Where It All Began" entries={favourites} />
+      <Shelf title="Current Rotation" entries={playing} />
+      <Shelf title="Past Adventures" entries={completedGames} />
+      <Shelf title="Where It All Began" entries={favourites} />
       {state?.regions ? (
         <Suspense fallback={<p role="status">Opening Pokémon…</p>}>
           <Regions />

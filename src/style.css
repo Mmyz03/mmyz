@@ -131,7 +131,7 @@ footer,
   gap: clamp(18px, 3vw, 60px);
 }
 nav {
-  gap: clamp(12px, 4vw - 18px, 40px);
+  gap: clamp(14px, 4vw - 26px, 36px);
   white-space: nowrap;
   position: fixed;
   inset: 0 0 auto;
@@ -207,8 +207,18 @@ dialog {
 }
 html:has(dialog[open]) {
   overflow: hidden;
+  --locked-gap: var(--scrollbar-width, 0px);
+  padding-right: var(--locked-gap);
+}
+html:has(dialog[open]) nav {
+  right: var(--locked-gap);
+  padding-inline: max(
+    calc(6.5% - var(--locked-gap) * 0.065),
+    calc((100% - var(--locked-gap) - 1440px) / 2)
+  );
 }
 html:has(.intro[open]:not(.anchored)) {
+  --locked-gap: 0px;
   overflow-y: scroll;
 }
 html:has(.intro[open]:not(.anchored)) body {
@@ -436,7 +446,8 @@ details p {
   border-top: 1px solid #8885;
 }
 .games {
-  grid-template-columns: 39% 55%;
+  grid-template-columns: minmax(300px, 32%) minmax(0, 1fr);
+  gap: 4%;
 }
 .tools {
   justify-content: space-between;
@@ -688,16 +699,18 @@ nav .logo {
 }
 @media (max-width: 1000px) {
   .games {
-    grid-template-columns: 43% 51%;
+    grid-template-columns: 38% minmax(0, 1fr);
   }
   .records section {
     padding-block: 52px;
   }
 }
-@media (max-width: 760px) {
+@media (max-width: 979px) {
   nav a:not(.logo) {
     display: none;
   }
+}
+@media (max-width: 760px) {
   .split,
   .games,
   .network {
@@ -736,7 +749,17 @@ nav .logo {
     padding: 2px;
   }
   .games {
-    gap: 64px;
+    margin-inline-end: 0;
+    gap: 48px;
+  }
+  .games > div {
+    margin-inline-end: var(--arrow-clearance);
+  }
+  .journeyCard {
+    scroll-margin-block: 80px;
+  }
+  .journeyCard .journeyCopy {
+    padding-right: max(14px, var(--arrow-clearance));
   }
   .tools button,
   select {
@@ -889,14 +912,6 @@ nav .logo {
     gap: 10px 16px;
   }
 }
-.sectionNumber {
-  font-size: 0.72em;
-  color: #dfbd92;
-  white-space: nowrap;
-}
-.paper .sectionNumber {
-  color: #896132;
-}
 .sectionCurtain {
   position: fixed;
   inset: 0;
@@ -921,6 +936,7 @@ nav .logo {
 .sectionCurtain p {
   position: relative;
   font-size: clamp(24px, 5.8vw, 42px);
+  text-align: center;
   color: #fffaf1;
   opacity: 0;
 }

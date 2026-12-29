@@ -94,12 +94,22 @@ try {
   );
 
   const title = "Tools";
-  assert.equal(await p.locator("#skills h2").textContent(), "03 / Tools");
+  assert.equal(await p.locator("#skills h2").textContent(), "Tools");
   assert.deepEqual(
     (await p.locator("nav a:not(.logo),nav button").allTextContents()).map(
       (text) => text.trim(),
     ),
-    ["About", "Projects", "Research", title, "Contact", "Résumé ↗", "Menu"],
+    [
+      "About",
+      "Work",
+      "Research",
+      title,
+      "The Fun Side",
+      "Whisper Tree",
+      "Contact",
+      "Résumé ↗",
+      "Menu",
+    ],
   );
   async function checkTools(page, device) {
     const capture = (part) =>
@@ -251,6 +261,8 @@ try {
     [820, 1180],
     [844, 390],
     [640, 320],
+    [979, 768],
+    [980, 768],
     [1024, 768],
     [1280, 720],
     [1366, 768],
@@ -276,7 +288,7 @@ try {
         );
       const start = positions();
       const tools = bar.querySelector('[href="#skills"]');
-      if (Boolean(tools.offsetWidth) !== innerWidth > 760)
+      if (Boolean(tools.offsetWidth) !== innerWidth >= 980)
         failures.push("tools visibility");
       const items = [...bar.children]
         .filter((el) => el.offsetWidth)
@@ -361,11 +373,22 @@ try {
           failures.push(el.className || el.tagName);
       }
       for (const control of document.querySelectorAll(
-        ".games button,.games select,.grove form,footer span",
+        ".games button:not(.journeyCard),.journeyCopy > span,.games select,.grove form,footer span",
       )) {
         if (control.getBoundingClientRect().right > corner.left)
           failures.push("arrow clearance " + control.tagName);
       }
+      const card = document
+        .querySelector(".journeyCard")
+        .getBoundingClientRect();
+      if (
+        card.width <
+          (innerWidth <= 760
+            ? innerWidth * 0.85
+            : document.querySelector(".games").clientWidth * 0.56) ||
+        card.right > innerWidth
+      )
+        failures.push("dashboard sizing");
       const footer = document.querySelector("footer");
       if (
         footer.textContent.trim() !== "bbye-until next time" ||

@@ -254,10 +254,10 @@ export default function Regions() {
             shown together.
           </small>
         </div>
-        {regions.map((r, i) => (
+        {regions.map((r) => (
           <Shelf
             key={r.name}
-            number={i + 1}
+
             title={r.name}
             entries={r.games}
             accent={r.accent}

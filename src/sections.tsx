@@ -1,22 +1,19 @@
 import type { MouseEvent } from "react";
 
 const sections = {
-  about: ["00", "About Me"],
-  projects: ["01", "Selected Work"],
-  research: ["02", "Research"],
-  skills: ["03", "Tools"],
-  contact: ["04", "Contact"],
+  about: "About Me",
+  projects: "Work",
+  research: "Research",
+  skills: "Tools",
+  experience: "Experience",
+  play: "The Fun Side",
+  tree: "Whisper Tree",
+  contact: "Contact",
+  top: "Back to the Beginning",
 };
-
-type Destination = keyof typeof sections;
-
+export type Destination = keyof typeof sections;
 export function SectionTitle({ section }: { section: Destination }) {
-  const [number, name] = sections[section];
-  return (
-    <>
-      <span className="sectionNumber">{number} /</span> {name}
-    </>
-  );
+  return sections[section];
 }
 
 // The lazy games and tree can change the position of Contact after a jump.
@@ -32,7 +29,7 @@ export function alignSection(target: HTMLElement) {
       .querySelector("h2")
       ?.scrollIntoView({ behavior: "instant", block: "center" });
   }
-  if (target.id !== "contact") return;
+  if (target.id !== "contact" && target.id !== "tree") return;
   const events = new AbortController();
   const resize = new ResizeObserver(align);
   resize.observe(target.closest("main")!);
@@ -58,8 +55,8 @@ export function alignSection(target: HTMLElement) {
 }
 
 export async function navigateSection(
-  event: MouseEvent<HTMLAnchorElement>,
-  id: string,
+  event: MouseEvent<HTMLAnchorElement | HTMLButtonElement>,
+  id: Destination,
 ) {
   if (
     event.ctrlKey ||
@@ -70,14 +67,10 @@ export async function navigateSection(
   )
     return;
   const target = document.getElementById(id);
-  const heading = target?.querySelector("h2");
+
   const recommendation =
     id === "tree" && event.currentTarget.closest(".journeyDialog");
-  if (
-    !target ||
-    (!recommendation && (!heading || !Object.hasOwn(sections, id)))
-  )
-    return;
+  if (!target) return;
   event.preventDefault();
   const curtain = document.querySelector<HTMLDialogElement>(".sectionCurtain")!;
   const menu = event.currentTarget.closest("dialog");
@@ -91,7 +84,8 @@ export async function navigateSection(
     if (moved) return;
     menu?.close();
     const hash = "#" + id;
-    if (recommendation) window.history.replaceState(null, "", hash);
+    if (recommendation || id === "top")
+      window.history.replaceState(null, "", hash);
     else if (location.hash !== hash) window.history.pushState(null, "", hash);
     alignSection(target!);
     moved = true;
@@ -104,18 +98,14 @@ export async function navigateSection(
     curtain.close();
     if (moved) target!.focus({ preventScroll: true });
   }
-  const timeout = setTimeout(finish, 3000);
+  const timeout = setTimeout(finish, 5000);
   const options = { signal: events.signal };
   try {
     if (motion.matches || !sheet.animate) {
       move();
       return;
     }
-    if (recommendation) title.textContent = "The Whisper Tree";
-    else
-      title.replaceChildren(
-        ...Array.from(heading!.childNodes, (n) => n.cloneNode(true)),
-      );
+    title.textContent = sections[id];
     curtain.showModal();
     curtain.addEventListener("cancel", finish, options);
     window.addEventListener("popstate", finish, { ...options, capture: true });
@@ -131,28 +121,36 @@ export async function navigateSection(
     await sheet.animate(
       [{ transform: "translateY(100%)" }, { transform: "translateY(0)" }],
       {
-        duration: 440,
-        easing: "cubic-bezier(.65,0,.22,1)",
+        duration: 560,
+        easing: "cubic-bezier(.6,0,.3,1)",
         fill: "both",
       },
     ).finished;
     if (events.signal.aborted) return;
     move();
+    const fade = 200,
+      hold = 1000,
+      duration = 2 * fade + hold;
     await title.animate(
       [
-        { opacity: 0, transform: "translateY(8px)" },
-        { opacity: 1, transform: "none", offset: 0.31 },
-        { opacity: 1, transform: "none", offset: 0.77 },
+        { opacity: 0, transform: "translateY(8px)", easing: "ease-out" },
+        { opacity: 1, transform: "none", offset: fade / duration },
+        {
+          opacity: 1,
+          transform: "none",
+          offset: (fade + hold) / duration,
+          easing: "ease-in",
+        },
         { opacity: 0, transform: "translateY(-6px)" },
       ],
-      { duration: 380, fill: "both" },
+      { duration, fill: "both" },
     ).finished;
     if (events.signal.aborted) return;
     await sheet.animate(
       [{ transform: "translateY(0)" }, { transform: "translateY(-100%)" }],
       {
-        duration: 490,
-        easing: "cubic-bezier(.65,0,.22,1)",
+        duration: 600,
+        easing: "cubic-bezier(.6,0,.3,1)",
         fill: "both",
       },
     ).finished;

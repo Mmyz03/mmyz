@@ -27,11 +27,11 @@ Omit the hero scroll cue and About Me résumé button. Place Résumé ↗ betwee
 
 ## Task 13 — section navigation
 
-Use the common section titles and curved curtain in src/sections.tsx for About, Projects, Research, Tools and Contact in both navigation surfaces. Keep navigation labels unnumbered and apply 00 through 04 only to the destination headings and transition titles. Preserve #skills, reduced-motion jumps, native Back and Forward and independent project transitions. Run node tests/sections.js after building.
+Task 19 supersedes the numbered titles. Use the common unnumbered titles and curved curtain in src/sections.tsx for internal navigation, including the return arrow. Preserve #skills, reduced-motion jumps, native Back and Forward and independent project transitions. Run node tests/sections.js after building.
 
 ## Task 14 — My Gaming Journey
 
-The simulator has been permanently removed. Keep Tic-Tac-Toe beside the compact My Gaming Journey button. Open the full-screen collection on demand. Only add owner-confirmed records to src/games.ts with authorized local covers. The original panorama is visual inspiration only. Use the existing curtain to send recommendations to #tree without submitting a message. Run node tests/journey.js after building.
+The simulator has been permanently removed. Keep Tic-Tac-Toe beside the Beyond Code & Reality button. Open the full-screen collection on demand. Only add owner-confirmed records to src/games.ts with authorized local covers. The original panorama is visual inspiration only. Use the existing curtain to send recommendations to #tree without submitting a message. Run node tests/journey.js after building.
 
 ## Task 15 — Archive maintenance
 
@@ -48,3 +48,7 @@ Preserve the three shelves and order in GAMES.md. Show public IDs only in active
 ## Task 18 — Beyond Code & Reality
 
 Use the supplied setup for Beyond Code & Reality. Keep ambient effects local to visible scenes and disable them with reduced motion. Preserve the shelf order in GAMES.md and keep status labels off gallery cards.
+
+## Task 19 — Navigation and sizing
+
+Keep the one-second title hold separate from both fades. Prevent modal scrollbar changes from resizing content. Verify classic and overlay scrollbars, touch, reduced motion, hero focus and the unnumbered gallery shelves.

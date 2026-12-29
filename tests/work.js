@@ -67,10 +67,7 @@ try {
       await p.locator('.menu a[href="#projects"]').tap();
     } else await p.locator('nav a[href="#projects"]').click();
     await p.waitForFunction(() => location.hash === "#projects");
-    assert.equal(
-      await p.locator("#workHeading").textContent(),
-      "01 / Selected Work",
-    );
+    assert.equal(await p.locator("#workHeading").textContent(), "Work");
     assert.deepEqual(await buttons.allTextContents(), names);
     assert.equal(
       await p

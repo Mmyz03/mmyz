@@ -9,15 +9,18 @@ const server = await preview({
 });
 const browser = await chromium.launch({
   channel: "chrome",
+  ignoreDefaultArgs: ["--hide-scrollbars"],
   args: ["--enable-unsafe-swiftshader"],
 });
 const url = "http://127.0.0.1:4196/";
 const labels = {
-  about: "00 / About Me",
-  projects: "01 / Selected Work",
-  research: "02 / Research",
-  skills: "03 / Tools",
-  contact: "04 / Contact",
+  about: "About Me",
+  projects: "Work",
+  research: "Research",
+  skills: "Tools",
+  play: "The Fun Side",
+  tree: "Whisper Tree",
+  contact: "Contact",
 };
 const errors = [];
 try {
@@ -47,10 +50,12 @@ try {
           document.querySelector("#skills").getBoundingClientRect().top - 20,
         ) < 2,
     );
-    for (const [id, label] of Object.entries(labels))
-      assert.equal(await p.locator("#" + id + " h2").textContent(), label);
+    assert.equal(
+      await p.locator("#contact .wrap > p").textContent(),
+      "Let's work together.",
+    );
     const shot = (label) =>
-      p.screenshot({ path: "checks/task13-" + device + "-" + label + ".png" });
+      p.screenshot({ path: "checks/task19-" + device + "-" + label + ".png" });
     const dialog = p.locator(".sectionCurtain");
     await p.evaluate(() => scrollTo(0, 0));
     await p.waitForTimeout(320);
@@ -71,14 +76,21 @@ try {
         return animation;
       };
     });
+    const metrics = () =>
+      p.evaluate(() => [
+        document.body.getBoundingClientRect().width,
+        document.querySelector("#about").getBoundingClientRect().width,
+        visualViewport.scale,
+      ]);
+    const baseline = await metrics();
     for (const id of Object.keys(labels)) {
-      const menu = width < 761 || id === "research";
+      const menu = width < 980 || id === "research";
       if (menu) {
         await p.locator(".menuBtn").click();
         await p.waitForTimeout(440);
         if (id === "research") await shot("menu");
       }
-      const capture = id === "projects" || id === "research";
+      const capture = ["projects", "research", "play", "tree"].includes(id);
       const before = await p.evaluate((f) => {
         window.freeze = f;
         window.phase = null;
@@ -87,11 +99,13 @@ try {
       const link = p.locator(
         (menu ? ".menu" : "nav") + ' a[href="#' + id + '"]',
       );
-      await link.click();
+      if (width < 761) await link.tap();
+      else await link.click();
       if (capture) {
         for (const stage of ["entry", "covered", "exit"]) {
           await p.waitForFunction(() => window.phase?.playState === "paused");
           assert.equal(await dialog.count(), 1);
+          assert.deepEqual(await metrics(), baseline);
           assert.equal(await dialog.locator("p").textContent(), labels[id]);
           if (stage === "entry") {
             assert.equal(await p.evaluate(() => scrollY), before);
@@ -100,6 +114,17 @@ try {
             );
           } else assert.equal(new URL(p.url()).hash, "#" + id);
           if (stage === "covered") {
+            const hold = await p.evaluate(() => {
+              const effect = window.phase.effect;
+              const frames = effect
+                .getKeyframes()
+                .filter((f) => f.opacity === "1");
+              return Math.round(
+                (frames[1].computedOffset - frames[0].computedOffset) *
+                  effect.getTiming().duration,
+              );
+            });
+            assert.equal(hold, 1000);
             const box = await dialog.locator("p").boundingBox();
             assert.ok(
               Math.abs(box.x + box.width / 2 - width / 2) < 2 &&
@@ -132,7 +157,18 @@ try {
       await p.waitForTimeout(350);
       assert.equal(new URL(p.url()).hash, "#" + id);
       assert.equal(await p.evaluate(() => document.activeElement.id), id);
-      const bounds = await p.locator("#" + id + " h2").boundingBox();
+      assert.equal(
+        await p
+          .locator("#" + id + " h2")
+          .first()
+          .textContent(),
+        id === "tree" ? "The Whisper Tree" : labels[id],
+      );
+      assert.deepEqual(await metrics(), baseline);
+      const bounds = await p
+        .locator("#" + id + " h2")
+        .first()
+        .boundingBox();
       assert.ok(
         bounds.y >= 56 && bounds.y < height,
         device + " " + id + " " + bounds.y,
@@ -161,12 +197,10 @@ try {
     await p.goBack();
     await p.waitForFunction(
       () =>
-        Math.abs(
-          document.querySelector("#skills").getBoundingClientRect().top - 20,
-        ) < 2,
+        Math.abs(document.querySelector("#tree").getBoundingClientRect().top) <
+        2,
     );
-    assert.equal(new URL(p.url()).hash, "#skills");
-    assert.ok((await p.locator("#skills h2").boundingBox()).y >= 56);
+    assert.equal(new URL(p.url()).hash, "#tree");
     await p.waitForFunction(() => window.backSettled);
     await p.goForward();
     await p.waitForFunction(
@@ -175,6 +209,32 @@ try {
         innerHeight,
     );
     assert.equal(new URL(p.url()).hash, "#contact");
+    await p.evaluate(() => {
+      window.freeze = false;
+    });
+    const arrow = p.locator(".backTop");
+    if (width < 761) await arrow.tap();
+    else await arrow.click();
+    await dialog.waitFor();
+    assert.equal(
+      await dialog.locator("p").textContent(),
+      "Back to the Beginning",
+    );
+    await p.waitForFunction(
+      () =>
+        getComputedStyle(document.querySelector(".sectionCurtain p"))
+          .opacity === "1",
+    );
+    await shot("beginning");
+    await dialog.waitFor({ state: "hidden" });
+    assert.deepEqual(
+      await p.evaluate(() => [
+        scrollY,
+        document.activeElement.id,
+        document.querySelectorAll(".intro").length,
+      ]),
+      [0, "top", 0],
+    );
     if (device === "desktop") {
       await p.locator('nav [href="#projects"]').press("Enter");
       await p.keyboard.press("Escape");

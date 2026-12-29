@@ -123,9 +123,9 @@ git push -u origin HEAD:main
 3. Deploy only after approval. Check Settings → Domains for actual availability of mmyz.vercel.app. If the final address differs, update SITE_URL, redeploy and check the canonical URL, robots.txt, sitemap.xml, Open Graph URL and share.jpg. Use the exact production origin to submit notes.
 4. Check the homepage, both PDF viewers and their native download controls, share image, favicon, assets and a missing URL. Confirm the missing URL returns HTTP 404 and the designed 404.html. Verify CSP, referrer policy, permissions policy, frame denial, nosniff and PDF noindex headers. Verify the [Vercel client address header](https://vercel.com/docs/headers/request-headers) is available. Repeat the two-browser storage and moderation checks below the setup steps. Monitor provider errors and run mobile Lighthouse again.
 
-## Selected Work
+## Work
 
-Both Projects links lead to #projects. The eight names alternate across one list. Choose any name to open one full-screen project with independent scrolling. Close, Escape or browser Back restores the previous focus and position. Forward can reopen the view within the same document. No additional server routes are required. The Chrome showcase suite uses port 4192, intercepts tree requests and saves screenshots under checks/.
+Both Work links lead to #projects. The eight names alternate across one list. Choose any name to open one full-screen project with independent scrolling. Close, Escape or browser Back restores the previous focus and position. Forward can reopen the view within the same document. No additional server routes are required. The Chrome showcase suite uses port 4192, intercepts tree requests and saves screenshots under checks/.
 
 Edit the ordered names in src/data.ts and matching project entries in src/work.ts. Keep the existing name-based anchors for Tools. src/SelectedWork.tsx owns history and the native dialog. src/Showcase.tsx lazily loads the content and graphics. Only add verified links, features and contributions.
 
@@ -143,11 +143,11 @@ The site inherits Times New Roman, Times, serif with regular weights and respons
 
 ### Section navigation
 
-The five unnumbered primary links in the fixed header and menu open numbered destinations within one page. src/sections.tsx shares titles between headings and the animated curtain. Movement is instant under full cover, or immediate without a curtain for reduced motion. Project dialogs retain separate history and transitions. After building, node tests/sections.js uses Chrome on port 4196 with simulated Whisper responses. It captures navigation, numbered sections and sampled transition frames under checks/.
+The fixed header shows About, Work, Research, Tools, The Fun Side, Whisper Tree, Contact, Résumé ↗ and Menu. Below 980px use Menu for the full list. Experience remains available through Menu. The arrow returns to the hero through “Back to the Beginning” without replaying the entrance. src/sections.tsx shares titles between headings and the animated curtain. Movement is instant under full cover, or immediate without a curtain for reduced motion. Project dialogs retain separate history and transitions. After building, node tests/sections.js uses Chrome on port 4196 with simulated Whisper responses. It captures navigation, unnumbered sections and sampled transition frames under checks/.
 
 ### Beyond Code & Reality
 
-The compact Playground card loads a separate full-screen collection when opened. The three shelves use owner-confirmed data and calculate their own counts. See GAMES.md for display order, public gaming profiles and artwork permissions. Profile copying requires a supported secure context such as localhost or HTTPS. Visitors can also select the identifier manually. Recommend a Game ↗ uses #tree and the existing moderated form. Run node tests/journey.js against the production build on port 4194. It intercepts all Whisper requests.
+The Beyond Code & Reality card in The Fun Side loads a separate full-screen collection when opened. The three shelves use owner-confirmed data and calculate their own counts. See GAMES.md for display order, public gaming profiles and artwork permissions. Profile copying requires a supported secure context such as localhost or HTTPS. Visitors can also select the identifier manually. Recommend a Game ↗ uses #tree and the existing moderated form. Run node tests/journey.js against the production build on port 4194. It intercepts all Whisper requests.
 
 The owner supplied the gaming setup (upload 73466a25). Both dashboard and banner use the same lossless 1671 × 941 WebP in public/journey.webp. The gallery groups are Current Rotation, Past Adventures and Where It All Began. The dashboard keeps its original subtitle.
 

@@ -60,7 +60,7 @@ try {
     const card = p.locator(".journeyCard");
     const panel = p.locator(".journeyDialog");
     const shot = (label) =>
-      p.screenshot({ path: "checks/task18-" + device + "-" + label + ".png" });
+      p.screenshot({ path: "checks/task19-" + device + "-" + label + ".png" });
     await p.locator("#play").evaluate((n) => n.scrollIntoView());
     await card.locator("img").evaluate((n) => n.decode());
     assert.equal(loaded, false);
@@ -143,7 +143,7 @@ try {
     await p.mouse.move(1, 1);
     await p.waitForTimeout(400);
     await p.locator("#play").screenshot({
-      path: "checks/task18-" + device + "-play.png",
+      path: "checks/task19-" + device + "-play.png",
       style: "nav,.backTop{visibility:hidden!important}",
     });
     await card.evaluate((n) => n.scrollIntoView({ block: "center" }));
@@ -411,11 +411,7 @@ try {
     };
     assert.deepEqual(
       await panel.locator(".collectionHeading h3").allTextContents(),
-      [
-        "01 / Current Rotation",
-        "02 / Past Adventures",
-        "03 / Where It All Began",
-      ],
+      ["Current Rotation", "Past Adventures", "Where It All Began"],
     );
     assert.equal(
       await main
@@ -487,10 +483,7 @@ try {
     ];
     for (const [i, name] of names.entries()) {
       const shelf = regions.locator(".shelf").nth(i);
-      assert.equal(
-        await shelf.locator("h3").textContent(),
-        "0" + (i + 1) + " / " + name,
-      );
+      assert.equal(await shelf.locator("h3").textContent(), name);
       await center(shelf);
       await shelf
         .locator("img")

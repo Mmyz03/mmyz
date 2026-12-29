@@ -20,14 +20,14 @@ const Play = lazy(() => import("./Play"));
 const Tree = lazy(() => import("./Tree"));
 const links = [
   ["About", "about"],
-  ["Projects", "projects"],
+  ["Work", "projects"],
   ["Research", "research"],
   ["Tools", "skills"],
   ["Experience", "experience"],
-  ["Playground", "play"],
+  ["The Fun Side", "play"],
   ["Whisper Tree", "tree"],
   ["Contact", "contact"],
-];
+] as const;
 function Out({
   url,
   children,
@@ -83,6 +83,10 @@ function Hero() {
     () => !matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
   useLayoutEffect(() => {
+    // Reserve only an actual scrollbar. Overlay scrollbars need no extra space.
+    const root = document.documentElement;
+    const gutter = window.innerWidth - root.clientWidth;
+    root.style.setProperty("--scrollbar-width", gutter + "px");
     if (!show) return;
     const curtain = dialog.current!;
     const photo = portrait.current!;
@@ -192,17 +196,13 @@ function Hero() {
     return () => observer.disconnect();
   }, []);
   const menu = useRef<HTMLDialogElement>(null);
-  function close(hash?: string) {
+  function close() {
     const d = menu.current!;
     d.classList.add("closing");
     setTimeout(
       () => {
         d.close();
         d.classList.remove("closing");
-        if (hash) {
-          location.hash = hash;
-          document.getElementById(hash)?.focus({ preventScroll: true });
-        }
       },
       matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 240,
     );
@@ -228,14 +228,24 @@ function Hero() {
         </dialog>
       )}
       <nav ref={navigationBar} aria-label="Main">
-        <a className="logo" href="#top">
+        <a
+          className="logo"
+          href="#top"
+          onClick={(e) => void navigateSection(e, "top")}
+        >
           Hey there! <span className={show ? "" : "wave"}>👋</span>
         </a>
-        {[links[0], links[1], links[2], links[3], links[7]].map(([l, h]) => (
-          <a key={h} href={"#" + h} onClick={(e) => void navigateSection(e, h)}>
-            {l}
-          </a>
-        ))}
+        {links.map(([l, h]) =>
+          h === "experience" ? null : (
+            <a
+              key={h}
+              href={"#" + h}
+              onClick={(e) => void navigateSection(e, h)}
+            >
+              {l}
+            </a>
+          ),
+        )}
         <ResumeLink />
         <button className="menuBtn" onClick={() => menu.current?.showModal()}>
           Menu <i />
@@ -245,12 +255,7 @@ function Hero() {
         type="button"
         className="backTop"
         aria-label="Back to top"
-        onClick={() => {
-          const hero = document.getElementById("top")!;
-          window.history.replaceState(window.history.state, "", "#top");
-          hero.focus({ preventScroll: true });
-          hero.scrollIntoView({ block: "start" });
-        }}
+        onClick={(e) => void navigateSection(e, "top")}
       >
         <svg
           width="22"
@@ -307,12 +312,7 @@ function Hero() {
             <a
               key={h}
               href={"#" + h}
-              onClick={(e) => {
-                if (h === "play" || h === "experience" || h === "tree") {
-                  e.preventDefault();
-                  close(h);
-                } else void navigateSection(e, h);
-              }}
+              onClick={(e) => void navigateSection(e, h)}
             >
               {l} ↘
             </a>
@@ -491,7 +491,9 @@ function Portfolio() {
         </div>
       </div>
       <section className="wrap" id="play">
-        <h2>Interactive Playground</h2>
+        <h2>
+          <SectionTitle section="play" />
+        </h2>
         <Deferred>
           <Play />
         </Deferred>
@@ -507,7 +509,7 @@ function Portfolio() {
           <h2>
             <SectionTitle section="contact" />
           </h2>
-          <p>Have a project, collaboration or job opportunity in mind?</p>
+          <p>Let's work together.</p>
           <a className="email" href={"mailto:" + person.email}>
             {person.email} ↗
           </a>

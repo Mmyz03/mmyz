@@ -18,9 +18,7 @@
 .collectionHeading {
   gap: 8px;
 }
-.collectionHeading h3 span {
-  font-size: 0.83em;
-}
+
 .covers {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
