@@ -21,6 +21,7 @@ try {
     const p = await browser.newPage({
       viewport: { width, height },
       hasTouch: mobile,
+      isMobile: mobile,
       reducedMotion: "reduce",
     });
     p.setDefaultTimeout(6000);
@@ -73,6 +74,22 @@ try {
           await button.innerText(),
         );
       const surface = reader.locator(".current");
+      if (mobile)
+        await reader.evaluate((el) => {
+          el.dataset.turns = "";
+          el.onanimationstart = (e) => {
+            if (e.animationName !== "mobileTurn") return;
+            const origin = parseFloat(
+              getComputedStyle(e.target).transformOrigin,
+            );
+            el.dataset.turns +=
+              origin === 0
+                ? "L"
+                : Math.abs(origin - e.target.offsetWidth) < 1
+                  ? "R"
+                  : "?";
+          };
+        });
       async function pressPage(right) {
         const box = await surface.boundingBox();
         const position = {
@@ -101,6 +118,26 @@ try {
       }
       await pressPage(true);
       await pressPage(false);
+      if (mobile)
+        assert.equal(
+          await reader.getAttribute("data-turns"),
+          device === "small" ? "" : "LR",
+        );
+      async function swipe(forward) {
+        const session = await p.context().newCDPSession(p);
+        for (const [type, x] of [
+          ["touchStart", forward ? 250 : 90],
+          ["touchMove", forward ? 90 : 250],
+          ["touchEnd", 0],
+        ]) {
+          await session.send("Input.dispatchTouchEvent", {
+            type,
+            touchPoints: x ? [{ x, y: 300 }] : [],
+          });
+        }
+        await session.detach();
+        await p.locator(".turning").waitFor({ state: "detached" });
+      }
       let count = 0;
       for (let turns = 0; turns < 4; turns++) {
         assert.equal(
@@ -117,28 +154,23 @@ try {
         );
         const next = reader.getByLabel("Next page");
         if ((await next.getAttribute("aria-disabled")) === "true") break;
-        if (!i && mobile) {
-          const session = await p.context().newCDPSession(p);
-          for (const [type, x] of [
-            ["touchStart", 250],
-            ["touchMove", 90],
-            ["touchEnd", 0],
-          ])
-            await session.send("Input.dispatchTouchEvent", {
-              type,
-              touchPoints: x ? [{ x, y: 300 }] : [],
-            });
-          await session.detach();
-        } else if (mobile) await next.tap();
+        if (!i && mobile) await swipe(true);
+        else if (mobile) await next.tap();
         else await p.keyboard.press("ArrowRight");
         await p.locator(".turning").waitFor({ state: "detached" });
         if (!i) await shot("entries");
       }
       assert.equal(count, i === 3 ? 2 : 3);
       if (count === 3) {
-        await reader.getByLabel("Previous page").click();
+        if (!i && mobile) await swipe(false);
+        else await reader.getByLabel("Previous page").click();
         await p.locator(".turning").waitFor({ state: "detached" });
       }
+      if (device === "mobile")
+        assert.equal(
+          await reader.getAttribute("data-turns"),
+          count === 3 ? "LRLLR" : "LRL",
+        );
       if (mobile) await reader.getByLabel("Close book").tap();
       else await p.keyboard.press("Escape");
       await p.locator(".reader[open]").waitFor({ state: "hidden" });

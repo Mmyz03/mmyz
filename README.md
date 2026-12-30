@@ -143,7 +143,7 @@ The site inherits Times New Roman, Times, serif with regular weights and respons
 
 ### Section navigation
 
-At desktop widths the hero header shows About, Work, Research, Tools, The Fun Side, Whisper Tree, Contact and Résumé. Below 980px the menu button is always available. Experience remains available through Menu. The arrow returns to the hero through “Back to the Beginning” without replaying the entrance. The desktop links merge into the floating menu when the hero leaves view. The curtain centers a dot and title for 800 ms between two 200 ms fades. Movement is instant under full cover, or immediate without a curtain for reduced motion. Project dialogs retain separate history and transitions. After building, node tests/sections.js uses Chrome on port 4196 with simulated Whisper responses. It captures navigation, unnumbered sections and sampled transition frames under checks/task21-*. Run node tests/reload.js on port 4197 for section reloads, greeting timing, focus and independent menu motion. See checks/task22-* for captures. Run node tests/journey.js to verify nested dialog and backdrop transitions, gallery and poster widths, scroll restoration and viewport scale.
+At desktop widths the hero header shows About, Work, Research, Tools, The Fun Side, Whisper Tree, Contact and Résumé. Below 980px the menu button is always available. Experience remains available through Menu. Activating Hey there! replays the hand wave without changing the scroll position or URL. The arrow returns to the hero through “Back to the Beginning” without replaying the entrance. The desktop links merge into the floating menu when the hero leaves view. The curtain centers a dot and title for 800 ms between two 200 ms fades. Movement is instant under full cover, or immediate without a curtain for reduced motion. Project dialogs retain separate history and transitions. After building, node tests/sections.js uses Chrome on port 4196 with simulated Whisper responses. It captures navigation, unnumbered sections and sampled transition frames under checks/task21-*. Run node tests/reload.js on port 4197 for section reloads, greeting timing, focus and independent menu motion. See checks/task22-* for captures. Run node tests/journey.js to verify nested dialog and backdrop transitions, gallery and poster widths, scroll restoration and viewport scale.
 
 ### Beyond Code & Reality
 
@@ -168,7 +168,7 @@ After building, run node tests/work.js to check the destinations and styling of 
 
 ## Task 24 — Experience bookshelf and layout stability
 
-Under Experience, select a cover to read its entries. Turn pages with the controls, horizontal swipes or Left and Right. Close with Escape, the × button or the dimmed background. After npm run build, run node tests/books.js for desktop, touch and reduced-motion checks and node tests/sections.js for navigation and scrollbar stability.
+Under Experience, select a cover to read its entries. Turn pages with the controls, horizontal swipes or Left and Right. On phones, tap the right half or swipe left to advance. Tap the left half or swipe right to go back. Close with Escape, the × button or the dimmed background. After npm run build, run node tests/books.js for desktop, touch and reduced-motion checks and node tests/sections.js for navigation and scrollbar stability.
 
 ## Task 25 — Book spines and opening motion
 

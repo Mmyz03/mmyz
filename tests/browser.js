@@ -154,9 +154,43 @@ try {
   await touch.screenshot({ path: "checks/hero-mobile.png" });
   await touch.touchscreen.tap(24, 224);
   await touch.waitForFunction(() => window.power > 0);
-  await touch.locator("nav .logo").tap();
-  await touch.locator(".sectionCurtain").waitFor({ state: "hidden" });
-  await touch.waitForFunction(() => scrollY === 0);
+  async function checkWave(page, mobile) {
+    const greeting = page.locator("nav button.logo");
+    const before = await page.evaluate(() => [
+      location.href,
+      scrollY,
+      performance.timeOrigin,
+    ]);
+    const left = (await greeting.boundingBox()).x;
+    if (mobile) await greeting.tap();
+    else await greeting.click();
+    await page.waitForTimeout(350);
+    assert.ok(
+      await greeting
+        .locator("span")
+        .evaluate((el) =>
+          el
+            .getAnimations()
+            .some(
+              (a) => a.animationName === "wave" && a.playState === "running",
+            ),
+        ),
+    );
+    assert.equal((await greeting.boundingBox()).x, left);
+    assert.equal(
+      await page.locator(".intro, .sectionCurtain[open]").count(),
+      0,
+    );
+    assert.deepEqual(
+      await page.evaluate(() => [
+        location.href,
+        scrollY,
+        performance.timeOrigin,
+      ]),
+      before,
+    );
+  }
+  await checkWave(touch, true);
   await checkHero(touch);
   await replayFromCurrentPosition(touch);
   await touch.close();
@@ -165,6 +199,7 @@ try {
   await p.waitForTimeout(850);
   assert.ok(await p.locator("nav .logo").isVisible());
   assert.ok(await p.locator(".backTop").isVisible());
+  await checkWave(p, false);
   await p.screenshot({ path: "checks/hero-about.png" });
   await p.locator('nav [href="#about"]').click();
   await p.locator(".sectionCurtain").waitFor({ state: "hidden" });

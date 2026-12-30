@@ -219,6 +219,7 @@ function Hero() {
       curtain.close();
     };
   }, [show, field]);
+  const [wave, replayWave] = useState(0);
   const navigationBar = useRef<HTMLElement>(null);
   useEffect(() => {
     const bar = navigationBar.current!;
@@ -307,13 +308,20 @@ function Hero() {
         </dialog>
       )}
       <nav ref={navigationBar} aria-label="Main">
-        <a
+        <button
           className="logo"
-          href="#top"
-          onClick={(e) => void navigateSection(e, "top")}
+          type="button"
+          onClick={() => replayWave((n) => n + 1)}
         >
-          Hey there! <span className={show ? "" : "wave"}>👋</span>
-        </a>
+          Hey there!{" "}
+          <span
+            key={wave}
+            className={show ? "" : "wave"}
+            style={wave ? { animationDelay: "0s" } : undefined}
+          >
+            👋
+          </span>
+        </button>
         {links.map(([l, h]) =>
           h === "experience" ? null : (
             <a

@@ -20,6 +20,19 @@ function Volume({ index }: { index: number }) {
       ? [title, entries[0], entries[1][0], entries[1]]
       : [title, ...entries];
   useLayoutEffect(() => {
+    const book = stage.current!;
+    // A horizontal page turn must not also trigger browser history navigation.
+    function guardSwipe(event: TouchEvent) {
+      const from = touch.current;
+      if (!from || event.touches.length !== 1 || !event.cancelable) return;
+      const to = event.touches[0];
+      if (
+        Math.abs(from.clientX - to.clientX) >
+        Math.abs(from.clientY - to.clientY) * 1.5
+      )
+        event.preventDefault();
+    }
+    book.addEventListener("touchmove", guardSwipe, { passive: false });
     const small = matchMedia("(max-width:720px)");
     function resize() {
       setSingle(small.matches);
@@ -32,6 +45,7 @@ function Volume({ index }: { index: number }) {
     small.addEventListener("change", resize);
     motion.addEventListener("change", finishTurn);
     return () => {
+      book.removeEventListener("touchmove", guardSwipe);
       small.removeEventListener("change", resize);
       motion.removeEventListener("change", finishTurn);
     };
@@ -227,6 +241,7 @@ function Volume({ index }: { index: number }) {
           onTouchEnd={(e) => {
             const from = touch.current,
               to = e.changedTouches[0];
+            touch.current = null;
             if (!from) return;
             const dx = from.clientX - to.clientX;
             if (
@@ -254,6 +269,7 @@ function Volume({ index }: { index: number }) {
             </div>
             {previous !== null && (
               <div
+                key={previous}
                 aria-hidden="true"
                 className={
                   "sheets turning " + (previous < page ? "forward" : "backward")

@@ -35,6 +35,16 @@ try {
     await p.locator(".journeyCard img").evaluate((img) => img.decode());
     const game = p.locator(".ticTacToe");
     const card = p.locator(".journeyCard");
+    assert.ok(
+      await card.locator(".journeyCopy").evaluate((el) => {
+        const style = getComputedStyle(el);
+        return (
+          style.textAlign === "center" &&
+          style.paddingLeft === style.paddingRight &&
+          getComputedStyle(el.firstElementChild).textAlign === "center"
+        );
+      }),
+    );
     const board = await game.boundingBox(),
       setup = await card.boundingBox();
     const gap = mobile

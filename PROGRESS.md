@@ -260,3 +260,9 @@ Removed the one-sided mobile game margin and centered the playable grid with sym
 Selected Work and Experience share the Whisper Tree gradient. The initial document uses charcoal while styles load. Replaced four project illustrations with owner-supplied images and verified pixel equality of the full-size lossless WebPs. Added 768px versions of the three larger images. HisabKitab keeps billing.webp first. Updated captions, removed the superseded SVG component and checked image order, aspect ratios and backgrounds on desktop and mobile.
 
 Production build, lint, unit and isolated integration checks and all ten Chrome suites passed. Local browser sample recorded CLS 0, LCP 632ms and no axe violations. Reviewed checks/task30-*.png and the Work and Experience captures from tests/visual.js.
+
+## Task 31 — Final interaction and alignment refinements
+
+Replaced the greeting link with a wave-only button and excluded it from magnetic movement. Single-page book turns keep the outgoing page mounted and hinge it at the appropriate edge. Horizontal swipes inside the book guard against browser history gestures. Centered the gaming title and subtitle with equal side padding.
+
+Production build, ESLint, unit and isolated integration tests and ten Chrome suites passed, including reruns of navigation and touch checks. Verified all four books, both swipe directions in mobile emulation, unchanged reader bounds mid-turn, reduced motion and desktop and mobile greeting behavior. The local browser sample reported zero layout shift and no axe violations.

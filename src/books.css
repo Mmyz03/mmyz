@@ -353,14 +353,16 @@ html:has(.reader[open]) nav {
     z-index: -1;
   }
 }
-.turning.forward .leaf:last-child,
-.turning.backward .leaf:first-child {
-  transform-origin: left;
-  animation: foldPage 0.29s ease-in forwards;
-}
-.turning.backward .leaf:first-child {
-  transform-origin: right;
-  --fold: 90deg;
+@media (min-width: 721px) {
+  .turning.forward .leaf:last-child,
+  .turning.backward .leaf:first-child {
+    transform-origin: left;
+    animation: foldPage 0.29s ease-in forwards;
+  }
+  .turning.backward .leaf:first-child {
+    transform-origin: right;
+    --fold: 90deg;
+  }
 }
 @keyframes foldPage {
   from {
@@ -387,14 +389,45 @@ html:has(.reader[open]) nav {
   }
 }
 @media (max-width: 720px) {
+  /* Keep the next page flat beneath a single moving sheet for the full turn. */
   .turning {
-    animation-delay: 0.29s;
-    animation-duration: 0.29s;
-    animation-timing-function: step-end;
+    z-index: 1;
+    transform-origin: left;
+    animation: mobileTurn 0.58s cubic-bezier(0.42, 0, 0.22, 1) both;
   }
-  .turning .leaf:only-child {
-    animation-duration: 0.58s;
-    animation-timing-function: ease-in-out;
+  .turning.backward {
+    transform-origin: right;
+    --angle: -90deg;
+  }
+  .turning::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #65432244, transparent 65%, #714a2344);
+    animation: pageShade 0.58s ease-in both;
+  }
+  .spread {
+    overflow: clip;
+  }
+  .leaf {
+    overflow-wrap: anywhere;
+  }
+}
+@keyframes mobileTurn {
+  from {
+    transform: perspective(1800px) rotateY(0deg);
+  }
+  to {
+    transform: perspective(1800px) rotateY(var(--angle, 90deg));
+  }
+}
+@keyframes pageShade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
   }
 }
 .pagination {

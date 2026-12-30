@@ -117,3 +117,7 @@ The Fun Side uses a 60–80px desktop gap, a proportional tablet gap and 56–72
 ## Task 29 — Mobile game alignment
 
 At 760px and below, center the game and Beyond Code & Reality independently in the same column. Keep equal space on both sides of the playable grid for the floating arrow. Align the selector and Restart on one row, with the two external actions together below the status. Preserve the 56–72px dashboard gap.
+
+## Task 31 — Greeting, book turns and gaming card
+
+Keep the greeting text still. Activating the button replays two waves of the hand without navigation. In single-page mode the outgoing sheet pivots around its left edge to advance and its right edge to return. The page beneath stays fixed throughout the 580ms turn. Center both lines under the gaming setup with equal horizontal padding.

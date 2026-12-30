@@ -911,6 +911,9 @@ nav.compact:not(.pastHero) {
   background: rgb(16 17 18 / 89%);
   backdrop-filter: blur(14px);
 }
+nav:not(.pastHero) .logo:enabled:hover {
+  opacity: 1;
+}
 nav.pastHero .logo {
   opacity: 0;
   transition-delay: 0s, 0s, 0.25s;
@@ -1018,7 +1021,7 @@ nav .logo {
     scroll-margin-block: 80px;
   }
   .journeyCard .journeyCopy {
-    padding-right: max(14px, var(--arrow-clearance));
+    padding-inline: max(14px, var(--arrow-clearance));
   }
   .tools button,
   select {
