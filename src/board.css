@@ -327,20 +327,33 @@
 
 @media (max-width: 760px) {
   .ticTacToe {
-    width: min(calc(100% - var(--arrow-clearance)), 390px);
+    /* The playable grid sits inside a 6% wooden rim on each side. */
+    width: min(100%, 390px, (100% - 2 * var(--arrow-clearance)) / 0.88);
+  }
+  .ticTacToe .tools {
+    align-items: stretch;
+    margin-inline: 6%;
+  }
+  .ticTacToe select {
+    flex: 1;
+  }
+  .ticTacToe .actions {
+    flex-wrap: nowrap;
+    white-space: nowrap;
   }
 }
 @media (max-width: 360px) {
   .ticTacToe .tools {
-    flex-wrap: wrap;
+    margin-inline: 4%;
+    gap: 6px;
   }
   .ticTacToe .tools button,
   .ticTacToe select {
-    padding-inline: 7px;
+    padding-inline: 6px;
     font-size: 13px;
   }
   .ticTacToe .actions a {
-    padding-inline: 11px;
+    padding-inline: 8px;
   }
 }
 .ticTacToe .tools:has(+ .board .clearing) select {

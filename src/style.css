@@ -1012,9 +1012,6 @@ nav .logo {
     margin-inline-end: 0;
     gap: clamp(56px, 10vw, 72px);
   }
-  .games > div {
-    margin-inline-end: var(--arrow-clearance);
-  }
   .journeyCard {
     scroll-margin-block: 80px;
   }

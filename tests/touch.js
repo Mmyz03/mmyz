@@ -47,6 +47,57 @@ try {
         () => document.documentElement.scrollWidth <= innerWidth,
       ),
     );
+    if (device === "compact") {
+      for (const w of [360, 375, 390, 401, 414, 430, 480, 640, 760, 320]) {
+        await p.setViewportSize({ width: w, height });
+        const issues = await p.locator(".games").evaluate((grid) => {
+          const center = document.documentElement.clientWidth / 2;
+          const box = (selector) =>
+            grid.querySelector(selector).getBoundingClientRect();
+          const failures = [];
+          for (const selector of [
+            ".ticTacToe",
+            "h3",
+            ".tools",
+            ".board",
+            '[role="status"]',
+            ".actions",
+            ".journeyCard",
+          ]) {
+            const rect = box(selector);
+            if (
+              Math.abs(rect.left + rect.width / 2 - center) > 0.5 ||
+              rect.left < 0
+            )
+              failures.push(selector);
+          }
+          for (const [first, last] of [
+            ["select", ".tools button"],
+            [".actions a:first-child", ".actions a:last-child"],
+          ]) {
+            const a = box(first),
+              b = box(last);
+            if (
+              Math.abs(a.top - b.top) > 1 ||
+              a.right >= b.left ||
+              Math.abs(a.left + b.right - 2 * center) > 1
+            )
+              failures.push(first);
+          }
+          if (
+            grid.scrollWidth > grid.clientWidth ||
+            box(".journeyCard").top - box(".ticTacToe").bottom < 55
+          )
+            failures.push("spacing");
+          return failures;
+        });
+        assert.deepEqual(
+          issues,
+          [],
+          "mobile game alignment at " + w + "px: " + issues,
+        );
+      }
+    }
     await game.locator("select").selectOption("pvp");
     for (const n of [0, 4, 2, 1])
       await game.locator(".board button").nth(n).click();
@@ -58,7 +109,7 @@ try {
       .locator("#play")
       .evaluate((el) => el.scrollIntoView({ behavior: "instant" }));
     await p.screenshot({
-      path: "checks/task28-" + device + ".png",
+      path: "checks/task29-" + device + ".png",
       animations: "disabled",
     });
     await p.setViewportSize({ width, height });

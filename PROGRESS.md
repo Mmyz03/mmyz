@@ -250,3 +250,7 @@ TypeScript production build, ESLint, unit tests, isolated integration and nine C
 ## Task 28 — Layout and touch feedback
 
 Measured 70.9px between the board and dashboard at 1366px and 56px vertically at 390px and 320px. Touch tests covered eight headings, scroll cancellation, single blue pulses, reduced motion and keyboard focus. Preserved the five-tap admin shortcut. Build, lint, unit and integration tests and ten Chrome suites passed, including the 17-viewport checks. Local browser run measured CLS 0 and LCP 768ms with no axe violations. Screenshots are in checks/task28-{desktop,mobile,compact}.png. No hosted writes or deployment.
+
+## Task 29 — Mobile Tic-Tac-Toe alignment
+
+Removed the one-sided mobile game margin and centered the playable grid with symmetric arrow clearance. Kept both control rows together. The mobile test checks centering to 0.5px, spacing and overflow at ten widths from 320px to 760px. Reviewed compact, mobile and desktop screenshots in checks/task29-*.png. TypeScript build, ESLint, unit, isolated integration and all ten Chrome suites passed. Desktop gameplay and the 376px board at 1366px were unchanged.
