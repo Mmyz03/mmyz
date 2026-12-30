@@ -121,3 +121,9 @@ At 760px and below, center the game and Beyond Code & Reality independently in t
 ## Task 31 — Greeting, book turns and gaming card
 
 Keep the greeting text still. Activating the button replays two waves of the hand without navigation. In single-page mode the outgoing sheet pivots around its left edge to advance and its right edge to return. The page beneath stays fixed throughout the 580ms turn. Center both lines under the gaming setup with equal horizontal padding.
+
+## Task 32 — Interaction and loading checks
+
+Keep hover treatments on fine, hover-capable pointers. Keyboard focus uses champagne on charcoal and brown on beige, including the darker showcase inside the Work section. Keep the Tools orbit and Whisper Tree sway paused outside the viewport. Preserve reduced motion and the existing one-time reveals.
+
+Keep the silhouette preload, image decode and CSS mask in the same anonymous request mode. The research preview uses a 400px derivative where appropriate and keeps the full 743px source for larger displays. The PDF remains independent of the preview.

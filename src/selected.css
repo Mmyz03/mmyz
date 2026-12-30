@@ -47,9 +47,15 @@
     transform: translateX(calc(55px * var(--side)));
   }
 }
-#projects button:is(:hover, :focus-visible) {
+#projects button:focus-visible {
   opacity: 1;
   color: #855122;
+}
+@media (hover: hover) and (pointer: fine) {
+  #projects button:hover {
+    opacity: 1;
+    color: #855122;
+  }
 }
 .workList button:active {
   color: #542f14;
@@ -70,6 +76,7 @@
   }
 }
 .showcase {
+  --focus-ring: #edcf93;
   overscroll-behavior: contain;
   scroll-padding-top: 96px;
   background: #141312;

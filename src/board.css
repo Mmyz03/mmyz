@@ -24,9 +24,11 @@
   min-width: 0;
   text-overflow: ellipsis;
 }
-.ticTacToe .tools button:hover {
-  opacity: 1;
-  border-color: #edcf93;
+@media (hover: hover) and (pointer: fine) {
+  .ticTacToe .tools button:hover {
+    opacity: 1;
+    border-color: #edcf93;
+  }
 }
 .board {
   position: relative;

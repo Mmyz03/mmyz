@@ -53,13 +53,19 @@ button {
     color 0.25s,
     background 0.25s;
 }
-a:hover,
-button:enabled:hover {
-  opacity: 0.69;
+@media (hover: hover) and (pointer: fine) {
+  a:hover,
+  button:enabled:hover {
+    opacity: 0.69;
+  }
 }
 :focus-visible {
-  outline: 3px solid #3986e5;
+  outline: 3px solid var(--focus-ring, #edcf93);
   outline-offset: 5px;
+}
+.paper,
+#tree {
+  --focus-ring: #573511;
 }
 .skip {
   position: fixed;
@@ -426,7 +432,12 @@ nav.pastHero a:not(.logo) {
   transform: scale(0);
   transition: transform 0.22s;
 }
-.menu a:is(:hover, :focus-visible, [aria-current])::before {
+@media (hover: hover) and (pointer: fine) {
+  .menu a:hover::before {
+    transform: scale(1);
+  }
+}
+.menu a:is(:focus-visible, [aria-current])::before {
   transform: scale(1);
 }
 .menuClose {
@@ -693,8 +704,10 @@ a.pill:active {
   box-shadow: 0 0 16px #fcb662;
   transition: scale 0.3s;
 }
-.orbit span:hover:before {
-  scale: 1.7;
+@media (hover: hover) and (pointer: fine) {
+  .orbit span:hover:before {
+    scale: 1.7;
+  }
 }
 .orbit a {
   left: 50%;
@@ -785,6 +798,13 @@ select {
   width: min(100%, 750px);
   margin: auto;
   overflow: visible;
+}
+#skills:not(.inView) .orbit svg,
+#tree:not(.inView) :is(.branches, .note) {
+  animation-play-state: paused;
+}
+#skills:not(.inView) .wheel:not(.leaving) span {
+  animation-play-state: paused, running;
 }
 .branches,
 .note {

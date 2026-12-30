@@ -72,8 +72,10 @@
   background: linear-gradient(#fff1a8, #edb54c 80%, #865218 85%);
   clip-path: polygon(1% 3%, 99% 3%, 50% 100%);
 }
-.letter:hover {
-  translate: 0 -3px;
+@media (hover: hover) and (pointer: fine) {
+  .letter:hover {
+    translate: 0 -3px;
+  }
 }
 .fly {
   position: absolute;

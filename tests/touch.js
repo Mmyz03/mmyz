@@ -155,7 +155,29 @@ try {
           id,
         );
         assert.equal(await p.locator("dialog[open]").count(), 0);
-        await p.waitForTimeout(380);
+        await p.waitForFunction(
+          (heading) =>
+            !heading
+              .getAnimations()
+              .filter((a) => a.playState === "running")
+              .some((a) => a.effect.getKeyframes().some((f) => f.scale)),
+          await h.elementHandle(),
+          { timeout: 1200 },
+        );
+        if (id === "skills" || id === "tree") {
+          const states = await p.evaluate(() =>
+            [".orbit svg", ".wheel span", ".branches"].map((selector) => {
+              const el = document.querySelector(selector);
+              return (
+                el && getComputedStyle(el).animationPlayState.split(",")[0]
+              );
+            }),
+          );
+          const toolsState = id === "skills" ? "running" : "paused";
+          assert.deepEqual(states.slice(0, 2), [toolsState, toolsState]);
+          if (id === "tree") assert.equal(states[2], "running");
+          else if (states[2]) assert.equal(states[2], "paused");
+        }
         assert.equal(
           await h.evaluate((el) => getComputedStyle(el).scale),
           "none",
@@ -179,7 +201,23 @@ try {
         touchPoints: [],
       });
       await p.waitForFunction((y) => scrollY > y + 30, before);
-      await p.waitForTimeout(450);
+      // A tap during inertial scrolling stops the fling without firing click.
+      await p.evaluate(
+        () =>
+          new Promise((resolve) => {
+            let timer;
+            function settled() {
+              window.removeEventListener("scroll", reset);
+              resolve();
+            }
+            function reset() {
+              clearTimeout(timer);
+              timer = setTimeout(settled, 180);
+            }
+            window.addEventListener("scroll", reset);
+            reset();
+          }),
+      );
       assert.equal(
         await p
           .locator("#play h2")
@@ -197,6 +235,7 @@ try {
       for (const button of [menu, close, p.locator(".backTop")]) {
         await button.tap();
         const pulse = p.locator(".touchFill");
+        await pulse.waitFor({ state: "attached", timeout: 1000 });
         assert.equal(await pulse.count(), 1);
         assert.equal(
           await pulse

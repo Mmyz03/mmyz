@@ -185,3 +185,11 @@ Under The Fun Side choose Two players or AI at Easy, Medium or Bihar (Impossible
 ## Task 28 — Layout and touch feedback
 
 After npm run build, run node tests/touch.js with Chrome installed. It measures game spacing, exercises touch feedback and scrolling, and saves full-section captures in checks/. Whisper requests use local fixtures.
+
+## Final local QA
+
+Run the production build before the browser suites. Run the suites individually so concurrent Chrome sessions do not distort animation or performance measurements. The touch test checks offscreen animation state and waits for inertial scrolling to finish before tapping the floating controls.
+
+For a comparable Lighthouse check, use a fresh Chrome profile, a local production preview with the Whisper endpoint intercepted, and three mobile navigation runs. Report the median separately from desktop. The Vite HTML transform inlines entry CSS under 32 KiB. Check for a blocking entry stylesheet or repeated silhouette requests if the initial payload grows.
+
+Before public release, review the artwork permission note in [GAMES.md](GAMES.md) and the publication and hosting steps above. Local browser and simulated storage checks cannot verify production environment settings or hosted persistence.

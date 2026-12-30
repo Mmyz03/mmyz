@@ -266,3 +266,28 @@ Production build, lint, unit and isolated integration checks and all ten Chrome 
 Replaced the greeting link with a wave-only button and excluded it from magnetic movement. Single-page book turns keep the outgoing page mounted and hinge it at the appropriate edge. Horizontal swipes inside the book guard against browser history gestures. Centered the gaming title and subtitle with equal side padding.
 
 Production build, ESLint, unit and isolated integration tests and ten Chrome suites passed, including reruns of navigation and touch checks. Verified all four books, both swipe directions in mobile emulation, unchanged reader bounds mid-turn, reduced motion and desktop and mobile greeting behavior. The local browser sample reported zero layout shift and no axe violations.
+
+## Task 32 — Pre-deployment audit
+
+Scoped hover styles to pointer capabilities, matched keyboard focus to the section background and paused offscreen Tools and tree loops. Removed a duplicate mask request, restored inlining for the entry stylesheet and added a responsive research preview. Touch regression checks now wait for heading animation completion and scroll settling. Two consecutive touch runs passed after the original fixed delays intermittently sampled an unfinished animation or tapped during a fling.
+
+Production build with TypeScript, lint, both Node test groups, standalone Whisper integration and all ten Chrome suites passed. No axe violations in the tested state. Verified the eight showcases, PDF downloads, navigation and reload restoration, four readers, game interactions, clipboard success and fallback using a mock, and simulated moderation and persistence. Production dependency audit reported zero known vulnerabilities.
+
+Chrome, Edge, Playwright Firefox and WebKit passed layout and interaction smoke checks across all requested widths from 320 to 1920px. Checked landscape and emulated page scaling up to 200% in Chromium. Reviewed desktop, tablet and phone captures under checks/. No physical device or Safari testing. Public link checks returned 200 for 16 URLs. LinkedIn returned 999 to automation.
+
+Local Lighthouse mobile medians from three runs per build with simulated Whisper responses.
+
+| Metric | Before | After |
+| --- | ---: | ---: |
+| Performance | 92 | 94 |
+| Accessibility, best practices and SEO | 100 each | 100 each |
+| First contentful paint | 1.51 s | 1.35 s |
+| Largest contentful paint | 2.71 s | 2.41 s |
+| Total blocking time | 184 ms | 179 ms |
+| Layout shift | 0 | 0 |
+| Transfer | 358,821 bytes | 297,278 bytes |
+| Requests | 8 | 6 |
+
+Desktop Lighthouse scored 98/100/100/100 with zero layout shift. Chrome sampled 60 FPS idle and during a winning sequence at 1366 and 390px before and after. The mobile performance score remains below 95. Lighthouse still flagged initial script work and synchronous layout measurement. Kept the scrollbar measurement to protect transition stability.
+
+Checked local settings and the hosting manifest without exposing values. No live database operations. Confirm publication permissions in GAMES.md and verify production origin, private variables and hosted behavior using the README release checklist. No push or deployment.

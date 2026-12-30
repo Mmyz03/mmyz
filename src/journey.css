@@ -35,11 +35,17 @@
   margin-bottom: 3px;
 }
 
-.journeyCard:enabled:hover,
 .journeyCard:focus-visible {
   opacity: 1;
   border-color: #ebc58e;
   box-shadow: 0 12px 30px #0005;
+}
+@media (hover: hover) and (pointer: fine) {
+  .journeyCard:enabled:hover {
+    opacity: 1;
+    border-color: #ebc58e;
+    box-shadow: 0 12px 30px #0005;
+  }
 }
 .journeyBanner {
   position: relative;

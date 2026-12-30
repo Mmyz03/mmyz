@@ -161,6 +161,7 @@ function Hero() {
         });
     });
     const mask = new Image();
+    mask.crossOrigin = "anonymous";
     mask.src = "/silhouette.svg";
     const prepared = Promise.all([
       decoded,
@@ -594,6 +595,8 @@ function Portfolio() {
           decoding="async"
           fetchPriority="low"
           src="/paper.webp"
+          srcSet="/paper-400.webp 400w, /paper.webp 743w"
+          sizes="(max-width: 760px) min(52.2vw, 250px), min(24.5vw, 405px)"
           onPointerMove={(e) => {
             if (
               e.pointerType !== "mouse" ||
@@ -758,10 +761,18 @@ function App() {
     document
       .querySelectorAll<HTMLElement>("section[id],#experience")
       .forEach((el) => (el.tabIndex = -1));
+    const motion = new IntersectionObserver((entries) => {
+      for (const entry of entries)
+        entry.target.classList.toggle("inView", entry.isIntersecting);
+    });
+    document
+      .querySelectorAll("#skills, #tree")
+      .forEach((el) => motion.observe(el));
     const destination = document.getElementById(location.hash.slice(1));
     if (!resumePosition && destination) alignSection(destination);
     return () => {
       io.disconnect();
+      motion.disconnect();
     };
   }, []);
   return (

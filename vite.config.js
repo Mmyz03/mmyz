@@ -57,7 +57,7 @@ export default defineConfig(({ mode }) => {
                 const css = context.bundle?.[path];
                 return css?.type === "asset" &&
                   typeof css.source === "string" &&
-                  css.source.length < 18000
+                  css.source.length < 32 * 1024
                   ? "<style>" + css.source + "</style>"
                   : tag;
               },

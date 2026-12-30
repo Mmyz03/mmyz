@@ -44,11 +44,17 @@
     border-color 0.3s,
     background 0.3s;
 }
-.gameChoice:enabled:hover,
 .gameChoice:focus-visible {
   opacity: 1;
   border-color: #dfbc87aa;
   background: #26221d;
+}
+@media (hover: hover) and (pointer: fine) {
+  .gameChoice:enabled:hover {
+    opacity: 1;
+    border-color: #dfbc87aa;
+    background: #26221d;
+  }
 }
 .gameInfo {
   display: flex;
