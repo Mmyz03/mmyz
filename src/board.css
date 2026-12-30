@@ -16,7 +16,10 @@
   border-color: #ae916a8f;
   background: #1a1816;
   color: #fff4df;
-  min-height: 44px;
+  height: 44px;
+  transition:
+    translate 0.24s ease-out,
+    border-color 0.2s;
   white-space: nowrap;
   padding-inline: clamp(9px, 1vw, 15px);
 }
@@ -25,7 +28,7 @@
   text-overflow: ellipsis;
 }
 @media (hover: hover) and (pointer: fine) {
-  .ticTacToe .tools button:hover {
+  .ticTacToe .tools :is(button, select):hover {
     opacity: 1;
     border-color: #edcf93;
   }
@@ -365,5 +368,78 @@
   50% {
     box-shadow: 0 0 0 3px #e7bf7636;
     border-color: #e7bf76;
+  }
+}
+
+.ticTacToe .tools button span {
+  display: inline-block;
+}
+.spinning {
+  animation: spinRestart 0.42s ease-out;
+}
+@keyframes spinRestart {
+  from {
+    transform: rotate(-360deg);
+  }
+}
+@supports (appearance: base-select) {
+  .ticTacToe select,
+  .ticTacToe select::picker(select) {
+    appearance: base-select;
+  }
+  .ticTacToe select {
+    align-items: center;
+    overflow: hidden;
+  }
+  .ticTacToe select::picker-icon {
+    color: #edcf93;
+    transition: rotate 0.24s;
+  }
+  .ticTacToe select:open::picker-icon {
+    rotate: 180deg;
+  }
+  .ticTacToe select::picker(select) {
+    margin-block: 5px;
+    background: #1a1816;
+    color: #fff4df;
+    border: 1px solid #ae916a8f;
+    border-radius: 16px;
+    padding: 4px;
+    opacity: 0;
+    transform: translateY(-5px);
+    transition:
+      opacity 0.2s,
+      transform 0.24s ease-out,
+      display 0.24s allow-discrete,
+      overlay 0.24s allow-discrete;
+  }
+  .ticTacToe select:open::picker(select) {
+    opacity: 1;
+    transform: none;
+  }
+  @starting-style {
+    .ticTacToe select:open::picker(select) {
+      opacity: 0;
+      transform: translateY(-5px);
+    }
+  }
+  .ticTacToe option {
+    min-height: 44px;
+    border-radius: 12px;
+    padding: 8px;
+  }
+  .ticTacToe option:focus-visible {
+    outline: 1px solid #edcf93;
+    outline-offset: -2px;
+  }
+  .ticTacToe option:checked {
+    color: #edcf93;
+    background: #372d20;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ticTacToe select::picker(select),
+    .ticTacToe select::picker-icon {
+      transition: none;
+    }
   }
 }

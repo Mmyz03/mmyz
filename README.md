@@ -27,6 +27,7 @@ npm run build
 npm run browser
 node tests/refinements.js
 node tests/work.js
+node tests/phone.js
 npm audit
 npm run preview
 ~~~
@@ -52,7 +53,7 @@ ipconfig
 npm run preview -- --host 0.0.0.0 --port 4174 --strictPort
 ~~~
 
-Check portrait and landscape, refresh, touch particles, menu, downloads, Tools, Tic-Tac-Toe, Beyond Code & Reality and the form layout. The API allows only loopback in local development or the configured HTTPS origin. Use the authorized HTTPS site for live phone checks.
+Check portrait and landscape, refresh, touch particles, menu, downloads, Tools, Tic-Tac-Toe, Beyond Code & Reality and the form layout. Vite preview includes the API. A phone using the plain HTTP Wi-Fi address is outside the permitted loopback and HTTPS origins. The site explains this limitation locally and keeps notes and credentials off that connection. Use the approved HTTPS site for live phone checks. The phone regression suite simulates both origins and clipboard responses without changing the system clipboard.
 
 ## Whisper Tree setup
 
@@ -147,7 +148,7 @@ At desktop widths the hero header shows About, Work, Research, Tools, The Fun Si
 
 ### Beyond Code & Reality
 
-The Beyond Code & Reality card in The Fun Side loads a separate full-screen collection when opened. The three shelves use owner-confirmed data and calculate their own counts. See GAMES.md for display order, public gaming profiles and artwork permissions. Profile copying requires a supported secure context such as localhost or HTTPS. Visitors can also select the identifier manually. Recommend a Game uses #tree and the existing moderated form. Run node tests/journey.js against the production build on port 4194. It intercepts all Whisper requests.
+The Beyond Code & Reality card in The Fun Side loads a separate full-screen collection when opened. The three shelves use owner-confirmed data and calculate their own counts. See GAMES.md for display order, public gaming profiles and artwork permissions. Gaming IDs use the Clipboard API on HTTPS and localhost. If unavailable, the button tries to copy the selected ID within the modal. Browser restrictions can require manual selection. Recommend a Game uses #tree and the existing moderated form. Run node tests/journey.js against the production build on port 4194. It intercepts all Whisper requests.
 
 The owner supplied the gaming setup (upload 73466a25). Both dashboard and banner use the same lossless 1671 × 941 WebP in public/journey.webp. The gallery groups are Current Rotation, Past Adventures and Where It All Began. The dashboard keeps its original subtitle.
 

@@ -9,6 +9,8 @@ export type Note = {
 };
 export type Page = { messages: Note[]; page: number; pages: number };
 export async function request<T>(data: object, csrf = ""): Promise<T> {
+  // Never send notes or admin credentials over an insecure LAN preview.
+  if (!window.isSecureContext) throw 403;
   const res = await fetch("/api/whisper", {
     method: "POST",
     credentials: "same-origin",

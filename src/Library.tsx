@@ -209,10 +209,26 @@ function GamingProfile({ profile }: { profile: Profile }) {
     const timer = window.setTimeout(() => setFeedback(""), 3000);
     return () => window.clearTimeout(timer);
   }, [feedback]);
+  const identifier = useRef<HTMLSpanElement>(null);
   async function copy() {
     try {
-      await navigator.clipboard.writeText(profile.id);
-      setFeedback("Copied");
+      if (window.isSecureContext && navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(profile.id);
+      } else {
+        // Keep selection inside the active modal. Outside elements are inert.
+        const selection = window.getSelection();
+        if (!selection) throw new Error();
+        const range = document.createRange();
+        range.selectNodeContents(identifier.current!);
+        selection.removeAllRanges();
+        selection.addRange(range);
+        try {
+          if (!document.execCommand("copy")) throw new Error();
+        } finally {
+          selection.removeAllRanges();
+        }
+      }
+      setFeedback("Copied!");
     } catch {
       setFeedback("Select the ID to copy it manually.");
     }
@@ -225,7 +241,7 @@ function GamingProfile({ profile }: { profile: Profile }) {
         <dd>{profile.name}</dd>
         <dt>{profile.label}</dt>
         <dd>
-          <span>{profile.id}</span>
+          <span ref={identifier}>{profile.id}</span>
           <button
             type="button"
             onClick={copy}

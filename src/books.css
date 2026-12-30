@@ -297,7 +297,7 @@ html:has(.reader[open]) nav {
   perspective: 1800px;
 }
 .current.canNext .leaf:last-child,
-.current.canBack .leaf:first-child {
+.current .leaf:first-child {
   cursor: pointer;
 }
 .current .leaf {
@@ -393,18 +393,26 @@ html:has(.reader[open]) nav {
   .turning {
     z-index: 1;
     transform-origin: left;
+    will-change: transform;
+    backface-visibility: hidden;
     animation: mobileTurn 0.58s cubic-bezier(0.42, 0, 0.22, 1) both;
   }
   .turning.backward {
     transform-origin: right;
-    --angle: -90deg;
+    --angle: 89.9deg;
   }
   .turning::after {
     content: "";
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    background: linear-gradient(90deg, #65432244, transparent 65%, #714a2344);
+    background: linear-gradient(
+      90deg,
+      #65432266,
+      transparent 24%,
+      #fff4 68%,
+      #714a2355
+    );
     animation: pageShade 0.58s ease-in both;
   }
   .spread {
@@ -419,7 +427,7 @@ html:has(.reader[open]) nav {
     transform: perspective(1800px) rotateY(0deg);
   }
   to {
-    transform: perspective(1800px) rotateY(var(--angle, 90deg));
+    transform: perspective(1800px) rotateY(var(--angle, -89.9deg));
   }
 }
 @keyframes pageShade {

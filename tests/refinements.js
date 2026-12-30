@@ -426,9 +426,10 @@ try {
       if (
         footer.textContent.trim() !== "bbye-until next time" ||
         Math.abs(
-          footer.getBoundingClientRect().right -
-            parseFloat(getComputedStyle(footer).paddingRight) -
-            footer.querySelector(".farewell").getBoundingClientRect().right,
+          footer.getBoundingClientRect().left +
+            footer.offsetWidth / 2 -
+            footer.querySelector(".farewell").getBoundingClientRect().left -
+            footer.querySelector(".farewell").offsetWidth / 2,
         ) > 1
       )
         failures.push(

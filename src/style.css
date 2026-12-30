@@ -1,5 +1,16 @@
 * {
+  -webkit-tap-highlight-color: transparent;
   box-sizing: border-box;
+}
+a[href],
+button,
+select,
+.farewell,
+#tree h2,
+[role="button"] {
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
 }
 :root {
   font:
@@ -91,7 +102,7 @@ button {
 }
 header {
   height: 100vh;
-  height: 100dvh;
+  height: 100svh;
   min-height: 360px;
   position: relative;
   overflow: hidden;
@@ -124,7 +135,7 @@ header canvas {
   position: absolute;
   top: 15%;
   left: calc(50% + min(23vw, 390px));
-  width: min(143dvh, 96vw);
+  width: min(143svh, 96vw);
   height: auto;
   transform: translate(-48%, -5.6%);
   mask: url(/silhouette.svg) center / 100% 100% no-repeat;
@@ -727,22 +738,22 @@ a.pill:active {
   border: 6px solid transparent;
   border-left: 9px solid currentColor;
   border-right: 0;
-  transition: transform 0.4s;
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 .toolsToggle[aria-expanded="true"]::before {
   transform: rotate(90deg);
 }
 #toolList {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  height: 0;
+  overflow: clip;
+  overflow-anchor: none;
+  contain: layout paint;
 }
 #toolList:not([inert]) {
-  grid-template-rows: 1fr;
+  height: auto;
 }
 #toolList > div {
-  min-height: 0;
-  overflow: hidden;
+  display: flow-root;
 }
 #toolList p {
   padding-top: 12px;
@@ -857,12 +868,12 @@ form [role="status"]:not(:empty) {
 footer {
   border-top: 1px solid #8886;
   padding-block: 24px;
-  padding-inline-end: var(--arrow-clearance);
-  justify-content: flex-end;
-  text-align: right;
-  font-size: clamp(15px, 1.1vw, 17px);
+  justify-content: center;
+  text-align: center;
+  font-size: clamp(17.5px, 1.3vw, 20px);
 }
 footer .farewell {
+  transition: translate 0.25s ease-out;
   font-weight: 400;
   white-space: nowrap;
 }
@@ -1064,7 +1075,7 @@ nav .logo {
     );
   }
   .portrait img {
-    width: min(105dvh, 238vw);
+    width: min(105svh, 238vw);
     top: 12%;
     left: 50%;
   }
@@ -1082,7 +1093,7 @@ nav .logo {
     text-align: center;
   }
   .title p {
-    font-size: min(9vw, 5.3dvh, 58px);
+    font-size: min(9vw, 5.3svh, 58px);
     max-width: 10em;
     margin-inline: auto;
   }
@@ -1098,10 +1109,10 @@ nav .logo {
     top: 18%;
   }
   .title p {
-    font-size: min(4.6vw, 9dvh);
+    font-size: min(4.6vw, 9svh);
   }
   h1 {
-    font-size: min(3vw, 5dvh);
+    font-size: min(3vw, 5svh);
   }
 }
 @media (prefers-reduced-motion: reduce) {

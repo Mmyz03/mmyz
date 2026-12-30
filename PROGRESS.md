@@ -291,3 +291,13 @@ Local Lighthouse mobile medians from three runs per build with simulated Whisper
 Desktop Lighthouse scored 98/100/100/100 with zero layout shift. Chrome sampled 60 FPS idle and during a winning sequence at 1366 and 390px before and after. The mobile performance score remains below 95. Lighthouse still flagged initial script work and synchronous layout measurement. Kept the scrollbar measurement to protect transition stability.
 
 Checked local settings and the hosting manifest without exposing values. No live database operations. Confirm publication permissions in GAMES.md and verify production origin, private variables and hosted behavior using the README release checklist. No push or deployment.
+
+## Task 33 — Phone retest build
+
+Adjusted tap feedback, stable hero sizing, Tools expansion, first-page book closing, mobile turns, Tic-Tac-Toe controls and the centered farewell. Gaming profiles use a modal-local selection fallback when the Clipboard API is unavailable. Only confirmed copies display “Copied!”.
+
+The original LAN listing returned HTTP 403 at the origin check before Redis access. Kept the API restrictions and added a local explanation for insecure contexts. Verified the configured Upstash connection with an authenticated PING only. No record changes. Vercel environment variables, production origin and end-to-end hosted requests require a deployed check.
+
+Build, lint, Node tests, isolated integration and all ten existing Chrome suites passed, plus tests/phone.js with simulated HTTPS and LAN origins. Rechecked the greeting after excluding it from control compression. The Tools reversal check uses fixed touch coordinates to avoid Playwright scrolling the moving button. Full device retest remains with the owner.
+
+Local Chrome frame samples at 390px showed 58–60 FPS for Tools, 57 FPS for book opening and 60 FPS for both page directions. At 1366px all sampled animations reached 60 FPS. Scroll deltas were zero. One local Lighthouse run per preset scored 93 mobile and 98 desktop for performance, 100 for the three other categories and zero CLS. No push or deployment.

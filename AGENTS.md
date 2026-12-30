@@ -9,7 +9,7 @@ Keep the fixed navigation transparent at the hero and compact with charcoal blur
 
 ## Task 08 — greeting, footer and floating navigation
 
-The greeting stays visible until the hero fully exits. Switch to the compact button when the greeting leaves view. Keep the footer limited to the exact right-aligned 400-weight farewell. All four profile links belong in Contact. Keep a single accessible fixed arrow outside the footer. Hide it at the top and under dialogs, respect safe areas and reduced motion, and return focus to the hero without restarting the entrance.
+The greeting stays visible until the hero fully exits. Switch to the compact button when the greeting leaves view. Keep the footer limited to the exact centered 400-weight farewell. All four profile links belong in Contact. Keep a single accessible fixed arrow outside the footer. Hide it at the top and under dialogs, respect safe areas and reduced motion, and return focus to the hero without restarting the entrance.
 
 ## Task 09 — Selected Work
 
@@ -88,3 +88,7 @@ Keep the existing game.js and ai.js rules, all four game modes, accessible squar
 ## Task 28 — Layout and touch feedback
 
 Run node tests/touch.js after building to check The Fun Side layout, heading taps, touch scrolling and floating controls. Preserve the existing five-tap moderation shortcut and keyboard focus rings.
+
+## Task 33 — Mobile retesting
+
+Keep the small viewport height for the hero, native keyboard focus, touch cancellation and the centered, inert farewell. Run node tests/phone.js after building. Use the isolated clipboard and Whisper fixtures for browser tests. Keep the API origin checks intact and avoid sending credentials or notes through a plain HTTP LAN connection.

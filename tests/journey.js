@@ -337,10 +337,23 @@ try {
         });
         if (mobile) await copy.tap();
         else await copy.click();
-        await detail.getByText("Copied", { exact: true }).waitFor();
+        await detail.getByText("Copied!", { exact: true }).waitFor();
         assert.equal(await p.evaluate(() => window.copied), profiles[label][3]);
         if (label === "bgmi") {
-          await p.evaluate(() => (window.denyCopy = true));
+          await p.evaluate(() => {
+            navigator.clipboard.writeText = undefined;
+            document.execCommand = (command) => {
+              if (command !== "copy") return false;
+              window.legacyCopy = window.getSelection().toString();
+              return true;
+            };
+          });
+          await copy.click();
+          assert.equal(
+            await p.evaluate(() => window.legacyCopy),
+            profiles[label][3],
+          );
+          await p.evaluate(() => (document.execCommand = () => false));
           await copy.click();
           await detail
             .getByText("Select the ID to copy it manually.")

@@ -82,7 +82,7 @@ import { request, Modal, Pager, date, type Page, type Note } from "./whisper";
 function Letters() {
   const [data, setData] = useState<Page>();
   const [open, show] = useState<Note>();
-  const [failed, fail] = useState(false);
+  const [failed, fail] = useState<false | "lan" | "retry">(false);
   const [busy, wait] = useState(false);
   const page = useRef(1),
     version = useRef(0);
@@ -96,9 +96,9 @@ function Letters() {
       setData(next);
       show((old) => next.messages.find((note) => note.id === (id ?? old?.id)));
       fail(false);
-    } catch {
+    } catch (status) {
       if (current === version.current) {
-        fail(true);
+        fail(status === 403 && !window.isSecureContext ? "lan" : "retry");
         show(undefined);
         setData(undefined);
       }
@@ -127,7 +127,10 @@ function Letters() {
           {note.name}
         </button>
       ))}
-      {failed && (
+      {failed === "lan" && (
+        <span>Live notes require the HTTPS site or localhost.</span>
+      )}
+      {failed === "retry" && (
         <span>
           Notes unavailable.{" "}
           <button onClick={() => load()} disabled={busy}>
@@ -191,6 +194,8 @@ export default function Tree() {
         onSubmit={async (e) => {
           e.preventDefault();
           if (busy) return;
+          if (!window.isSecureContext)
+            return report("Use the HTTPS site or localhost to send a whisper.");
           if (!message.trim()) return report("Write a message before sending.");
           const form = e.currentTarget,
             fields = new FormData(form);

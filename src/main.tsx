@@ -485,9 +485,29 @@ function Skills() {
   const [idx, select] = useState(0);
   const [previous, setPrevious] = useState<number | null>(null);
   const [expanded, setExpanded] = useState(false);
+  const list = useRef<HTMLDivElement>(null);
+  function toggleTools() {
+    const box = list.current!;
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      // Measure once per tap, including a reversal in mid-transition.
+      const from = box.getBoundingClientRect().height;
+      const to = expanded
+        ? 0
+        : box.firstElementChild!.getBoundingClientRect().height;
+      box.getAnimations().forEach((a) => a.cancel());
+      box.animate([{ height: from + "px" }, { height: to + "px" }], {
+        duration: 400,
+        easing: "cubic-bezier(0.4, 0, 0.2, 1)",
+      });
+    }
+    setExpanded(!expanded);
+  }
   useEffect(() => {
     const motion = matchMedia("(prefers-reduced-motion:reduce)");
-    const finish = () => setPrevious(null);
+    const finish = () => {
+      setPrevious(null);
+      list.current?.getAnimations().forEach((a) => a.cancel());
+    };
     motion.addEventListener("change", finish);
     return () => motion.removeEventListener("change", finish);
   }, []);
@@ -550,11 +570,11 @@ function Skills() {
         className="toolsToggle"
         aria-controls="toolList"
         aria-expanded={expanded}
-        onClick={() => setExpanded(!expanded)}
+        onClick={toggleTools}
       >
         View all tools
       </button>
-      <div id="toolList" inert={!expanded}>
+      <div ref={list} id="toolList" inert={!expanded}>
         <div>
           {skills.map(([label, , ...items], i) => (
             <p

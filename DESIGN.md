@@ -127,3 +127,9 @@ Keep the greeting text still. Activating the button replays two waves of the han
 Keep hover treatments on fine, hover-capable pointers. Keyboard focus uses champagne on charcoal and brown on beige, including the darker showcase inside the Work section. Keep the Tools orbit and Whisper Tree sway paused outside the viewport. Preserve reduced motion and the existing one-time reveals.
 
 Keep the silhouette preload, image decode and CSS mask in the same anonymous request mode. The research preview uses a 400px derivative where appropriate and keeps the full 743px source for larger displays. The PDF remains independent of the preview.
+
+## Task 33 — Android interaction refinements
+
+Keep the portrait and hero measured against the small viewport height so browser chrome changes leave framing intact. Native tap rectangles are transparent. Touch presses compress controls, cancel on movement and preserve text selection in prose and fields. Floating buttons retain their blue pulse. The centered farewell keeps its original wording and has no destination.
+
+The Tools disclosure measures each transition once and reverses from the current height. Book navigation goes back to the shelf from the first page and stops at the last. Keep keyboard and swipe directions aligned with taps. The native mode select uses an animated picker where the browser supports base-select and keeps the platform picker elsewhere.

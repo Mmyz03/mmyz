@@ -39,6 +39,7 @@ test("HTTP handler and production Lua with a simulated Redis clock and command s
     admin = { action: "admin" },
     submit = { action: "submit", message: "Hello" },
     login = { action: "login", password: db.password };
+  await post(list, 403, { origin: "http://192.168.1.2:4174" });
   await post(admin, 401);
   await post(submit, 403, { origin: "https://other.example" });
   await post(submit, 403, { "x-mmyz-tree": "" });

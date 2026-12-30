@@ -22,7 +22,9 @@ export function installMagnetism() {
       !(event.target instanceof Element)
     )
       return;
-    const target = event.target.closest<HTMLElement>("a[href],button:enabled");
+    const target = event.target.closest<HTMLElement>(
+      "a[href],button:enabled,select:enabled,.farewell",
+    );
     if (
       !target ||
       target.matches(".logo,.volume,.gameChoice,.journeyCard,.board button")
@@ -65,37 +67,57 @@ export function installMagnetism() {
   let press: Animation | undefined;
   let touchButton: Element | null = null;
 
+  let origin: PointerEvent | null = null;
+  function trackPress(event: PointerEvent) {
+    if (
+      origin &&
+      origin.pointerId === event.pointerId &&
+      Math.hypot(
+        event.clientX - origin.clientX,
+        event.clientY - origin.clientY,
+      ) > 10
+    )
+      clearTouch();
+  }
   function touchStart(event: PointerEvent) {
     if (!event.isPrimary) return;
-    touchButton = null;
+    clearTouch();
     if (
       event.pointerType !== "touch" ||
       reduced.matches ||
       !(event.target instanceof Element)
     )
       return;
+    origin = event;
     touchButton = event.target.closest(floating);
-    const heading = event.target.closest("main h2");
-    if (!heading || heading.closest("dialog")) return;
-    press?.cancel();
-    press = heading.animate([{ scale: "1" }, { scale: ".976" }], {
+    const control = event.target.closest(
+      "a[href],button:enabled,select:enabled,.farewell,main h2",
+    );
+    if (
+      !control ||
+      touchButton ||
+      control.matches('.logo, [aria-disabled="true"], dialog h2')
+    )
+      return;
+    press = control.animate([{ scale: "1" }, { scale: ".976" }], {
       duration: 110,
       easing: "ease-out",
       fill: "forwards",
     });
   }
   function release() {
+    origin = null;
     const animation = press;
     if (!animation) return;
     // Even a quick tap reaches the pressed state before easing back.
     animation.finished.then(
       () => {
         if (press !== animation) return;
-        const heading = (animation.effect as KeyframeEffect).target;
+        const control = (animation.effect as KeyframeEffect).target;
         animation.cancel();
         press = undefined;
         if (!reduced.matches)
-          heading?.animate([{ scale: ".976" }, { scale: "1" }], {
+          control?.animate([{ scale: ".976" }, { scale: "1" }], {
             duration: 220,
             easing: "ease-out",
           });
@@ -104,6 +126,7 @@ export function installMagnetism() {
     );
   }
   function clearTouch() {
+    origin = null;
     touchButton = null;
     press?.cancel();
     press = undefined;
@@ -129,6 +152,7 @@ export function installMagnetism() {
     pulse.finished.then(done, done);
   }
   document.addEventListener("pointerdown", touchStart, { passive: true });
+  document.addEventListener("pointermove", trackPress, { passive: true });
   document.addEventListener("pointerup", release);
   document.addEventListener("pointercancel", clearTouch);
   document.addEventListener("click", tap);
@@ -141,6 +165,7 @@ export function installMagnetism() {
     reset();
     clearTouch();
     document.removeEventListener("pointerdown", touchStart);
+    document.removeEventListener("pointermove", trackPress);
     document.removeEventListener("pointerup", release);
     document.removeEventListener("pointercancel", clearTouch);
     document.removeEventListener("click", tap);

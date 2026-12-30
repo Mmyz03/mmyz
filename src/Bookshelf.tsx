@@ -56,6 +56,7 @@ function Volume({ index }: { index: number }) {
       lid = cover.current!,
       button = trigger.current!;
     if (dialog.classList.contains("moving")) return;
+    if (closing) setPrevious(null);
     const spine = button.querySelector(".spine")!;
     const source = spine.getBoundingClientRect();
     if (!closing) {
@@ -163,14 +164,11 @@ function Volume({ index }: { index: number }) {
     }
   }
   function turn(dir: number) {
-    const next = page + step * dir;
-    if (
-      next < 0 ||
-      next >= pages.length ||
-      reader.current!.classList.contains("moving")
-    )
+    if (previous !== null || reader.current!.classList.contains("moving"))
       return;
-    if (previous !== null) return;
+    if (page === 0 && dir < 0) return void move(true);
+    const next = page + step * dir;
+    if (next >= pages.length) return;
     if (!reduced()) setPrevious(page);
     setPage(next);
   }
@@ -220,6 +218,7 @@ function Volume({ index }: { index: number }) {
           if (e.target === e.currentTarget) move(true);
         }}
         onKeyDown={(e) => {
+          if (e.repeat) return;
           if (e.key === "ArrowRight") turn(1);
           if (e.key === "ArrowLeft") turn(-1);
         }}
@@ -291,8 +290,7 @@ function Volume({ index }: { index: number }) {
         </div>
         <div className="pagination">
           <button
-            aria-label="Previous page"
-            aria-disabled={!page}
+            aria-label={page ? "Previous page" : "Return to shelf"}
             onClick={() => turn(-1)}
           >
             ←

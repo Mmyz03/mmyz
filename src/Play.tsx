@@ -114,7 +114,16 @@ function Board() {
           <option value="medium">AI · Medium</option>
           <option value="bihar">AI · Bihar (Impossible)</option>
         </select>
-        <button onClick={() => restart()}>Restart ↻</button>
+        <button onClick={() => restart()}>
+          Restart{" "}
+          <span
+            key={round}
+            className={round ? "spinning" : ""}
+            aria-hidden="true"
+          >
+            ↻
+          </span>
+        </button>
       </div>
       <div className="board" role="group" aria-label="Tic-Tac-Toe board">
         <svg aria-hidden="true" width="0" height="0" className="finishes">

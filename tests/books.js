@@ -153,7 +153,15 @@ try {
             ),
         );
         const next = reader.getByLabel("Next page");
-        if ((await next.getAttribute("aria-disabled")) === "true") break;
+        if ((await next.getAttribute("aria-disabled")) === "true") {
+          const box = await surface.boundingBox();
+          await surface.click({ position: { x: box.width * 0.75, y: 80 } });
+          assert.equal(
+            await reader.locator(".pagination span").innerText(),
+            String(turns + 1),
+          );
+          break;
+        }
         if (!i && mobile) await swipe(true);
         else if (mobile) await next.tap();
         else await p.keyboard.press("ArrowRight");
@@ -171,7 +179,17 @@ try {
           await reader.getAttribute("data-turns"),
           count === 3 ? "LRLLR" : "LRL",
         );
-      if (mobile) await reader.getByLabel("Close book").tap();
+      if (i === 0) {
+        if (mobile) await swipe(false);
+        const position = { x: 30, y: 80 };
+        if (mobile) await surface.tap({ position });
+        else await surface.click({ position });
+      } else if (i === 1 && mobile) {
+        await swipe(false);
+        await swipe(false);
+      } else if (i === 2 && !mobile)
+        await reader.getByLabel("Return to shelf").click();
+      else if (mobile) await reader.getByLabel("Close book").tap();
       else await p.keyboard.press("Escape");
       await p.locator(".reader[open]").waitFor({ state: "hidden" });
       assert.equal(await p.evaluate(() => scrollY), y);
