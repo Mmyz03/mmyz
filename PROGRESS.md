@@ -254,3 +254,9 @@ Measured 70.9px between the board and dashboard at 1366px and 56px vertically at
 ## Task 29 — Mobile Tic-Tac-Toe alignment
 
 Removed the one-sided mobile game margin and centered the playable grid with symmetric arrow clearance. Kept both control rows together. The mobile test checks centering to 0.5px, spacing and overflow at ten widths from 320px to 760px. Reviewed compact, mobile and desktop screenshots in checks/task29-*.png. TypeScript build, ESLint, unit, isolated integration and all ten Chrome suites passed. Desktop gameplay and the 376px board at 1366px were unchanged.
+
+## Task 30 — Backgrounds and project visuals
+
+Selected Work and Experience share the Whisper Tree gradient. The initial document uses charcoal while styles load. Replaced four project illustrations with owner-supplied images and verified pixel equality of the full-size lossless WebPs. Added 768px versions of the three larger images. HisabKitab keeps billing.webp first. Updated captions, removed the superseded SVG component and checked image order, aspect ratios and backgrounds on desktop and mobile.
+
+Production build, lint, unit and isolated integration checks and all ten Chrome suites passed. Local browser sample recorded CLS 0, LCP 632ms and no axe violations. Reviewed checks/task30-*.png and the Work and Experience captures from tests/visual.js.

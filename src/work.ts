@@ -1,13 +1,18 @@
 import type { ProjectName } from "./data";
-type Shot = [file: string, caption: string, width: number, height: number];
+type Visual = [
+  file: string,
+  caption: string,
+  width: number,
+  height: number,
+  previewWidth?: number,
+];
 type Project = {
   category: string;
   intro: string;
   overview: string;
   features: [string, string][];
   tools: Record<string, string>;
-  shots?: Shot[];
-  art?: "facility" | "voice" | "recognition" | "tables";
+  visuals: [Visual] | [Visual, Visual];
   repo: string;
   live?: string;
 };
@@ -37,7 +42,7 @@ export const work: Record<ProjectName, Project> = {
       API: "Python, FastAPI, Pydantic",
       "Models and data": "Scikit-learn, Pandas, NumPy",
     },
-    shots: [
+    visuals: [
       ["heart", "I-HEART home and assessment preview", 1400, 900],
       ["assessment", "Unified patient intake form", 1600, 1000],
     ],
@@ -65,7 +70,7 @@ export const work: Record<ProjectName, Project> = {
       ],
     ],
     tools: { Interface: "HTML, CSS, JavaScript", Hosting: "Vercel" },
-    shots: [
+    visuals: [
       ["aura", "Maison Aura campaign page", 1400, 900],
       ["editions", "Fragrance collection and scent filters", 1600, 1000],
     ],
@@ -97,7 +102,15 @@ export const work: Record<ProjectName, Project> = {
       "Game logic": "GDScript",
       Networking: "Multiplayer RPCs, server-authoritative state",
     },
-    art: "facility",
+    visuals: [
+      [
+        "blackout-corridor",
+        "BLACKOUT hospital corridor · Concept artwork",
+        2048,
+        1152,
+        768,
+      ],
+    ],
     repo: "ABUBAK3R-K/Blackout",
   },
   HisabKitab: {
@@ -125,8 +138,10 @@ export const work: Record<ProjectName, Project> = {
       Backend: "Python, FastAPI, SQLite",
       "Voice and matching": "OpenAI Whisper API, GPT-4o-mini, RapidFuzz",
     },
-    art: "voice",
-    shots: [["billing", "Voice entry with Kannada selected", 1280, 450]],
+    visuals: [
+      ["billing", "Voice entry with Kannada selected", 1280, 450],
+      ["hisabkitab-waveform", "Voice input waveform · Illustration", 740, 370],
+    ],
     repo: "M-shahzan/HisabKitab",
   },
   LORE: {
@@ -154,7 +169,9 @@ export const work: Record<ProjectName, Project> = {
       Generation: "Python, Flask, OpenAI API, GPT-4o-mini",
       Deployment: "Vercel",
     },
-    shots: [["lore", "LORE genre presets and custom story prompt", 1600, 1000]],
+    visuals: [
+      ["lore", "LORE genre presets and custom story prompt", 1600, 1000],
+    ],
     repo: "Mmyz03/LORE",
     live: "https://lore-lac.vercel.app/",
   },
@@ -179,7 +196,7 @@ export const work: Record<ProjectName, Project> = {
       ],
     ],
     tools: { Interface: "React, TypeScript, CSS", Build: "Vite" },
-    shots: [
+    visuals: [
       [
         "fixit",
         "Student dashboard with sample reports and notifications",
@@ -214,7 +231,15 @@ export const work: Record<ProjectName, Project> = {
       Recognition: "Python, OpenCV, face_recognition, NumPy",
       "API and records": "FastAPI, SQLAlchemy",
     },
-    art: "recognition",
+    visuals: [
+      [
+        "attendance-recognition",
+        "Facial recognition mesh · Illustration",
+        1200,
+        675,
+        768,
+      ],
+    ],
     repo: "ismailqamri/smartattendance_facerecognition",
   },
   "Restaurant Management": {
@@ -241,7 +266,15 @@ export const work: Record<ProjectName, Project> = {
       Application: "Python, Django",
       Interface: "Django templates, HTML, CSS, JavaScript",
     },
-    art: "tables",
+    visuals: [
+      [
+        "restaurant-pos",
+        "Restaurant point of sale · PosBytz reference image",
+        1536,
+        1024,
+        768,
+      ],
+    ],
     repo: "M-shahzan/Restraunt-management-system",
   },
 };

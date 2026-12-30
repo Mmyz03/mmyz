@@ -550,7 +550,6 @@ a.pill:active {
   opacity: 1;
 }
 .paper {
-  background: #f3f2ed;
   color: #141516;
 }
 .privacy {
@@ -765,6 +764,7 @@ select {
 .defer {
   min-height: 500px;
 }
+.paper,
 #tree {
   background: radial-gradient(
     ellipse at 50% 40%,
@@ -772,6 +772,8 @@ select {
     #e8dac2 55%,
     #c6b79f
   );
+}
+#tree {
   color: #33291f;
   text-align: center;
 }

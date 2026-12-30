@@ -129,11 +129,11 @@ Both Work links lead to #projects. The eight names alternate across one list. Ch
 
 Edit the ordered names in src/data.ts and matching project entries in src/work.ts. Keep the existing name-based anchors for Tools. src/SelectedWork.tsx owns history and the native dialog. src/Showcase.tsx lazily loads the content and graphics. Only add verified links, features and contributions.
 
-The assessment, collection and FixIt captures come from existing local interfaces. The FixIt dashboard contains sample data. LORE shows the public demo, and billing.webp shows the voice-entry area of the repository frontend. The corridor, waveform, face matching and table settings are illustrations. The public Restaurant Management source verifies the Django workflows but gives no specific individual assignment for Mayiz.
+The assessment, collection and FixIt captures come from existing local interfaces. The FixIt dashboard contains sample data. LORE shows the public demo, and billing.webp shows the voice-entry area of the repository frontend. The owner supplied the BLACKOUT concept art, HisabKitab waveform, facial recognition illustration and PosBytz reference image. HisabKitab retains its original billing capture first. The public Restaurant Management source verifies the Django workflows but gives no specific individual assignment for Mayiz.
 
 ## Maintenance
 
-Content lives in src/data.ts and SEO metadata in index.html. Keep the masked WebP files aligned with public/silhouette.svg. Replace the research PDF and paper.webp together. Use a reviewed public résumé without a private phone number. heart.webp and aura.webp are authentic local captures. Project illustrations live in src/Artwork.tsx. share.jpg is 1200 × 630. The system cursor and magnetic buttons are independent of particle input.
+Content lives in src/data.ts and SEO metadata in index.html. Keep the masked WebP files aligned with public/silhouette.svg. Replace the research PDF and paper.webp together. Use a reviewed public résumé without a private phone number. heart.webp and aura.webp are authentic local captures. Project visual metadata lives in src/work.ts. The four supplied images use lossless WebP in public/ with 768px variants for the three larger files. share.jpg is 1200 × 630. The system cursor and magnetic buttons are independent of particle input.
 
 ### Visual regression checks
 

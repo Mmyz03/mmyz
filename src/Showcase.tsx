@@ -1,36 +1,45 @@
 import type { ProjectName } from "./data";
 import { work } from "./work";
-import Artwork from "./Artwork";
 import "./showcase.css";
 
 export default function Showcase({ name }: { name: ProjectName }) {
   const project = work[name];
-  const images = project.shots?.map(([file, caption, width, height], index) => (
-    <figure key={file}>
-      <img
-        alt={caption}
-        width={width}
-        height={height}
-        src={"/" + file + ".webp"}
-        loading={index ? "lazy" : "eager"}
-        decoding="async"
-      />
-      <figcaption>{caption}</figcaption>
-    </figure>
-  ));
-  const illustration = project.art && <Artwork art={project.art} />;
+  const images = project.visuals.map(
+    ([file, caption, width, height, previewWidth], index) => {
+      const src = "/" + file + ".webp";
+      return (
+        <figure key={file}>
+          <img
+            alt={caption}
+            width={width}
+            height={height}
+            src={src}
+            srcSet={
+              previewWidth
+                ? `/${file}-${previewWidth}.webp ${previewWidth}w, ${src} ${width}w`
+                : undefined
+            }
+            sizes={previewWidth ? "min(87vw, 1440px)" : undefined}
+            loading={index ? "lazy" : "eager"}
+            decoding="async"
+          />
+          <figcaption>{caption}</figcaption>
+        </figure>
+      );
+    },
+  );
   return (
     <div className="caseDetails">
       <div className="caseIntro">
         <small>{project.category}</small>
         <p>{project.intro}</p>
       </div>
-      {images?.[0] ?? illustration}
+      {images[0]}
       <div className="chapter">
         <h3>Overview</h3>
         <p>{project.overview}</p>
       </div>
-      {images?.[1] ?? (images && illustration)}
+      {images[1]}
       <div className="chapter">
         <h3>Key features</h3>
         <dl>

@@ -12,7 +12,7 @@ Task 22 uses Hello for 500 ms, followed by السلام عليكم, नमस्
 
 The opening About Me sentence is “I’m Mayiz, a computer science undergraduate specializing in data science, based in Bhatkal, Karnataka, India.”
 
-Carbon ink (#101112), warm paper (#f3f2ed) and amber notes. 8px rhythm, 6.5vw gutters and 1440px maximum content. Native scrolling, one-shot upward reveals and static reduced motion. Selected Work alternates typographic project buttons across warm paper. Reserve imagery and supporting text for the full-screen view. The research preview is the actual first page. Connected orbital skills become compact on narrow screens. Stack split layouts below tablet widths. Keep focus visible and text outside canvases. Preserve the procedural SVG tree, native menu focus, Escape support, skip link, keyboard-accessible games and textual skills index.
+Carbon ink (#101112), warm beige sections and off-white pills (#f3f2ed) and amber notes. 8px rhythm, 6.5vw gutters and 1440px maximum content. Native scrolling, one-shot upward reveals and static reduced motion. Selected Work alternates typographic project buttons across the same radial beige gradient used by Experience and Whisper Tree. Reserve imagery and supporting text for the full-screen view. The research preview is the actual first page. Connected orbital skills become compact on narrow screens. Stack split layouts below tablet widths. Keep focus visible and text outside canvases. Preserve the procedural SVG tree, native menu focus, Escape support, skip link, keyboard-accessible games and textual skills index.
 
 ## Task 04 — pointer behavior
 
@@ -44,7 +44,7 @@ Retain the hero greeting and wave while the hero is even partially onscreen. Fad
 
 One sequence replaces the two tiers. I-HEART, BLACKOUT, LORE and Smart Attendance align left. Maison Aura, HisabKitab, FixIt and Restaurant Management align right in the intervening positions. Keep only the eight names and inward-placed diagonal arrows beneath the heading. Reveal each from its own side and wrap long names naturally within the gutters.
 
-An opaque charcoal project view slides up, reveals the title, then the introduction and visual. Keep a sticky index and Close action above the independent reading area. Images retain their proportions and stay static at full brightness, without hover effects or links. Label the corridor, waveform, face matching and place setting artwork as illustrations. Stack supporting content on phones. Return to the same button and scroll position on close. Disable motion when requested.
+An opaque charcoal project view slides up, reveals the title, then the introduction and visual. Keep a sticky index and Close action above the independent reading area. Images retain their proportions and stay static at full brightness, without hover effects or links. Identify the hospital corridor, waveform and face matching visuals as illustrative. Credit the restaurant reference image to PosBytz. Stack supporting content on phones. Return to the same button and scroll position on close. Disable motion when requested.
 
 ## Task 10 — scale and closing scene
 

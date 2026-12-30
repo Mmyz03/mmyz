@@ -29,14 +29,8 @@
   margin: 0 auto clamp(30px, 4vw, 62px);
   animation: visualIn 0.9s 0.12s both;
 }
-.caseDetails figure:has(svg) {
-  aspect-ratio: 14/9;
-  overflow: hidden;
-}
 .caseDetails img {
   cursor: default;
-}
-.caseDetails :is(img, svg) {
   display: block;
   width: 100%;
   height: auto;
@@ -48,12 +42,6 @@
   font-size: clamp(13px, 1vw, 15px);
   color: #e7caab;
 }
-.caseDetails svg + figcaption {
-  position: absolute;
-  left: 4%;
-  bottom: 5%;
-  color: inherit;
-}
 @keyframes visualIn {
   from {
     clip-path: inset(6% 0 0);
@@ -61,21 +49,6 @@
   to {
     clip-path: inset(0);
   }
-}
-.voice {
-  background: #193e35;
-  color: #e5ecad;
-}
-.facility {
-  background: radial-gradient(#ee5631, #351711 12%, #100d0e 65%);
-}
-.tables {
-  background: #47251e;
-  color: #ffd195;
-}
-.recognition {
-  background: radial-gradient(#134764, #06151d);
-  color: #87efff;
 }
 .chapter {
   border-top: 1px solid #fff3;

@@ -2035,3 +2035,7 @@ Keep board visuals within the deferred Play view. Preserve the 340 ms AI respons
 ## Task 28 — Layout and touch feedback
 
 Keep heading feedback visual and scroll-friendly. Preserve desktop magnetism, touch-only button feedback, keyboard focus and reduced-motion behavior when refining the mobile layout.
+
+## Task 30 — Backgrounds and project visuals
+
+Share the Whisper Tree gradient with Selected Work and Experience. Keep the index text-only and load project visuals inside the existing showcase. Keep the original billing capture before the supplied waveform. Label the three other supplied visuals as concept art, an illustration or a reference image.

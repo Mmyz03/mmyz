@@ -24,6 +24,12 @@ const repos = [
   "ismailqamri/smartattendance_facerecognition",
   "M-shahzan/Restraunt-management-system",
 ];
+const replacements = {
+  BLACKOUT: ["blackout-corridor"],
+  HisabKitab: ["billing", "hisabkitab-waveform"],
+  "Smart Attendance": ["attendance-recognition"],
+  "Restaurant Management": ["restaurant-pos"],
+};
 const live = {
   0: "https://iheart.onrender.com/",
   1: "https://storecraft-fawn.vercel.app/",
@@ -72,6 +78,14 @@ try {
       "Selected Work",
     );
     assert.deepEqual(await buttons.allTextContents(), names);
+    const backgrounds = await p
+      .locator(".paper, #tree")
+      .evaluateAll((nodes) =>
+        nodes.map((n) => getComputedStyle(n).backgroundImage),
+      );
+    assert.equal(backgrounds.length, 3);
+    assert.match(backgrounds[0], /radial-gradient/);
+    assert.equal(new Set(backgrounds).size, 1);
     assert.equal(
       await p
         .locator("#projects img,#projects p,#projects a,.caseDetails")
@@ -212,13 +226,42 @@ try {
               if (style.opacity !== "1" || style.filter !== "none")
                 return false;
             }
+            // srcset density correction rounds natural dimensions to integer CSS pixels.
+            const rect = el.getBoundingClientRect();
+            const ratio =
+              Number(el.getAttribute("height")) /
+              Number(el.getAttribute("width"));
             return (
               getComputedStyle(el).cursor === "default" &&
               getComputedStyle(el).transform === "none" &&
+              Math.abs(rect.height - rect.width * ratio) < 0.1 &&
               el.naturalWidth > 0
             );
           }),
+          names[i],
         );
+      }
+      const expected = replacements[names[i]];
+      if (expected) {
+        assert.deepEqual(
+          await dialog
+            .locator("figure img")
+            .evaluateAll((imgs) => imgs.map((img) => img.getAttribute("src"))),
+          expected.map((name) => "/" + name + ".webp"),
+        );
+        const figure = dialog.locator("figure").last();
+        assert.match(
+          await figure.locator("figcaption").textContent(),
+          /Illustration|Concept artwork|reference image/,
+        );
+        await figure.evaluate((el) => el.scrollIntoView({ block: "center" }));
+        await p.screenshot({
+          path:
+            "checks/task30-" +
+            (mobile ? "mobile-" : "desktop-") +
+            expected.at(-1) +
+            ".png",
+        });
       }
       if (i === 0 || i === 2) {
         await p.keyboard.press("Control+Shift+m");
