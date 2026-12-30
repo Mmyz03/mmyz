@@ -301,3 +301,13 @@ The original LAN listing returned HTTP 403 at the origin check before Redis acce
 Build, lint, Node tests, isolated integration and all ten existing Chrome suites passed, plus tests/phone.js with simulated HTTPS and LAN origins. Rechecked the greeting after excluding it from control compression. The Tools reversal check uses fixed touch coordinates to avoid Playwright scrolling the moving button. Full device retest remains with the owner.
 
 Local Chrome frame samples at 390px showed 58–60 FPS for Tools, 57 FPS for book opening and 60 FPS for both page directions. At 1366px all sampled animations reached 60 FPS. Scroll deltas were zero. One local Lighthouse run per preset scored 93 mobile and 98 desktop for performance, 100 for the three other categories and zero CLS. No push or deployment.
+
+## Task 34 — Interaction consistency and Tools performance
+
+Extended desktop magnetism to the gaming dashboard, individual game covers and bookshelf controls. Main headings keep their h2 semantics and respond to presses on mouse and touch without navigation or magnetic movement. Moved the five-tap moderation shortcut to the tree illustration. Ctrl+Shift+M remains available.
+
+The former height animation, moving SVG dashes and transforming offscreen sections all contributed to repeated layout work. Reserve the expanded height once, clip and fade the list as one unit, translate only the following sections in view and pause dash movement during the reveal. Repeated presses reverse the same animations.
+
+At a 390 × 844 viewport with 4× Chrome CPU throttling, repeated toggles dropped from 25–26 layout passes to 2–3. Enabling motion immediately before the first toggle still produced 24 passes. With initial motion settled, six toggles at the Wi-Fi URL measured 60 FPS, two passes each and zero scroll displacement. These measurements are laptop emulation. A physical Android retest remains necessary.
+
+Production build, ESLint, Node tests, isolated Whisper integration and all 11 Chrome suites passed. The gaming test uses direct pointer coordinates to avoid automation scrolling moving targets and checks dimensions after the phone press releases. Verified the LAN preview returned the exact rebuilt HTML, script and portrait. No push or deployment.

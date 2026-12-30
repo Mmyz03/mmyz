@@ -6,7 +6,7 @@ a[href],
 button,
 select,
 .farewell,
-#tree h2,
+main h2,
 [role="button"] {
   -webkit-user-select: none;
   user-select: none;
@@ -749,6 +749,7 @@ a.pill:active {
   overflow-anchor: none;
   contain: layout paint;
 }
+#toolList.unfolding,
 #toolList:not([inert]) {
   height: auto;
 }
@@ -757,15 +758,13 @@ a.pill:active {
 }
 #toolList p {
   padding-top: 12px;
-  opacity: 0;
-  transform: translateY(-5px);
-  transition:
-    opacity 0.18s,
-    transform 0.2s;
 }
-#toolList:not([inert]) p {
-  opacity: 1;
-  transform: none;
+/* The moving SVG dashes otherwise invalidate layout throughout the disclosure. */
+#skills:has(.unfolding) .orbit svg {
+  animation-play-state: paused;
+}
+#skills:has(.unfolding) ~ * {
+  overflow-anchor: none;
 }
 .games {
   grid-template-columns: clamp(300px, 32%, 390px) minmax(0, 1fr);

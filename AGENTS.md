@@ -87,7 +87,7 @@ Keep the existing game.js and ai.js rules, all four game modes, accessible squar
 
 ## Task 28 — Layout and touch feedback
 
-Run node tests/touch.js after building to check The Fun Side layout, heading taps, touch scrolling and floating controls. Preserve the existing five-tap moderation shortcut and keyboard focus rings.
+Run node tests/touch.js after building to check The Fun Side layout, heading taps, touch scrolling and floating controls. Keep the five-tap moderation shortcut on the tree illustration and preserve keyboard focus rings. Main section headings are visual-only on all devices.
 
 ## Task 33 — Mobile retesting
 

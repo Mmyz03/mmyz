@@ -3,6 +3,7 @@
   user-select: none;
 }
 .boughs {
+  touch-action: manipulation;
   position: relative;
   container-type: inline-size;
   width: min(100%, 686px);

@@ -158,7 +158,14 @@ export default function Tree() {
     [sent, send] = useState(false);
   return (
     <div className="grove wrap">
-      <h2
+      <h2>The Whisper Tree</h2>
+      <p>
+        Leave a thought, a wish, a suggestion, or simply a hello.
+        <br />
+        Some words don’t need a name.
+      </p>
+      <div
+        className="boughs"
         onClick={() => {
           const now = Date.now();
           taps.current = [...taps.current.filter((t) => now - t < 2500), now];
@@ -168,14 +175,6 @@ export default function Tree() {
           }
         }}
       >
-        The Whisper Tree
-      </h2>
-      <p>
-        Leave a thought, a wish, a suggestion, or simply a hello.
-        <br />
-        Some words don’t need a name.
-      </p>
-      <div className="boughs">
         <svg viewBox="0 0 780 500" aria-hidden="true">
           <ellipse
             cx="390"

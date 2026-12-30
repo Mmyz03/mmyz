@@ -25,10 +25,7 @@ export function installMagnetism() {
     const target = event.target.closest<HTMLElement>(
       "a[href],button:enabled,select:enabled,.farewell",
     );
-    if (
-      !target ||
-      target.matches(".logo,.volume,.gameChoice,.journeyCard,.board button")
-    )
+    if (!target || target.matches('.logo,.board button,[aria-disabled="true"]'))
       return;
     if (current !== target) {
       reset();
@@ -43,9 +40,9 @@ export function installMagnetism() {
         );
         target.style.setProperty("--entry-x", 50 + 50 * Math.cos(angle) + "%");
         target.style.setProperty("--entry-y", 50 + 50 * Math.sin(angle) + "%");
-        move(event);
         target.classList.add("magneticFill");
       }
+      move(event);
     }
   }
   function move(event: PointerEvent) {
@@ -83,18 +80,20 @@ export function installMagnetism() {
     if (!event.isPrimary) return;
     clearTouch();
     if (
-      event.pointerType !== "touch" ||
+      event.button !== 0 ||
       reduced.matches ||
       !(event.target instanceof Element)
     )
       return;
     origin = event;
-    touchButton = event.target.closest(floating);
+    touchButton =
+      event.pointerType === "touch" ? event.target.closest(floating) : null;
     const control = event.target.closest(
       "a[href],button:enabled,select:enabled,.farewell,main h2",
     );
     if (
       !control ||
+      (event.pointerType === "mouse" && !control.matches("main h2")) ||
       touchButton ||
       control.matches('.logo, [aria-disabled="true"], dialog h2')
     )

@@ -279,7 +279,8 @@ try {
     const dimensions = (item) =>
       item.evaluate((el) => [
         el.closest("dialog").clientWidth,
-        el.getBoundingClientRect().width,
+        // Translated corners differ by float noise below Chrome's 1/64px layout unit.
+        Math.round(el.getBoundingClientRect().width * 64) / 64,
         visualViewport.scale,
       ]);
     const inspect = async (item, title, container, label) => {
@@ -288,9 +289,29 @@ try {
       const src = await item
         .locator("img")
         .evaluateAll((ns) => ns.map((n) => n.src));
+      // Click the already centered card without locator auto-scrolling a moving target.
+      const box = await item.boundingBox();
+      const x = box.x + box.width * 0.35,
+        y = box.y + box.height / 2;
       const top = await container.evaluate((n) => n.scrollTop);
-      await item.click();
+      if (mobile) await p.touchscreen.tap(x, y);
+      else {
+        await p.mouse.move(x, y);
+        if (device === "desktop")
+          assert.ok(
+            await item.evaluate((el) => parseFloat(el.style.translate) < 0),
+            title,
+          );
+        await p.mouse.click(x, y);
+      }
       await detail.waitFor();
+      // The phone press intentionally compresses the cover before release.
+      if (mobile)
+        await p.waitForFunction(
+          (el) => getComputedStyle(el).scale === "none",
+          await item.elementHandle(),
+          { timeout: 1200 },
+        );
       assert.deepEqual(await dimensions(item), initial);
       assert.deepEqual(
         await detail.locator("img").evaluateAll((ns) =>

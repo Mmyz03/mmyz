@@ -603,6 +603,8 @@ try {
   const heading = mobile.locator("#tree h2");
   await heading.scrollIntoViewIfNeeded();
   for (let i = 0; i < 5; i++) await heading.tap();
+  assert.equal(await mobile.locator("dialog[open]").count(), 0);
+  for (let i = 0; i < 5; i++) await mobile.locator("#tree .boughs").tap();
   await signIn(mobile);
   await mobile.getByText("Approve", { exact: true }).tap();
   await mobile.getByText("2 total · 0 pending").waitFor();

@@ -123,6 +123,53 @@ try {
       animations: "disabled",
     });
     await p.setViewportSize({ width, height });
+    if (device === "desktop") {
+      await p.emulateMedia({ reducedMotion: "no-preference" });
+      for (const id of [
+        "about",
+        "projects",
+        "research",
+        "skills",
+        "experience",
+        "play",
+        "tree",
+        "contact",
+      ]) {
+        const heading = p.locator("#" + id + " h2").first();
+        await heading.evaluate((el) =>
+          el.scrollIntoView({ behavior: "instant", block: "center" }),
+        );
+        await heading.hover();
+        assert.equal(await heading.evaluate((el) => el.style.translate), "");
+        await p.mouse.down();
+        await p.waitForFunction(
+          (el) => Number(getComputedStyle(el).scale) < 1,
+          await heading.elementHandle(),
+        );
+        await p.mouse.up();
+        await p.waitForFunction(
+          (el) => getComputedStyle(el).scale === "none",
+          await heading.elementHandle(),
+        );
+        assert.equal(await p.locator("dialog[open]").count(), 0);
+      }
+      for (const control of await p
+        .locator(
+          ".workList button, #research .pill, .network button, .journeyCard, #contact a",
+        )
+        .all()) {
+        await control.evaluate((el) =>
+          el.scrollIntoView({ behavior: "instant", block: "center" }),
+        );
+        await control.hover({ position: { x: 12, y: 12 } });
+        assert.ok(
+          await control.evaluate((el) => parseFloat(el.style.translate) < 0),
+          await control.textContent(),
+        );
+        await p.mouse.move(0, 0);
+        assert.equal(await control.evaluate((el) => el.style.translate), "");
+      }
+    }
     if (device === "mobile") {
       const menu = p.locator(".menuBtn"),
         close = p.locator(".menuClose");

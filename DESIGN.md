@@ -133,3 +133,9 @@ Keep the silhouette preload, image decode and CSS mask in the same anonymous req
 Keep the portrait and hero measured against the small viewport height so browser chrome changes leave framing intact. Native tap rectangles are transparent. Touch presses compress controls, cancel on movement and preserve text selection in prose and fields. Floating buttons retain their blue pulse. The centered farewell keeps its original wording and has no destination.
 
 The Tools disclosure measures each transition once and reverses from the current height. Book navigation goes back to the shelf from the first page and stops at the last. Keep keyboard and swipe directions aligned with taps. The native mode select uses an animated picker where the browser supports base-select and keeps the platform picker elsewhere.
+
+## Task 34 — Desktop and phone interactions
+
+Keep the eight semantic section headings stationary on hover. Mouse and touch presses compress them briefly without activating anything. The five-tap moderation shortcut lives on the tree illustration. Keep gaming covers, book spines and the dashboard magnetic on fine pointers. Keep the board grid and greeting stationary.
+
+Opening Tools reserves the final space once. A single clip and fade reveals the list while visible sections below move by the same distance. During collapse, keep that space until the animation finishes. Reverse the active animations for a second tap. Pause the orbit dash animation during the reveal and restore it at rest. Reduced motion uses the end layout immediately.

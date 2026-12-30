@@ -136,6 +136,16 @@ try {
     const tap = () =>
       p.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
     await tap();
+    const list = p.locator("#toolList");
+    assert.ok(
+      await list.evaluate((el) =>
+        el
+          .getAnimations()
+          .some((a) =>
+            a.effect.getKeyframes().some((k) => k.clipPath && !k.height),
+          ),
+      ),
+    );
     await p.waitForTimeout(150);
     assert.equal(await toggle.getAttribute("aria-expanded"), "true");
     await tap();

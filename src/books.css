@@ -33,7 +33,7 @@
   display: block;
   width: 100%;
   height: 100%;
-  transition: none;
+  transition: translate 0.25s ease-out;
   z-index: 1;
   -webkit-tap-highlight-color: transparent;
 }
@@ -149,7 +149,9 @@ html:has(.reader[open]) nav {
   background: transparent;
 }
 .reader .shut {
-  transition: opacity 0.2s;
+  transition:
+    opacity 0.2s,
+    translate 0.25s ease-out;
   position: absolute;
   right: 1%;
   top: 1%;

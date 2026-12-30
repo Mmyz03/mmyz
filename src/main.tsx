@@ -486,27 +486,60 @@ function Skills() {
   const [previous, setPrevious] = useState<number | null>(null);
   const [expanded, setExpanded] = useState(false);
   const list = useRef<HTMLDivElement>(null);
+  const transition = useRef<Animation[]>([]);
+  function finishToggle() {
+    transition.current.forEach((animation) => animation.cancel());
+    transition.current = [];
+    list.current?.classList.remove("unfolding");
+  }
   function toggleTools() {
-    const box = list.current!;
-    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      // Measure once per tap, including a reversal in mid-transition.
-      const from = box.getBoundingClientRect().height;
-      const to = expanded
-        ? 0
-        : box.firstElementChild!.getBoundingClientRect().height;
-      box.getAnimations().forEach((a) => a.cancel());
-      box.animate([{ height: from + "px" }, { height: to + "px" }], {
-        duration: 400,
-        easing: "cubic-bezier(0.4, 0, 0.2, 1)",
-      });
-    }
     setExpanded(!expanded);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (transition.current.length) {
+      transition.current.forEach((animation) => animation.reverse());
+      return;
+    }
+    // Reserve the full height once. Only the reveal and content offset animate.
+    const box = list.current!;
+    const height = box.firstElementChild!.getBoundingClientRect().height;
+    // Transforming offscreen sections also invalidates their layout in Chrome.
+    const edge = window.innerHeight + (expanded ? height : 0);
+    const visible = Array.from(
+      document.querySelectorAll("#skills ~ *, footer"),
+    ).filter((el) => el.getBoundingClientRect().top < edge);
+    box.classList.add("unfolding");
+    const timing: KeyframeAnimationOptions = {
+      duration: 400,
+      easing: "cubic-bezier(0.4, 0, 0.2, 1)",
+      direction: expanded ? "reverse" : "normal",
+      fill: "both",
+    };
+    const reveal = box.animate(
+      [
+        { clipPath: "inset(0 0 100%)", opacity: 0 },
+        { clipPath: "inset(0 0 0%)", opacity: 1 },
+      ],
+      timing,
+    );
+    const shifts = visible.map((el) =>
+      el.animate(
+        [
+          { transform: "translateY(-" + height + "px)" },
+          { transform: "translateY(0)" },
+        ],
+        timing,
+      ),
+    );
+    transition.current = [reveal, ...shifts];
+    reveal.onfinish = () => {
+      if (transition.current[0] === reveal) finishToggle();
+    };
   }
   useEffect(() => {
     const motion = matchMedia("(prefers-reduced-motion:reduce)");
     const finish = () => {
       setPrevious(null);
-      list.current?.getAnimations().forEach((a) => a.cancel());
+      finishToggle();
     };
     motion.addEventListener("change", finish);
     return () => motion.removeEventListener("change", finish);
@@ -576,11 +609,8 @@ function Skills() {
       </button>
       <div ref={list} id="toolList" inert={!expanded}>
         <div>
-          {skills.map(([label, , ...items], i) => (
-            <p
-              key={label}
-              style={{ transitionDelay: expanded ? 50 + i * 22 + "ms" : "0ms" }}
-            >
+          {skills.map(([label, , ...items]) => (
+            <p key={label}>
               <b>{label}</b> — {items.join(", ")}
             </p>
           ))}
