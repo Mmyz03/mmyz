@@ -2031,3 +2031,7 @@ Keep the Work and Contact navigation labels independent from the on-page heading
 ## Task 27 — Tic-Tac-Toe
 
 Keep board visuals within the deferred Play view. Preserve the 340 ms AI response delay, cancel pending moves on restart or mode switch and derive the win line directly from the engine's winning combination.
+
+## Task 28 — Layout and touch feedback
+
+Keep heading feedback visual and scroll-friendly. Preserve desktop magnetism, touch-only button feedback, keyboard focus and reduced-motion behavior when refining the mobile layout.

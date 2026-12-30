@@ -109,3 +109,7 @@ Use the résumé pill for research, Tic-Tac-Toe and project actions. Keep the fi
 ## Task 27 — Tic-Tac-Toe
 
 The board has a walnut rim, fine brass inlay, recessed squares, champagne-gold crosses and ivory rings. Each mark draws along its own path and settles. Use one line and one synchronized celebration for a win. Motion is finite, with immediate positions and results for reduced motion.
+
+## Task 28 — Layout and touch feedback
+
+The Fun Side uses a 60–80px desktop gap, a proportional tablet gap and 56–72px between stacked games. Align the game controls with the board edges and center its title, turn status and actions. Reserve space for the fixed arrow. Main headings press to 97.6% on touch. Floating controls pulse once in the desktop blue, then return to charcoal.

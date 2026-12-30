@@ -84,3 +84,7 @@ Keep Work and Contact in navigation and curtains. The visible headings are Selec
 ## Task 27 — Tic-Tac-Toe
 
 Keep the existing game.js and ai.js rules, all four game modes, accessible square labels and reduced motion. Test the board via node tests/board.js after building. Keep the collection alongside the game.
+
+## Task 28 — Layout and touch feedback
+
+Run node tests/touch.js after building to check The Fun Side layout, heading taps, touch scrolling and floating controls. Preserve the existing five-tap moderation shortcut and keyboard focus rings.

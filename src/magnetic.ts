@@ -61,11 +61,91 @@ export function installMagnetism() {
       Math.max(-4, Math.min(4, distance * 0.13)) + "px";
     target.style.translate = offset(x) + " " + offset(y);
   }
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  let press: Animation | undefined;
+  let touchButton: Element | null = null;
+
+  function touchStart(event: PointerEvent) {
+    if (!event.isPrimary) return;
+    touchButton = null;
+    if (
+      event.pointerType !== "touch" ||
+      reduced.matches ||
+      !(event.target instanceof Element)
+    )
+      return;
+    touchButton = event.target.closest(floating);
+    const heading = event.target.closest("main h2");
+    if (!heading || heading.closest("dialog")) return;
+    press?.cancel();
+    press = heading.animate([{ scale: "1" }, { scale: ".976" }], {
+      duration: 110,
+      easing: "ease-out",
+      fill: "forwards",
+    });
+  }
+  function release() {
+    const animation = press;
+    if (!animation) return;
+    // Even a quick tap reaches the pressed state before easing back.
+    animation.finished.then(
+      () => {
+        if (press !== animation) return;
+        const heading = (animation.effect as KeyframeEffect).target;
+        animation.cancel();
+        press = undefined;
+        if (!reduced.matches)
+          heading?.animate([{ scale: ".976" }, { scale: "1" }], {
+            duration: 220,
+            easing: "ease-out",
+          });
+      },
+      () => {},
+    );
+  }
+  function clearTouch() {
+    touchButton = null;
+    press?.cancel();
+    press = undefined;
+  }
+  function tap(event: MouseEvent) {
+    const button = touchButton;
+    touchButton = null;
+    if (!button || !event.detail || event.target !== button || reduced.matches)
+      return;
+    // The dialog replaces the hamburger with the close control on the same frame.
+    const visible = button.matches(".menuBtn")
+      ? document.querySelector(".menu[open] .menuClose")
+      : button;
+    if (!visible) return;
+    visible.classList.add("touchFill");
+    const disc = visible.querySelector(".magneticDisc")!;
+    const pulse = disc
+      .getAnimations({ subtree: true })
+      .find((a) => a instanceof CSSAnimation && a.animationName === "tapBlue");
+    const done = () => visible.classList.remove("touchFill");
+    if (!pulse) return done();
+    pulse.currentTime = 0;
+    pulse.finished.then(done, done);
+  }
+  document.addEventListener("pointerdown", touchStart, { passive: true });
+  document.addEventListener("pointerup", release);
+  document.addEventListener("pointercancel", clearTouch);
+  document.addEventListener("click", tap);
+  window.addEventListener("blur", clearTouch);
+  reduced.addEventListener("change", clearTouch);
   document.addEventListener("pointerover", track);
   window.addEventListener("blur", reset);
   motion.addEventListener("change", reset);
   return () => {
     reset();
+    clearTouch();
+    document.removeEventListener("pointerdown", touchStart);
+    document.removeEventListener("pointerup", release);
+    document.removeEventListener("pointercancel", clearTouch);
+    document.removeEventListener("click", tap);
+    window.removeEventListener("blur", clearTouch);
+    reduced.removeEventListener("change", clearTouch);
     document.removeEventListener("pointerover", track);
     window.removeEventListener("blur", reset);
     motion.removeEventListener("change", reset);

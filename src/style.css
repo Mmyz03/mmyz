@@ -259,6 +259,31 @@ html:has(dialog[open]) {
 .menuClose:enabled:hover {
   opacity: 1;
 }
+:is(.menuBtn, .menuClose, .backTop) {
+  -webkit-tap-highlight-color: transparent;
+}
+:is(.menuBtn, .menuClose, .backTop):focus-visible {
+  outline: 2px solid #edcf93;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 5px #201e1c;
+}
+.touchFill .magneticDisc::before {
+  top: 50%;
+  animation: tapBlue 360ms ease-out;
+}
+@keyframes tapBlue {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+  }
+  22%,
+  42% {
+    transform: translate(-50%, -50%) scale(0.52);
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(0.52);
+    opacity: 0;
+  }
+}
 .magneticDisc {
   display: grid;
   place-items: center;
@@ -720,8 +745,8 @@ a.pill:active {
   transform: none;
 }
 .games {
-  grid-template-columns: minmax(300px, 32%) minmax(0, 1fr);
-  gap: 4%;
+  grid-template-columns: clamp(300px, 32%, 390px) minmax(0, 1fr);
+  gap: clamp(60px, 5.25vw, 80px);
 }
 .tools {
   justify-content: space-between;
@@ -865,7 +890,7 @@ nav.compact + .backTop {
 .backTop .magneticDisc {
   box-shadow: 0 3px 12px #0002;
 }
-html:has(dialog[open]) .backTop {
+html:has(dialog[open]) .backTop:not(.touchFill) {
   display: none;
 }
 .reveal {
@@ -937,6 +962,7 @@ nav .logo {
 @media (max-width: 1000px) {
   .games {
     grid-template-columns: 38% minmax(0, 1fr);
+    gap: 5%;
   }
 }
 @media (max-width: 979px) {
@@ -984,7 +1010,7 @@ nav .logo {
   }
   .games {
     margin-inline-end: 0;
-    gap: 48px;
+    gap: clamp(56px, 10vw, 72px);
   }
   .games > div {
     margin-inline-end: var(--arrow-clearance);

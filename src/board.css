@@ -3,7 +3,11 @@
   justify-self: center;
   min-width: 0;
 }
+.ticTacToe h3 {
+  text-align: center;
+}
 .ticTacToe .tools {
+  margin: 18px 0 24px;
   gap: 8px;
   flex-wrap: nowrap;
 }
@@ -264,7 +268,7 @@
 .ticTacToe [role="status"] {
   position: relative;
   text-align: center;
-  margin-top: 26px;
+  margin-top: 24px;
   font-size: 1rem;
   color: #ebd4ac;
   line-height: 1.5;
@@ -304,7 +308,7 @@
 }
 .ticTacToe .actions {
   justify-content: center;
-  margin-top: 14px;
+  margin-top: 16px;
   gap: 10px;
 }
 @media (max-width: 400px) {

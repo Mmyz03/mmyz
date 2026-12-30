@@ -181,3 +181,7 @@ Click or tap the right side of the open book to advance and the left side to go 
 ## Task 27 — Tic-Tac-Toe
 
 Under The Fun Side choose Two players or AI at Easy, Medium or Bihar (Impossible). X starts. Use Tab and Enter or Space, click, or tap to play. Restart clears the board. Run node tests/board.js after the production build to check gameplay and responsive layouts.
+
+## Task 28 — Layout and touch feedback
+
+After npm run build, run node tests/touch.js with Chrome installed. It measures game spacing, exercises touch feedback and scrolling, and saves full-section captures in checks/. Whisper requests use local fixtures.
