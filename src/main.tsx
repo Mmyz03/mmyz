@@ -642,12 +642,9 @@ function Portfolio() {
       </section>
       <SelectedWork />
       <section className="wrap split" id="research">
-        <Out
-          className="paperPreview"
-          url={researchPdf}
-          label="Open I-HEART research paper (PDF)"
-        >
+        <div className="paperPreview">
           <img
+            draggable={false}
             loading="lazy"
             decoding="async"
             fetchPriority="low"
@@ -679,7 +676,7 @@ function Portfolio() {
             }
             alt="First page of the I-HEART paper"
           />
-        </Out>
+        </div>
         <div>
           <h2>
             <SectionTitle section="research" />

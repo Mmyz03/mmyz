@@ -183,7 +183,7 @@ try {
   await checkTools(p, "desktop");
   for (const id of ["about", "projects", "skills", "contact", "research"]) {
     await p.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
-    await p.locator('nav [href="#' + id + '"]').click();
+    await p.locator('nav:not(.pastHero) [href="#' + id + '"]').click();
     await p.waitForFunction((id) => location.hash === "#" + id, id);
     assert.ok(
       (
@@ -210,6 +210,50 @@ try {
   const tilt = await transform();
   assert.match(tilt, /matrix3d/);
   assert.ok((await paper.boundingBox()).width > box.width * 1.03);
+  async function checkPreviewPress(page, press) {
+    const preview = page.locator(".paperPreview");
+    assert.equal(await page.locator("#research a").count(), 1);
+    const location = () =>
+      page.evaluate(() => [
+        window.location.href,
+        performance.timeOrigin,
+        scrollY,
+      ]);
+    const before = await location();
+    let opened = false;
+    const onPopup = () => {
+      opened = true;
+    };
+    page.on("popup", onPopup);
+    await press();
+    await page.waitForFunction(
+      () =>
+        Number(
+          getComputedStyle(document.querySelector(".paperPreview")).scale,
+        ) < 1,
+      null,
+      { timeout: 2000 },
+    );
+    await page.waitForFunction(
+      () =>
+        getComputedStyle(document.querySelector(".paperPreview")).scale ===
+        "none",
+      null,
+      { timeout: 2000 },
+    );
+    page.off("popup", onPopup);
+    assert.equal(opened, false);
+    assert.deepEqual(await location(), before);
+    assert.equal(
+      await preview.evaluate(
+        (el) => getComputedStyle(el).webkitTapHighlightColor,
+      ),
+      "rgba(0, 0, 0, 0)",
+    );
+  }
+  await checkPreviewPress(p, () =>
+    p.mouse.click(box.x + box.width * 0.77, box.y + box.height * 0.25),
+  );
   await p.screenshot({ path: "checks/task08-research.png" });
   await p.mouse.move(box.x + box.width * 0.25, box.y + box.height * 0.74);
   await p.waitForTimeout(430);
@@ -522,15 +566,15 @@ try {
   await phone.locator("#research img").evaluate((el) => el.decode());
   await phone.waitForTimeout(350);
   await phone.emulateMedia({ reducedMotion: "no-preference" });
-  const previewLink = phone.locator(".paperPreview");
+  const previewImage = phone.locator(".paperPreview");
   const paperHref = await phone
     .locator("#research .actions a")
     .getAttribute("href");
-  assert.equal(await previewLink.getAttribute("href"), paperHref);
-  await previewLink.evaluate((el) =>
+
+  await previewImage.evaluate((el) =>
     el.scrollIntoView({ block: "center", behavior: "instant" }),
   );
-  const rect = await previewLink.boundingBox();
+  const rect = await previewImage.boundingBox();
   const point = { x: rect.x + rect.width / 2, y: rect.y + rect.height / 2 };
   const session = await phone.context().newCDPSession(phone);
   const touch = (type, touchPoints) =>
@@ -553,9 +597,14 @@ try {
       "none",
   );
   assert.equal(popups, 0);
+  await phone.waitForTimeout(400);
+  await checkPreviewPress(phone, () =>
+    phone.touchscreen.tap(point.x, point.y - 90),
+  );
+  assert.equal(popups, 0);
   const [paperTab] = await Promise.all([
     phone.waitForEvent("popup"),
-    phone.locator("#research img").tap(),
+    phone.locator("#research .actions a").tap(),
   ]);
   await paperTab.waitForURL(new URL(paperHref, phone.url()).href, {
     waitUntil: "commit",

@@ -329,3 +329,7 @@ Removed the credits disclosure and its spacing. Retained the publisher notices w
 ## Task 38 - Past Adventures closing line
 
 Centered the italic closing line between champagne rules above the invitation. Verified the fade, reduced motion, desktop, tablet and mobile layouts, production build, lint and Node tests.
+
+## Task 39 - Research preview feedback
+
+Supersedes Task 36. The image uses the heading press animation on mouse and touch, with the existing desktop tilt. Only View Research Paper opens the PDF. Chrome checks verified press and release, unchanged URL, page lifetime and scroll position, no preview popup, and PDF access from the button. Build, lint, Node, refinements, touch and phone checks passed.

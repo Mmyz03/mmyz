@@ -25,10 +25,7 @@ export function installMagnetism() {
     const target = event.target.closest<HTMLElement>(
       "a[href],button:enabled,select:enabled,.farewell",
     );
-    if (
-      !target ||
-      target.matches('.logo,.paperPreview,.board button,[aria-disabled="true"]')
-    )
+    if (!target || target.matches('.logo,.board button,[aria-disabled="true"]'))
       return;
     if (current !== target) {
       reset();
@@ -92,11 +89,12 @@ export function installMagnetism() {
     touchButton =
       event.pointerType === "touch" ? event.target.closest(floating) : null;
     const control = event.target.closest(
-      "a[href],button:enabled,select:enabled,.farewell,main h2",
+      "a[href],button:enabled,select:enabled,.farewell,main h2,.paperPreview",
     );
     if (
       !control ||
-      (event.pointerType === "mouse" && !control.matches("main h2")) ||
+      (event.pointerType === "mouse" &&
+        !control.matches("main h2,.paperPreview")) ||
       touchButton ||
       control.matches('.logo, [aria-disabled="true"], dialog h2')
     )

@@ -7,6 +7,7 @@ button,
 select,
 .farewell,
 main h2,
+.paperPreview,
 [role="button"] {
   -webkit-user-select: none;
   user-select: none;
@@ -605,9 +606,6 @@ a.pill:active {
 .paperPreview {
   width: 74%;
   margin: auto;
-}
-.paperPreview:hover {
-  opacity: 1;
 }
 #research img {
   display: block;
