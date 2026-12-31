@@ -6,8 +6,8 @@ const { headers } = JSON.parse(
 );
 export default defineConfig(({ mode }) => {
   Object.assign(process.env, loadEnv(mode, process.cwd(), ""));
-  const base = new URL(process.env.SITE_URL || "https://mmyz.vercel.app")
-    .origin;
+  // Public metadata must stay independent of the Whisper API origin.
+  const base = "https://mmyz03.vercel.app";
   const files = {
     "/robots.txt": "User-agent: *\nAllow: /\nSitemap: " + base + "/sitemap.xml",
     "/sitemap.xml":
@@ -15,11 +15,10 @@ export default defineConfig(({ mode }) => {
       base +
       "/</loc></url></urlset>",
   };
-  // A new-tab PDF navigation also advertises text/html. Let Vite serve
-  // the actual public documents before applying our custom 404.
+  // Direct document and image navigations can also advertise text/html.
   const documents = new Set(
     readdirSync("public")
-      .filter((name) => name.endsWith(".pdf"))
+      .filter((name) => /\.(pdf|jpg|png|svg)$/i.test(name))
       .map((name) => "/" + encodeURIComponent(name)),
   );
   function setup(server) {

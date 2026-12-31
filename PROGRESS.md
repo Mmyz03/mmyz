@@ -333,3 +333,7 @@ Centered the italic closing line between champagne rules above the invitation. V
 ## Task 39 - Research preview feedback
 
 Supersedes Task 36. The image uses the heading press animation on mouse and touch, with the existing desktop tilt. Only View Research Paper opens the PDF. Chrome checks verified press and release, unchanged URL, page lifetime and scroll position, no preview popup, and PDF access from the button. Build, lint, Node, refinements, touch and phone checks passed.
+
+## Task 42 - Social card and favicon
+
+The owner-supplied illustration (66d12667) is a 1200 x 630 JPEG with charcoal side padding. Open Graph and Twitter metadata use the approved public origin independently of Whisper Tree. Added a gold M vector icon and 32px and 180px PNG variants. Verified static metadata and direct asset responses with scripts disabled on desktop and mobile Chrome. Build, lint, Node, browser and phone checks passed. Live crawler previews require deployment.

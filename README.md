@@ -82,7 +82,7 @@ git check-ignore .env.local
 notepad.exe .env.local
 ~~~
 
-3. In the editor, fill UPSTASH_REDIS_REST_URL and UPSTASH_REDIS_REST_TOKEN. Keep the generated RATE_SECRET and ADMIN_SESSION_SECRET (independent 32-byte random values), ADMIN_PASSWORD_HASH (salted scrypt) and SITE_URL (exact canonical HTTPS origin, provisionally https://mmyz.vercel.app). Save and close. Keep all secrets private and outside Git, screenshots, logs, chat and VITE_ variables. The site URL is public. Rotating the hash or session secret invalidates existing sessions.
+3. In the editor, fill UPSTASH_REDIS_REST_URL and UPSTASH_REDIS_REST_TOKEN. Keep the generated RATE_SECRET and ADMIN_SESSION_SECRET (independent 32-byte random values), ADMIN_PASSWORD_HASH (salted scrypt) and SITE_URL (exact canonical HTTPS origin, https://mmyz03.vercel.app for production). Save and close. Keep all secrets private and outside Git, screenshots, logs, chat and VITE_ variables. The site URL is public. Rotating the hash or session secret invalidates existing sessions.
 4. Restart the local process with npm.cmd run dev -- --host 127.0.0.1 --port 5174 --strictPort and open http://127.0.0.1:5174/. Missing Redis or rate settings disable tree requests. Missing admin credentials disable administrator access.
 
 ### Moderation and hosted verification
@@ -121,7 +121,7 @@ git push -u origin HEAD:main
 
 1. Use Add New → Project and import Mmyz03/mmyz as a **new** project named mmyz. Leave mayiz and its domains unchanged. Use the repository root, production branch main, Vite, npm ci, npm run build and dist. The Node function is api/whisper.js. Keep server code outside public and dist. No catch-all SPA rewrite is needed.
 2. Before deploying add all six settings under Settings → Environment Variables for Production. Mark the token, password hash and both secrets sensitive. Keep preview credentials separate. Do not reuse a production database for unrelated previews.
-3. Deploy only after approval. Check Settings → Domains for actual availability of mmyz.vercel.app. If the final address differs, update SITE_URL, redeploy and check the canonical URL, robots.txt, sitemap.xml, Open Graph URL and share.jpg. Use the exact production origin to submit notes.
+3. Deploy only after approval. Check that the production domain and Whisper SITE_URL match https://mmyz03.vercel.app. Public metadata, robots.txt and sitemap.xml use the public origin in vite.config.js independently of the API configuration. Use the exact production origin to submit notes.
 4. Check the homepage, both PDF viewers and their native download controls, share image, favicon, assets and a missing URL. Confirm the missing URL returns HTTP 404 and the designed 404.html. Verify CSP, referrer policy, permissions policy, frame denial, nosniff and PDF noindex headers. Verify the [Vercel client address header](https://vercel.com/docs/headers/request-headers) is available. Repeat the two-browser storage and moderation checks below the setup steps. Monitor provider errors and run mobile Lighthouse again.
 
 ## Work
@@ -134,7 +134,9 @@ The assessment, collection and FixIt captures come from existing local interface
 
 ## Maintenance
 
-Content lives in src/data.ts and SEO metadata in index.html. Keep the masked WebP files aligned with public/silhouette.svg. Replace the research PDF and paper.webp together. Use a reviewed public résumé without a private phone number. heart.webp and aura.webp are authentic local captures. Project visual metadata lives in src/work.ts. The four supplied images use lossless WebP in public/ with 768px variants for the three larger files. share.jpg is 1200 × 630. The system cursor and magnetic buttons are independent of particle input.
+The approved social card is public/mayiz-portrait-gold.jpg (1200 × 630). Use a new filename for future artwork and update both image tags in index.html. Keep the 32px and 180px PNG icons in sync with public/mayiz-m.svg.
+
+Content lives in src/data.ts and SEO metadata in index.html. Keep the masked WebP files aligned with public/silhouette.svg. Replace the research PDF and paper.webp together. Use a reviewed public résumé without a private phone number. heart.webp and aura.webp are authentic local captures. Project visual metadata lives in src/work.ts. The four supplied images use lossless WebP in public/ with 768px variants for the three larger files. The system cursor and magnetic buttons are independent of particle input.
 
 ### Visual regression checks
 
