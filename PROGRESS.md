@@ -311,3 +311,9 @@ The former height animation, moving SVG dashes and transforming offscreen sectio
 At a 390 × 844 viewport with 4× Chrome CPU throttling, repeated toggles dropped from 25–26 layout passes to 2–3. Enabling motion immediately before the first toggle still produced 24 passes. With initial motion settled, six toggles at the Wi-Fi URL measured 60 FPS, two passes each and zero scroll displacement. These measurements are laptop emulation. A physical Android retest remains necessary.
 
 Production build, ESLint, Node tests, isolated Whisper integration and all 11 Chrome suites passed. The gaming test uses direct pointer coordinates to avoid automation scrolling moving targets and checks dimensions after the phone press releases. Verified the LAN preview returned the exact rebuilt HTML, script and portrait. No push or deployment.
+
+## Task 35 - Gaming collection
+
+Moved the Pokémon shelf between Current Rotation and Past Adventures. Detail panels omit release years and play status. Regional cards retain platform and year. The VALORANT card and detail panel share the new lossless artwork. Updated the browser checks for shelf order, cover mapping and detail labels.
+
+Production build, ESLint, both Node tests and all 11 Chrome suites passed. Verified desktop, tablet and emulated mobile collection views and checked both preview servers.

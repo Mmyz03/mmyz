@@ -136,7 +136,7 @@ try {
         await checkWidth(".gamingProfile");
         await p.locator(".detail .caseBar button").click();
         await p.locator(".detail").waitFor({ state: "detached" });
-        await choices.nth(26).click();
+        await choices.nth(4).click();
         await checkWidth(".regions");
         await p.locator(".regions .gameChoice").last().click();
         await checkWidth(".detail");
@@ -196,6 +196,7 @@ try {
       "VALORANT",
       "Clash of Clans",
       "Battlegrounds Mobile India (BGMI)",
+      "Pokémon",
       "Red Dead Redemption 2",
       "Sekiro: Shadows Die Twice",
       "Elden Ring",
@@ -218,7 +219,6 @@ try {
       "Raft",
       "Bully",
       "Getting Over It with Bennett Foddy",
-      "Pokémon",
       "Pokémon FireRed Version",
       "Pokémon LeafGreen Version",
       "Pokémon HeartGold Version",
@@ -255,7 +255,7 @@ try {
     );
     assert.deepEqual(
       await panel.locator(".collectionHeading > span").allTextContents(),
-      ["4 games", "22 games", "1 collection"],
+      ["4 games", "1 collection", "22 games"],
     );
     if (device !== "desktop") assert.equal(regionsLoaded, false);
     const center = async (item) => {
@@ -326,6 +326,10 @@ try {
         title,
       );
       assert.equal(await detail.locator("h2").innerText(), title);
+      assert.doesNotMatch(
+        (await detail.locator(".detailBody small").allTextContents()).join(" "),
+        /\b(?:19|20)\d{2}\b|Currently Playing|Completed|Personal Favourite/,
+      );
       if (label) {
         await p.waitForTimeout(450);
         await shot(label);
@@ -400,6 +404,7 @@ try {
       "valorant",
       "clans",
       "bgmi",
+      "pokemon",
       "reddeadredemption2",
       "sekiro",
       "elden-ring",
@@ -422,7 +427,6 @@ try {
       "raft",
       "bully",
       "getting-over-it",
-      "pokemon",
       "firered",
       "leafgreen",
       "heartgold",
@@ -463,7 +467,7 @@ try {
     };
     assert.deepEqual(
       await panel.locator(".collectionHeading h3").allTextContents(),
-      ["Current Rotation", "Past Adventures", "Where It All Began"],
+      ["Current Rotation", "Where It All Began", "Past Adventures"],
     );
     assert.equal(
       await main
@@ -472,7 +476,7 @@ try {
       0,
     );
     assert.match(
-      await main.last().innerText(),
+      await main.nth(4).innerText(),
       /A journey that began in my childhood and never truly ended\./,
     );
     assert.match(
@@ -483,37 +487,37 @@ try {
     if (device !== "desktop") assert.ok(covers.size < 27);
     await center(main.nth(1));
     await shot("playing");
-    for (let i = 4; i < 26; i += device === "desktop" ? 3 : 2) {
+    for (let i = 5; i < 27; i += device === "desktop" ? 3 : 2) {
       await center(main.nth(i));
       await shot("row" + i);
     }
     for (const [i, label] of [
-      [4, "completed"],
-      [6, "elden"],
-      [10, "last"],
-      [26, "special"],
+      [5, "completed"],
+      [7, "elden"],
+      [11, "last"],
+      [4, "special"],
     ]) {
       await center(main.nth(i));
       await shot(label);
     }
     for (let i = 0; i < 27; i++) {
-      if (i === 26) continue;
-      if (device === "desktop" || i <= 4 || i === 25)
+      if (i === 4) continue;
+      if (device === "desktop" || i <= 5 || i === 26)
         await inspect(
           main.nth(i),
           expected[i],
           panel,
-          ["genshin", "valorant", "clans", "bgmi", "red"][i] ??
-            (i === 25 ? "remark" : null),
+          ["genshin", "valorant", "clans", "bgmi", null, "red"][i] ??
+            (i === 26 ? "remark" : null),
         );
     }
-    await center(main.nth(26));
+    await center(main.nth(4));
     const mainY = await panel.evaluate((n) => n.scrollTop);
-    const folderSize = await dimensions(main.nth(26));
-    await main.nth(26).press("Enter");
+    const folderSize = await dimensions(main.nth(4));
+    await main.nth(4).press("Enter");
     const regions = p.locator(".regions");
     await regions.waitFor();
-    assert.deepEqual(await dimensions(main.nth(26)), folderSize);
+    assert.deepEqual(await dimensions(main.nth(4)), folderSize);
     await p.waitForTimeout(450);
     assert.ok(regionsLoaded);
     await checkImages(regional, 27);
@@ -555,7 +559,7 @@ try {
     await p.keyboard.press("Escape");
     await regions.waitFor({ state: "detached" });
     assert.equal(await panel.evaluate((n) => n.scrollTop), mainY);
-    assert.ok(await main.nth(26).evaluate((n) => n === document.activeElement));
+    assert.ok(await main.nth(4).evaluate((n) => n === document.activeElement));
     await panel
       .locator(".gameArt img")
       .evaluateAll((nodes) => Promise.all(nodes.map((n) => n.decode())));

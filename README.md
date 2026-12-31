@@ -150,7 +150,7 @@ At desktop widths the hero header shows About, Work, Research, Tools, The Fun Si
 
 The Beyond Code & Reality card in The Fun Side loads a separate full-screen collection when opened. The three shelves use owner-confirmed data and calculate their own counts. See GAMES.md for display order, public gaming profiles and artwork permissions. Gaming IDs use the Clipboard API on HTTPS and localhost. If unavailable, the button tries to copy the selected ID within the modal. Browser restrictions can require manual selection. Recommend a Game uses #tree and the existing moderated form. Run node tests/journey.js against the production build on port 4194. It intercepts all Whisper requests.
 
-The owner supplied the gaming setup (upload 73466a25). Both dashboard and banner use the same lossless 1671 × 941 WebP in public/journey.webp. The gallery groups are Current Rotation, Past Adventures and Where It All Began. The dashboard keeps its original subtitle.
+The owner supplied the gaming setup (upload 73466a25). Both dashboard and banner use the same lossless 1671 × 941 WebP in public/journey.webp. The gallery groups are Current Rotation, Where It All Began (Pokémon) and Past Adventures. The dashboard keeps its original subtitle.
 
 #### Updating the archive
 

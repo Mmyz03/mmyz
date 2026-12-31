@@ -1994,7 +1994,7 @@ This supersedes the Task 15 shelf order. Currently Playing has four profiles inc
 
 ## Task 18 — Beyond Code & Reality
 
-Task 18 supersedes the previous collection and shelf names. Keep “A collection of worlds I have explored.” under Beyond Code & Reality. Current Rotation holds the four public profiles, Past Adventures the 22 completed titles and Where It All Began the Pokémon collection. The closing invitation points to Current Rotation. Both Pokémon views use “A journey that began in my childhood and never truly ended.”
+Task 18 supersedes the previous collection and shelf names. Keep “A collection of worlds I have explored.” under Beyond Code & Reality. Current Rotation holds the four public profiles, Where It All Began the Pokémon collection and Past Adventures the 22 completed titles. The closing invitation points to Current Rotation. Both Pokémon views use “A journey that began in my childhood and never truly ended.”
 
 ## Task 19 — Navigation, layout and transitions
 

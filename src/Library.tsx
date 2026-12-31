@@ -84,18 +84,11 @@ function Status({ entry }: { entry: Game | typeof special }) {
         {summary}
       </small>
     );
-  if ("region" in entry)
-    return (
-      <small>
-        {entry.platform} · {entry.year}
-      </small>
-    );
-  return (
+  return "region" in entry ? (
     <small>
-      {entry.status === "Currently Playing" ? "● " : "✓ "}
-      {entry.status}
+      {entry.platform} · {entry.year}
     </small>
-  );
+  ) : null;
 }
 export const Shelf = memo(function Shelf({
   title,
@@ -291,13 +284,7 @@ export function Detail({ game }: { game: Game }) {
               : game.genre}
           </small>
           <h2 id="gameName">{game.title}</h2>
-          {"region" in game ? (
-            <Status entry={game} />
-          ) : (
-            <small>
-              {game.year} · <Status entry={game} />
-            </small>
-          )}
+          {"region" in game && <small>{game.platform}</small>}
           <p>{game.description}</p>
           {"profile" in game && game.profile && (
             <GamingProfile profile={game.profile} />

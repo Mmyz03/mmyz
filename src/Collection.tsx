@@ -10,8 +10,8 @@ export default function Collection() {
   return (
     <div className="wrap journeyBody">
       <Shelf title="Current Rotation" entries={playing} />
-      <Shelf title="Past Adventures" entries={completedGames} />
       <Shelf title="Where It All Began" entries={favourites} />
+      <Shelf title="Past Adventures" entries={completedGames} />
       {state?.regions ? (
         <Suspense fallback={<p role="status">Opening Pokémon…</p>}>
           <Regions game={state.game} />
