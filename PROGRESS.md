@@ -337,3 +337,7 @@ Supersedes Task 36. The image uses the heading press animation on mouse and touc
 ## Task 42 - Social card and favicon
 
 The owner-supplied illustration (66d12667) is a 1200 x 630 JPEG with charcoal side padding. Open Graph and Twitter metadata use the approved public origin independently of Whisper Tree. Added a gold M vector icon and 32px and 180px PNG variants. Verified static metadata and direct asset responses with scripts disabled on desktop and mobile Chrome. Build, lint, Node, browser and phone checks passed. Live crawler previews require deployment.
+
+## Task 43 - WhatsApp preview comparison
+
+Both live sites served 1200 x 630 images with HTTP 200 and no redirects under browser and WhatsApp user agents. No definitive reason for the different card layouts was observable. Matched the reference PNG format and canonical URL style, added og:site_name and kept the prior JPEG for cached links. The new image is 116,545 bytes. Verified production build, Node tests, simulated WhatsApp requests and script-disabled desktop and mobile Chrome locally. Real card selection remains unverified.

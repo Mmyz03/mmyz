@@ -134,7 +134,7 @@ The assessment, collection and FixIt captures come from existing local interface
 
 ## Maintenance
 
-The approved social card is public/mayiz-portrait-gold.jpg (1200 × 630). Use a new filename for future artwork and update both image tags in index.html. Keep the 32px and 180px PNG icons in sync with public/mayiz-m.svg.
+The approved social card is public/mayiz-social-landscape.png (1200 × 630). Retain mayiz-portrait-gold.jpg for cached links. Use a new filename for future artwork and update both image tags in index.html. Keep the 32px and 180px PNG icons in sync with public/mayiz-m.svg.
 
 Content lives in src/data.ts and SEO metadata in index.html. Keep the masked WebP files aligned with public/silhouette.svg. Replace the research PDF and paper.webp together. Use a reviewed public résumé without a private phone number. heart.webp and aura.webp are authentic local captures. Project visual metadata lives in src/work.ts. The four supplied images use lossless WebP in public/ with 768px variants for the three larger files. The system cursor and magnetic buttons are independent of particle input.
 
