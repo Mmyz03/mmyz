@@ -335,6 +335,15 @@ try {
         await shot(label);
         await audit(".detail");
       }
+      if (label === "valorant")
+        assert.match(await detail.innerText(), /Riot Games does not endorse/);
+      if (label === "clans")
+        assert.match(
+          await detail.innerText(),
+          /Supercell.s Fan Content Policy/,
+        );
+      if (label === "red")
+        assert.match(await detail.innerText(), /Take-Two Interactive/);
       if (label === "bgmi") {
         assert.equal(
           await detail.locator(".rank").textContent(),
@@ -483,6 +492,8 @@ try {
       await panel.locator(".invitation").innerText(),
       /Current Rotation/,
     );
+    assert.equal(await panel.locator("details").count(), 0);
+    assert.equal(await panel.locator(".shelf + .invitation").count(), 1);
     await checkImages(main, 0);
     if (device !== "desktop") assert.ok(covers.size < 27);
     await center(main.nth(1));

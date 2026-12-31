@@ -292,7 +292,7 @@ export function Detail({ game }: { game: Game }) {
           {"remark" in game && game.remark && (
             <p className="gameRemark">{game.remark}</p>
           )}
-          {game.art?.credit && <small>Artwork © {game.art.credit}</small>}
+          {game.art?.credit && <small>{game.art.credit}</small>}
         </div>
       </div>
     </Layer>

@@ -1,3 +1,6 @@
+const rockstarNotice =
+  "Rockstar Games covers © Take-Two Interactive. This personal archive is unofficial.";
+
 export type Profile = {
   name: string;
   label: string;
@@ -58,7 +61,11 @@ export const playing: Game[] = [
       "Two teams of five take turns attacking and defending sites. Each agent brings a different way to gather information, block sightlines or open a route for teammates.",
     profile: { name: "Muzansama", label: "Riot ID", id: "Muzansama#911" },
     status: "Currently Playing",
-    art: { file: "/games/valorant.webp", credit: "Riot Games" },
+    art: {
+      file: "/games/valorant.webp",
+      credit:
+        "Beyond Code & Reality was created under Riot Games’ “Legal Jibber Jabber” policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project.",
+    },
   },
   {
     title: "Clash of Clans",
@@ -68,7 +75,11 @@ export const playing: Game[] = [
       "Build a village, protect its resources and train an army. Join a clan to coordinate attacks against rival villages.",
     profile: { name: "MMYZ", label: "Player Tag", id: "#9YJY2PLLP" },
     status: "Currently Playing",
-    art: { file: "/games/clans.webp", credit: "Supercell" },
+    art: {
+      file: "/games/clans.webp",
+      credit:
+        "Clash of Clans — This material is unofficial and is not endorsed by Supercell. For more information see Supercell’s Fan Content Policy at www.supercell.com/fan-content-policy.",
+    },
   },
   {
     title: "Battlegrounds Mobile India (BGMI)",
@@ -97,7 +108,7 @@ export const completedGames: Game[] = [
     description:
       "Arthur Morgan rides with the Van der Linde gang as the American frontier changes around them. Between heists, the open country leaves room for hunting, chance encounters and evenings at camp.",
     status: "Completed",
-    art: { file: "/games/reddeadredemption2.webp", credit: "Rockstar Games" },
+    art: { file: "/games/reddeadredemption2.webp", credit: rockstarNotice },
   },
   {
     title: "Sekiro: Shadows Die Twice",
@@ -133,7 +144,7 @@ export const completedGames: Game[] = [
     description:
       "Three criminals with very different lives plan heists across Los Santos and Blaine County. Switching perspectives lets you play different roles in the same operation.",
     status: "Completed",
-    art: { file: "/games/V.webp", credit: "Rockstar Games" },
+    art: { file: "/games/V.webp", credit: rockstarNotice },
   },
   {
     title: "Detroit: Become Human",
@@ -277,7 +288,7 @@ export const completedGames: Game[] = [
     description:
       "Jimmy Hopkins arrives at Bullworth Academy and gets caught in rivalries between student groups. Classes, errands and mischief fill the school day.",
     status: "Completed",
-    art: { file: "/games/bully.webp", credit: "Rockstar Games" },
+    art: { file: "/games/bully.webp", credit: rockstarNotice },
   },
   {
     title: "Getting Over It with Bennett Foddy",

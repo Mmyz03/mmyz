@@ -19,23 +19,6 @@ export default function Collection() {
       ) : game ? (
         <Detail game={game} />
       ) : null}
-      <details className="credits">
-        <summary>Artwork credits</summary>
-        <p>
-          Beyond Code &amp; Reality was created under Riot Games’ “Legal Jibber
-          Jabber” policy using assets owned by Riot Games. Riot Games does not
-          endorse or sponsor this project.
-        </p>
-        <p>
-          Clash of Clans — This material is unofficial and is not endorsed by
-          Supercell. For more information see Supercell’s Fan Content Policy at
-          www.supercell.com/fan-content-policy.
-        </p>
-        <p>
-          Rockstar Games covers © Take-Two Interactive. This personal archive is
-          unofficial.
-        </p>
-      </details>
       <div className="invitation">
         <div>
           <h3>Hop on, let's play together.</h3>

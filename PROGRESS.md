@@ -321,3 +321,7 @@ Production build, ESLint, both Node tests and all 11 Chrome suites passed. Verif
 ## Task 36 - Research paper preview
 
 The preview and button share the original PDF link. The preview uses native link activation, the existing touch press animation and the original desktop tilt. Chrome verified scrolling without opening a tab, one PDF tab on tap and layout checks across 17 viewport sizes. Build, lint, Node, browser, phone and refinements checks passed.
+
+## Task 37 - Gaming publisher notices
+
+Removed the credits disclosure and its spacing. Retained the publisher notices within the relevant game details. Build, lint, both Node tests and desktop, tablet and mobile Chrome collection checks passed.

@@ -74,8 +74,7 @@
 }
 .gameChoice small,
 .gameLayer small,
-.rank,
-.credits {
+.rank {
   color: #e7caab;
   font-size: 15px;
   line-height: 1.4;
@@ -132,19 +131,14 @@ dialog.detail {
   margin: 9px 0;
 }
 .detailBody p,
-.personal p,
-.credits p {
+.personal p {
   margin: 16px 0;
 }
-.personal,
-.credits {
+.personal {
   max-width: 69ch;
 }
 .personal h2 {
   font-size: clamp(34px, 4vw, 56px);
-}
-.credits {
-  margin-top: 44px;
 }
 .regions .covers {
   grid-template-columns: repeat(4, minmax(0, 1fr));
