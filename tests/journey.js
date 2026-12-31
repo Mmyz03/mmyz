@@ -493,7 +493,12 @@ try {
       /Current Rotation/,
     );
     assert.equal(await panel.locator("details").count(), 0);
-    assert.equal(await panel.locator(".shelf + .invitation").count(), 1);
+    const closing = panel.locator(".shelf + .adventureClosing");
+    assert.equal((await closing.innerText()).trim(), "To be continued\u2026");
+    assert.equal(
+      await closing.evaluate((el) => getComputedStyle(el).opacity),
+      device === "tablet" ? "1" : "0",
+    );
     await checkImages(main, 0);
     if (device !== "desktop") assert.ok(covers.size < 27);
     await center(main.nth(1));
@@ -596,6 +601,11 @@ try {
       "Hop on, let's play together.",
       "Have a game in mind?",
     ]);
+    await panel.locator(".adventureClosing.revealed").waitFor();
+    assert.equal(
+      await closing.evaluate((el) => getComputedStyle(el).opacity),
+      "1",
+    );
     await shot("invitation");
     assert.equal(await panel.locator(".setupScene.lit").count(), 0);
     assert.equal(await p.evaluate(() => scrollY), y);

@@ -14,7 +14,7 @@ Rights remain with the respective owners. No publication licenses were verified.
 
 The owner supplied both Task 17 replacements. BGMI (512 × 512, 45,868 bytes) replaces the PUBG Mobile card. The lightning Pikachu illustration (599 × 599, 56,580 bytes) replaces only the collection image. Both retain their full frame and dimensions.
 
-Publisher notices appear in small text inside the relevant game details for VALORANT, Clash of Clans and the three Rockstar titles. The closing invitation follows Past Adventures directly.
+Publisher notices appear in small text inside the relevant game details for VALORANT, Clash of Clans and the three Rockstar titles. Past Adventures ends with the centered italic line “To be continued…” above the invitation. It fades in once and stays visible with reduced motion.
 
 ## Public profiles
 

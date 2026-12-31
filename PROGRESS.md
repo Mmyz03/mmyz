@@ -325,3 +325,7 @@ The preview and button share the original PDF link. The preview uses native link
 ## Task 37 - Gaming publisher notices
 
 Removed the credits disclosure and its spacing. Retained the publisher notices within the relevant game details. Build, lint, both Node tests and desktop, tablet and mobile Chrome collection checks passed.
+
+## Task 38 - Past Adventures closing line
+
+Centered the italic closing line between champagne rules above the invitation. Verified the fade, reduced motion, desktop, tablet and mobile layouts, production build, lint and Node tests.

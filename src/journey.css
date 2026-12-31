@@ -78,10 +78,32 @@
   margin-top: 10px;
   color: #ded4c8;
 }
-.invitation {
-  margin-top: clamp(40px, 6vw, 88px);
-  padding-top: clamp(36px, 5vw, 72px);
-  border-top: 1px solid #fff3;
+.adventureClosing {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2vw, 24px);
+  max-width: 36rem;
+  margin: clamp(40px, 6vw, 88px) auto clamp(36px, 5vw, 72px);
+  color: #e7caab;
+  font-size: clamp(20px, 2vw, 28px);
+  font-style: italic;
+}
+.adventureClosing::before,
+.adventureClosing::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.55;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .adventureClosing {
+    opacity: 0;
+    transition: opacity 650ms ease-out;
+  }
+  .adventureClosing.revealed {
+    opacity: 1;
+  }
 }
 .invitation .pill {
   white-space: nowrap;

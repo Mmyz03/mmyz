@@ -4,6 +4,18 @@ import { navigateSection } from "./sections";
 import { Shelf, Detail, useJourneyState } from "./Library";
 import "./library.css";
 const Regions = lazy(() => import("./Regions"));
+
+function revealClosingLine(line: HTMLParagraphElement | null) {
+  if (!line) return;
+  const observer = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    line.classList.add("revealed");
+    observer.disconnect();
+  });
+  observer.observe(line);
+  return () => observer.disconnect();
+}
+
 export default function Collection() {
   const state = useJourneyState();
   const game = mainGames.find((g) => g.title === state?.game);
@@ -19,6 +31,9 @@ export default function Collection() {
       ) : game ? (
         <Detail game={game} />
       ) : null}
+      <p className="adventureClosing" ref={revealClosingLine}>
+        To be continued…
+      </p>
       <div className="invitation">
         <div>
           <h3>Hop on, let's play together.</h3>
