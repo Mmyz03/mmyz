@@ -602,13 +602,20 @@ a.pill:active {
 #research {
   align-items: center;
 }
-#research img {
+.paperPreview {
   width: 74%;
+  margin: auto;
+}
+.paperPreview:hover {
+  opacity: 1;
+}
+#research img {
+  display: block;
+  width: 100%;
   aspect-ratio: auto 743 / 1052;
   transform: perspective(1100px) rotateX(0deg) rotateY(0deg) rotate(-4deg)
     scale(1);
   transition: transform 0.32s cubic-bezier(0.22, 0.65, 0.32, 1);
-  margin: auto;
   box-shadow: 12px 20px 32px #0006;
 }
 .network {
@@ -1015,7 +1022,7 @@ nav .logo {
   .split h2 {
     margin: 0;
   }
-  #research img {
+  .paperPreview {
     width: min(60%, 250px);
     margin-bottom: 24px;
   }

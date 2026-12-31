@@ -36,6 +36,8 @@ const links = [
   ["Whisper Tree", "tree"],
   ["Contact", "contact"],
 ] as const;
+const researchPdf = "/Research_Paper.pdf";
+
 function Out({
   className,
   url,
@@ -640,38 +642,44 @@ function Portfolio() {
       </section>
       <SelectedWork />
       <section className="wrap split" id="research">
-        <img
-          loading="lazy"
-          decoding="async"
-          fetchPriority="low"
-          src="/paper.webp"
-          srcSet="/paper-400.webp 400w, /paper.webp 743w"
-          sizes="(max-width: 760px) min(52.2vw, 250px), min(24.5vw, 405px)"
-          onPointerMove={(e) => {
-            if (
-              e.pointerType !== "mouse" ||
-              matchMedia("(prefers-reduced-motion: reduce)").matches
-            )
-              return;
-            const image = e.currentTarget;
-            const bounds = image.getBoundingClientRect();
-            const x = (e.clientX - bounds.left) / bounds.width - 0.5;
-            const y = (e.clientY - bounds.top) / bounds.height - 0.5;
-            image.style.transform =
-              "perspective(1100px) rotateX(" +
-              -y * 8 +
-              "deg) rotateY(" +
-              x * 9 +
-              "deg) rotate(-4deg) scale(1.06)";
-          }}
-          onPointerLeave={(e) =>
-            e.currentTarget.style.removeProperty("transform")
-          }
-          onPointerCancel={(e) =>
-            e.currentTarget.style.removeProperty("transform")
-          }
-          alt="First page of the I-HEART paper"
-        />
+        <Out
+          className="paperPreview"
+          url={researchPdf}
+          label="Open I-HEART research paper (PDF)"
+        >
+          <img
+            loading="lazy"
+            decoding="async"
+            fetchPriority="low"
+            src="/paper.webp"
+            srcSet="/paper-400.webp 400w, /paper.webp 743w"
+            sizes="(max-width: 760px) min(52.2vw, 250px), min(24.5vw, 405px)"
+            onPointerMove={(e) => {
+              if (
+                e.pointerType !== "mouse" ||
+                matchMedia("(prefers-reduced-motion: reduce)").matches
+              )
+                return;
+              const image = e.currentTarget;
+              const bounds = image.getBoundingClientRect();
+              const x = (e.clientX - bounds.left) / bounds.width - 0.5;
+              const y = (e.clientY - bounds.top) / bounds.height - 0.5;
+              image.style.transform =
+                "perspective(1100px) rotateX(" +
+                -y * 8 +
+                "deg) rotateY(" +
+                x * 9 +
+                "deg) rotate(-4deg) scale(1.06)";
+            }}
+            onPointerLeave={(e) =>
+              e.currentTarget.style.removeProperty("transform")
+            }
+            onPointerCancel={(e) =>
+              e.currentTarget.style.removeProperty("transform")
+            }
+            alt="First page of the I-HEART paper"
+          />
+        </Out>
         <div>
           <h2>
             <SectionTitle section="research" />
@@ -681,7 +689,7 @@ function Portfolio() {
             Cardiovascular Disease Risk Assessment
           </p>
           <div className="actions">
-            <Out className="pill" url="/Research_Paper.pdf">
+            <Out className="pill" url={researchPdf}>
               View Research Paper
             </Out>
           </div>

@@ -25,7 +25,10 @@ export function installMagnetism() {
     const target = event.target.closest<HTMLElement>(
       "a[href],button:enabled,select:enabled,.farewell",
     );
-    if (!target || target.matches('.logo,.board button,[aria-disabled="true"]'))
+    if (
+      !target ||
+      target.matches('.logo,.paperPreview,.board button,[aria-disabled="true"]')
+    )
       return;
     if (current !== target) {
       reset();

@@ -522,7 +522,47 @@ try {
   await phone.locator("#research img").evaluate((el) => el.decode());
   await phone.waitForTimeout(350);
   await phone.emulateMedia({ reducedMotion: "no-preference" });
-  await phone.locator("#research img").tap();
+  const previewLink = phone.locator(".paperPreview");
+  const paperHref = await phone
+    .locator("#research .actions a")
+    .getAttribute("href");
+  assert.equal(await previewLink.getAttribute("href"), paperHref);
+  await previewLink.evaluate((el) =>
+    el.scrollIntoView({ block: "center", behavior: "instant" }),
+  );
+  const rect = await previewLink.boundingBox();
+  const point = { x: rect.x + rect.width / 2, y: rect.y + rect.height / 2 };
+  const session = await phone.context().newCDPSession(phone);
+  const touch = (type, touchPoints) =>
+    session.send("Input.dispatchTouchEvent", { type, touchPoints });
+  const beforeScroll = await phone.evaluate(() => scrollY);
+  let popups = 0;
+  phone.on("popup", () => popups++);
+  await touch("touchStart", [point]);
+  await phone.waitForFunction(
+    () =>
+      Number(getComputedStyle(document.querySelector(".paperPreview")).scale) <
+      1,
+  );
+  await touch("touchMove", [{ ...point, y: point.y - 90 }]);
+  await touch("touchEnd", []);
+  await phone.waitForFunction((y) => scrollY > y, beforeScroll);
+  await phone.waitForFunction(
+    () =>
+      getComputedStyle(document.querySelector(".paperPreview")).scale ===
+      "none",
+  );
+  assert.equal(popups, 0);
+  const [paperTab] = await Promise.all([
+    phone.waitForEvent("popup"),
+    phone.locator("#research img").tap(),
+  ]);
+  await paperTab.waitForURL(new URL(paperHref, phone.url()).href, {
+    waitUntil: "commit",
+    timeout: 8000,
+  });
+  assert.equal(popups, 1);
+  await paperTab.close();
   assert.equal(
     await phone.locator("#research img").evaluate((el) => el.style.transform),
     "",
